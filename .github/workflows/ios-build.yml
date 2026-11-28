@@ -139,8 +139,20 @@ jobs:
         env:
           IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
         run: |
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
-          echo -n "$IOS_PROFILE_BASE64" | base64 --decode -o "$HOME/Library/MobileDevice/Provisioning Profiles/yildizcan.mobileprovision"
+          # Xcode 16+ profilleri UserData altında arar; eski yere de koyuyoruz.
+          for d in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$d"
+            echo -n "$IOS_PROFILE_BASE64" | base64 --decode -o "$d/yildizcan.mobileprovision"
+          done
+
+      - name: App hedefini elle imzalamaya al (yalnızca CI kopyasında)
+        # Otomatik imzalama her çalışmada yeni bir geliştirme sertifikası
+        # istiyordu ve hesap sertifika sınırına takıldı. Arşiv artık
+        # secrets'taki dağıtım sertifikası ve App Store profiliyle imzalanır.
+        run: |
+          PBX=ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' 's/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "Apple Distribution"; "CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution"; PROVISIONING_PROFILE_SPECIFIER = "YildizCan AppStore";/' "$PBX"
+          grep -c 'PROVISIONING_PROFILE_SPECIFIER = "YildizCan AppStore"' "$PBX"
 
       - name: İmzalı iOS arşivi derle
         run: |
@@ -150,12 +162,7 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath build/App.xcarchive \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath $RUNNER_TEMP/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} \
             DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} \
-            CODE_SIGN_STYLE=Automatic \
             CURRENT_PROJECT_VERSION=${{ github.run_number }}
 
       - name: exportOptions.plist oluştur
