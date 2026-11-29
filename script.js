@@ -4526,7 +4526,7 @@ function recordSpeechMapCompletion(topicKey, stars) {
     const s = getSpeechMapState();
     s.stars[topicKey] = Math.max(s.stars[topicKey] || 0, stars);
     DB.set(_speechMapKey(), s);
-    if (stars >= 2) maybeRequestStoreReview();
+    if (stars >= 2) noteReviewMoment();
 }
 
 function _inAppReviewPlugin() {
@@ -4539,18 +4539,31 @@ function _inAppReviewPlugin() {
     return null;
 }
 
+// Puan isteği: çocuk başarılı bir etkinlik bitirdiğinde yalnızca sayılır
+// (puanı çocuk değil yetişkin verir). İstek, veli kapısından geçilip
+// analiz ekranı açıldığında, yani yetişkin ekrandayken gösterilir.
+function _reviewState() {
+    try { return JSON.parse(localStorage.getItem('lms_review_ask') || '{}') || {}; } catch (_) { return {}; }
+}
+function _saveReviewState(state) {
+    try { localStorage.setItem('lms_review_ask', JSON.stringify(state)); } catch (_) {}
+}
+function noteReviewMoment() {
+    const state = _reviewState();
+    state.count = (state.count || 0) + 1;
+    _saveReviewState(state);
+}
 function maybeRequestStoreReview() {
     const plugin = _inAppReviewPlugin();
-    if (!plugin) return;
-    let state = {};
-    try { state = JSON.parse(localStorage.getItem('lms_review_ask') || '{}') || {}; } catch (_) {}
-    state.count = (state.count || 0) + 1;
+    if (!plugin || isGuestUser()) return;
+    const state = _reviewState();
     const cooledDown = !state.askedAt || (Date.now() - state.askedAt) > 30 * 24 * 60 * 60 * 1000;
-    if (state.count >= 2 && cooledDown) {
+    if ((state.count || 0) >= 3 && cooledDown) {
         state.askedAt = Date.now();
-        setTimeout(function() { plugin.requestReview().catch(function() {}); }, 2500);
+        state.count = 0;
+        _saveReviewState(state);
+        setTimeout(function() { plugin.requestReview().catch(function() {}); }, 1500);
     }
-    try { localStorage.setItem('lms_review_ask', JSON.stringify(state)); } catch (_) {}
 }
 
 let _mapAssetState = null;
@@ -6155,6 +6168,7 @@ function _objComplete() {
     document.getElementById('objComplete').style.display = '';
     _saveObjResult().catch(() => {});
     addStars(_objErrors === 0 ? 3 : (_objErrors <= 2 ? 2 : 1));
+    if (_objErrors <= 2) noteReviewMoment();
     hapticSuccess();
     if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 90 });
     speakFallback(t('object_complete_title'));
@@ -7960,6 +7974,7 @@ function goToAnalysis(tab) {
     requireAdultGate(async () => {
         showOnly('analysis-screen');
         await switchReportTab(tab || 'analysis');
+        maybeRequestStoreReview();
     });
 }
 
