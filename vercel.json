@@ -3,7 +3,7 @@
   "outputDirectory": ".",
   "functions": {
     "api/tts.js": {
-      "includeFiles": "bin/**"
+      "includeFiles": "{bin/**,node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm,node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs}"
     }
   },
   "headers": [

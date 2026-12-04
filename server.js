@@ -5,6 +5,7 @@ import { dirname } from 'path';
 import fs from 'fs';
 import { spawn } from 'child_process';
 import path from 'path';
+import { synthesize, toWav } from './api/_ema.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -44,11 +45,25 @@ app.post('/api/tts', async (req, res) => {
     }
     const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
+    // Türkçe: EMA Lightning. İngilizce: Piper.
+    if (lang !== 'en') {
+        try {
+            const speed = Math.min(1.5, Math.max(0.5, Number(req.body.speed) || config.ema.speed || 1));
+            const { audio, rate } = await synthesize(path.join(__dirname, 'bin', 'ema'), String(text), { speed, seed: 0 });
+            res.setHeader('Content-Type', 'audio/wav');
+            res.setHeader('Cache-Control', 'no-store');
+            return res.send(toWav(audio, rate));
+        } catch (error) {
+            console.error('[Local API] EMA synthesis failed:', error);
+            return res.status(500).json({ error: 'TTS_FAILED', detail: error.message });
+        }
+    }
+
     const isWin = process.platform === 'win32';
     const piperExecName = isWin ? 'piper.exe' : 'piper';
     const piperExecPath = path.join(__dirname, 'bin', 'piper', piperExecName);
-    
-    const voiceConfig = lang === 'en' ? config.voices.en : config.voices.tr;
+
+    const voiceConfig = config.voices.en;
     const modelName = `${voiceConfig.id}.onnx`;
     const modelPath = path.join(__dirname, 'bin', 'models', modelName);
 

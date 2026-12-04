@@ -2397,7 +2397,7 @@ async function showOnly(id, options = {}) {
         }
         currentTopic = '';
         therapySessionCompleted = false;
-        try { window.speechSynthesis.cancel(); } catch(_){}
+        stopSpeech();
     }
 
     const screens = ['start-screen','student-setup-screen','menu-screen','game-container',
@@ -3013,7 +3013,7 @@ async function goToMenu() {
         currentTopic = '';
         therapySessionCompleted = false;
     }
-    try { window.speechSynthesis.cancel(); } catch(_){}
+    stopSpeech();
     clearTimeout(idleTimer);
     const shouldAwardStars = therapySessionCompleted;
     therapySessionCompleted = false;
@@ -4286,7 +4286,7 @@ function setTherapyAacBoard(boardKey) {
 
 function tapTherapyAacCard(spoken, label) {
     _thAacSentence.push({ spoken, label });
-    speakFallback(spoken, null, _aacTtsRate);
+    speakText(spoken, null, _aacTtsRate);
     _updateTherapyAacSentence();
 }
 
@@ -4462,7 +4462,7 @@ function showTherapySessionComplete() {
     document.getElementById('nextBtn').classList.remove('pulse-anim');
     document.querySelectorAll('#therapyMainCard .therapy-session-ui').forEach(el => el.style.display = 'none');
     incrementDailyTask('therapy');
-    speakFallback(t('therapy_complete_msg'), () => {});
+    speakText(t('therapy_complete_msg'), () => {});
     therapySessionCompleted = true;
 
     const topic = getCurrentMapTopic();
@@ -5176,9 +5176,71 @@ function sanitizeForSpeech(text) {
         .trim();
 }
 
-function speakFallback(t, callback, rate) {
+// Sunucu sesi: Türkçe EMA Lightning, İngilizce Piper (/api/tts). Aynı metin oturumda bir kez indirilir.
+const _ttsCache = new Map();
+let _ttsAudio = null;
+let _ttsSeq = 0;
+
+function fetchTtsBlob(text) {
+    const key = _lang + '|' + text;
+    if (_ttsCache.has(key)) return _ttsCache.get(key);
+    const p = (async () => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        try {
+            const res = await fetch(API_BASE + '/api/tts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...apiAuthHeaders() },
+                body: JSON.stringify({ text, lang: _lang }),
+                signal: ctrl.signal
+            });
+            if (!res.ok) throw new Error('TTS ' + res.status);
+            return await res.blob();
+        } finally { clearTimeout(timer); }
+    })();
+    _ttsCache.set(key, p);
+    p.catch(() => _ttsCache.delete(key));
+    if (_ttsCache.size > 80) _ttsCache.delete(_ttsCache.keys().next().value);
+    return p;
+}
+
+// Çalan sesi (sunucu ya da cihaz) durdurur.
+function stopSpeech() {
+    _ttsSeq++;
+    if (_ttsAudio) { try { _ttsAudio.pause(); } catch(_) {} _ttsAudio = null; }
+    try { window.speechSynthesis.cancel(); } catch(_) {}
+}
+
+// Metni sunucu sesiyle okur; sunucuya ulaşılamazsa cihazın sesine düşer.
+function speakText(t, callback, rate) {
+    t = sanitizeForSpeech(t || '');
+    if (!t) { if (callback) callback(); return; }
+    stopSpeech();
+    const seq = _ttsSeq;
+    let done = false;
+    const finish = () => { if (done) return; done = true; if (callback) callback(); };
+    setTimeout(finish, 25000 + t.split(' ').length * 600);
+    fetchTtsBlob(t).then(blob => {
+        if (seq !== _ttsSeq) return finish();
+        const url = URL.createObjectURL(blob);
+        const a = new Audio(url);
+        _ttsAudio = a;
+        const end = () => { URL.revokeObjectURL(url); if (_ttsAudio === a) _ttsAudio = null; finish(); };
+        a.onended = end;
+        a.onpause = () => { if (a.currentTime < a.duration) end(); };
+        return a.play().catch(() => {
+            URL.revokeObjectURL(url);
+            if (_ttsAudio === a) _ttsAudio = null;
+            if (seq === _ttsSeq) speakDevice(t, finish, rate); else finish();
+        });
+    }).catch(() => { if (seq === _ttsSeq) speakDevice(t, finish, rate); else finish(); });
+}
+
+// Cihazın kendi sesi (Web Speech API). Sunucu sesi yoksa kullanılır.
+function speakDevice(t, callback, rate) {
     try {
         t = sanitizeForSpeech(t);
+        if (_ttsAudio) { try { _ttsAudio.pause(); } catch(_) {} _ttsAudio = null; }
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(t);
         u.lang = _lang === 'en' ? 'en-US' : 'tr-TR'; u.pitch = 1.2; u.rate = rate || 0.7;
@@ -5205,25 +5267,12 @@ async function speakWithLipsync(text, onEnd, emotion = CharacterEmotion.NEUTRAL)
         if (_ttsHandled) return;
         _ttsHandled = true;
         setCharacterEmotion(CharacterEmotion.NEUTRAL);
-        speakFallback(text, onEnd);
+        speakDevice(text, onEnd);
     }, 20000);
 
     try {
-        const _ttsCtrl = new AbortController();
-        const _ttsFetchTimer = setTimeout(() => _ttsCtrl.abort(), 8000);
-        const res = await fetch(API_BASE + '/api/tts', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...apiAuthHeaders() },
-            body: JSON.stringify({ text, lang: _lang }),
-            signal: _ttsCtrl.signal
-        });
-        clearTimeout(_ttsFetchTimer);
-
-        if (!res.ok) {
-            clearTimeout(_safetyTimer); _ttsHandled = true;
-            setCharacterEmotion(CharacterEmotion.NEUTRAL);
-            return speakFallback(text, onEnd);
-        }
+        stopSpeech();
+        const blob = await fetchTtsBlob(text);
 
         initAudioContext();
         if (audioCtx.state === 'suspended') {
@@ -5232,10 +5281,10 @@ async function speakWithLipsync(text, onEnd, emotion = CharacterEmotion.NEUTRAL)
         if (audioCtx.state !== 'running') {
             clearTimeout(_safetyTimer); _ttsHandled = true;
             setCharacterEmotion(CharacterEmotion.NEUTRAL);
-            return speakFallback(text, onEnd);
+            return speakDevice(text, onEnd);
         }
 
-        const arrayBuf = await res.arrayBuffer();
+        const arrayBuf = await blob.arrayBuffer();
         const audioBuf = await audioCtx.decodeAudioData(arrayBuf);
 
         const source = audioCtx.createBufferSource();
@@ -5265,7 +5314,7 @@ async function speakWithLipsync(text, onEnd, emotion = CharacterEmotion.NEUTRAL)
         clearTimeout(_safetyTimer);
         console.warn('Lipsync TTS hatasi, fallback:', e);
         setCharacterEmotion(CharacterEmotion.NEUTRAL);
-        speakFallback(text, onEnd);
+        speakDevice(text, onEnd);
     }
 }
 
@@ -5382,7 +5431,6 @@ function renderDailyTasks() {
 // AAC PANOSU — sabit şablon, düzenleme yok
 // =============================================
 let _aacSentence = [];
-let _aacAudioObj = null;
 let _aacCurrentBoardKey = null;
 let _aacTtsRate = 1.0;
 let _aacAssetState = null;
@@ -5484,7 +5532,7 @@ function tapAacCard(btn) {
     btn.classList.remove('tapped');
     void btn.offsetWidth;
     btn.classList.add('tapped');
-    speakFallback(btn.dataset.spoken, null, _aacTtsRate);
+    speakText(btn.dataset.spoken, null, _aacTtsRate);
 }
 
 function _aacUpdateSentenceBar() {
@@ -5508,36 +5556,9 @@ function removeAacWord(index) {
     _aacUpdateSentenceBar();
 }
 
-async function speakAacSentence() {
+function speakAacSentence() {
     if (!_aacSentence.length) return;
-    const text = sanitizeForSpeech(_aacSentence.map(w => w.spoken).join(' '));
-    try {
-        if (_aacAudioObj) {
-            try { _aacAudioObj.pause(); } catch(e) {}
-            _aacAudioObj = null;
-        }
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 8000);
-        const res = await fetch(API_BASE + '/api/tts', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...apiAuthHeaders() },
-            body: JSON.stringify({ text, lang: _lang }),
-            signal: ctrl.signal
-        });
-        clearTimeout(timer);
-        if (!res.ok) return speakFallback(text, null, _aacTtsRate);
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
-        _aacAudioObj = audio;
-        audio.onended = () => {
-            URL.revokeObjectURL(url);
-            if (_aacAudioObj === audio) _aacAudioObj = null;
-        };
-        await audio.play();
-    } catch {
-        speakFallback(text, null, _aacTtsRate);
-    }
+    speakText(_aacSentence.map(w => w.spoken).join(' '), null, _aacTtsRate);
 }
 
 function clearAacSentence() {
@@ -5724,7 +5745,7 @@ function maybeGreetChild() {
         wrap.classList.add('wave');
         setTimeout(() => wrap.classList.remove('wave'), 2000);
     }
-    speakFallback(t('greet_child').replace('{name}', activeStudentName));
+    speakText(t('greet_child').replace('{name}', activeStudentName));
 }
 
 async function renderMenuNudge() {
@@ -5807,7 +5828,7 @@ function _showStarReward() {
         setTimeout(() => confetti({ particleCount: stars === 5 ? 140 : 70, spread: 80, origin: { y: 0.45 } }), 400);
     }
     addStars(stars);
-    speakFallback(title + ' ' + sub);
+    speakText(title + ' ' + sub);
 }
 
 function closeStarModal() {
@@ -6104,7 +6125,7 @@ function _objCheckAnswer(raw) {
         _objAnimState = 'correct';
         _objAnimTimer = 0;
         _objFeedbackShow(true, t('object_correct'));
-        speakFallback(t('object_correct'));
+        speakText(t('object_correct'));
         hapticSuccess();
         if (typeof confetti === 'function') confetti({ particleCount: 100, spread: 80, origin: { y: 0.5 } });
         incrementDailyTask('object');
@@ -6112,7 +6133,7 @@ function _objCheckAnswer(raw) {
     } else {
         _objErrors++;
         _objFeedbackShow(false, t('object_wrong'));
-        speakFallback(t('object_try_again'));
+        speakText(t('object_try_again'));
         hapticWarning();
     }
 }
@@ -6125,7 +6146,7 @@ function objSkip() {
     const answerText = t('object_skip_answer').replace('{label}', item.label);
     _objFeedbackShow(false, answerText);
     document.getElementById('objFeedback').classList.add('skip');
-    speakFallback(answerText);
+    speakText(answerText);
     setTimeout(() => { _objBusy = false; _objNext(); }, 1800);
 }
 
@@ -6171,7 +6192,7 @@ function _objComplete() {
     if (_objErrors <= 2) noteReviewMoment();
     hapticSuccess();
     if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 90 });
-    speakFallback(t('object_complete_title'));
+    speakText(t('object_complete_title'));
 }
 
 async function _saveObjResult() {
@@ -6330,7 +6351,7 @@ function _a11yVoiceHandler(e) {
     const btn = e.target.closest('button');
     if (!btn) return;
     const txt = btn.getAttribute('aria-label') || btn.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
-    if (txt) speakFallback(txt);
+    if (txt) speakText(txt);
 }
 
 function applyA11yClasses(settings) {
@@ -7935,7 +7956,7 @@ async function createStudentFromLogin() {
 }
 
 function goToLogin() {
-    try { window.speechSynthesis.cancel(); } catch(_){}
+    stopSpeech();
     showOnly('login-screen');
     loadStudents().then(renderLoginStudents);
 }

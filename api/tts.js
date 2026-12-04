@@ -4,6 +4,7 @@ import fs from 'fs';
 import { sessionUsername, guestCallAllowed } from './_auth.js';
 import { checkRateLimit } from './_rateLimit.js';
 import { allowOrigin } from './_cors.js';
+import { synthesize, toWav } from './_ema.js';
 
 const GUEST_TTS_CAP = 80;
 
@@ -40,16 +41,28 @@ export default async function handler(req, res) {
     }
     const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
+    // Türkçe: EMA Lightning (sunucuda, onnxruntime-web WASM). İngilizce: Piper.
+    if (lang !== 'en') {
+        try {
+            const speed = Math.min(1.5, Math.max(0.5, Number(req.body.speed) || config.ema.speed || 1));
+            const { audio, rate } = await synthesize(path.join(rootDir, 'bin', 'ema'), String(text), { speed, seed: 0 });
+            res.setHeader('Content-Type', 'audio/wav');
+            res.setHeader('Cache-Control', 'no-store');
+            return res.send(toWav(audio, rate));
+        } catch (emaError) {
+            console.error('EMA TTS failed:', emaError);
+            return res.status(500).json({ error: 'TTS_FAILED' });
+        }
+    }
+
     const isWin = process.platform === 'win32';
     const piperExecName = isWin ? 'piper.exe' : 'piper';
     const piperExecPath = path.join(rootDir, 'bin', 'piper', piperExecName);
     
     // Select model from config
-    const voiceConfig = lang === 'en' ? config.voices.en : config.voices.tr;
+    const voiceConfig = config.voices.en;
     const modelName = `${voiceConfig.id}.onnx`;
     const modelPath = path.join(rootDir, 'bin', 'models', modelName);
-
-    console.log(`Piper TTS Synthesizing text "${text}" with lang="${lang}" using model="${modelName}"`);
 
     // Verify if Piper exists
     if (!fs.existsSync(piperExecPath) || !fs.existsSync(modelPath)) {

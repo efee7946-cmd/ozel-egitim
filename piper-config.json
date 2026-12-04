@@ -1,16 +1,22 @@
 {
   "voices": {
-    "tr": {
-      "id": "tr_TR-dfki-medium",
-      "onnxUrl": "https://raw.githubusercontent.com/efee7946-cmd/ozel-egitim/piper-models/tr_TR-dfki-medium.onnx",
-      "jsonUrl": "https://raw.githubusercontent.com/efee7946-cmd/ozel-egitim/piper-models/tr_TR-dfki-medium.onnx.json",
-      "length_scale": 1.0
-    },
     "en": {
       "id": "en_US-lessac-medium",
       "onnxUrl": "https://raw.githubusercontent.com/efee7946-cmd/ozel-egitim/piper-models/en_US-lessac-medium.onnx",
       "jsonUrl": "https://raw.githubusercontent.com/efee7946-cmd/ozel-egitim/piper-models/en_US-lessac-medium.onnx.json",
       "length_scale": 1.15
     }
+  },
+  "ema": {
+    "_note": "Türkçe ses: EMA Lightning (canberkkkkkk/ema-lightning, Apache-2.0). ONNX + normalizer-tr WASM: mrfakename/ema-lightning-webgpu.",
+    "baseUrl": "https://huggingface.co/spaces/mrfakename/ema-lightning-webgpu/resolve/a2c8a396bc92754c63110f1b44e973106c9e7d22/",
+    "files": {
+      "meta.json": "onnx/meta.json",
+      "text.onnx": "onnx/text.onnx",
+      "sound.onnx": "onnx/sound.onnx",
+      "decoder.onnx": "onnx/decoder.onnx",
+      "normalizer.wasm": "normalizer.wasm"
+    },
+    "speed": 0.9
   }
 }

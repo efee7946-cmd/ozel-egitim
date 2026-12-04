@@ -118,9 +118,8 @@ async function setup() {
         }
 
         // 2. Setup Voice Models from config
+        // Türkçe ses EMA Lightning ile (3. adım); Piper yalnızca İngilizce için.
         const modelFiles = [
-            { name: `${config.voices.tr.id}.onnx`, url: config.voices.tr.onnxUrl },
-            { name: `${config.voices.tr.id}.onnx.json`, url: config.voices.tr.jsonUrl },
             { name: `${config.voices.en.id}.onnx`, url: config.voices.en.onnxUrl },
             { name: `${config.voices.en.id}.onnx.json`, url: config.voices.en.jsonUrl }
         ];
@@ -142,6 +141,18 @@ async function setup() {
                 await downloadFile(file.url, destPath);
             } else {
                 console.log(`${file.name} already exists. Skipping download.`);
+            }
+        }
+
+        // 3. EMA Lightning (Türkçe ses) dosyaları
+        const emaDir = path.join(binDir, 'ema');
+        if (!fs.existsSync(emaDir)) fs.mkdirSync(emaDir, { recursive: true });
+        for (const [name, rel] of Object.entries(config.ema.files)) {
+            const destPath = path.join(emaDir, name);
+            if (!fs.existsSync(destPath)) {
+                await downloadFile(config.ema.baseUrl + rel, destPath);
+            } else {
+                console.log(`ema/${name} already exists. Skipping download.`);
             }
         }
 

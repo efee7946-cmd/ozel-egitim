@@ -37,6 +37,7 @@
     "bcryptjs": "^2.4.3",
     "express": "^5.2.1",
     "nodemailer": "^9.0.3",
+    "onnxruntime-web": "1.22.0",
     "pg": "^8.13.3"
   },
   "devDependencies": {
