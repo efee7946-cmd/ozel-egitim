@@ -5210,9 +5210,10 @@ function fetchTtsBlob(text) {
 
 // Ses sunucusu bir süre boş kalınca kapanır ve ilk ses ~7 sn gecikir. Oturum açılır açılmaz
 // arka planda kısa bir ses istenir; kullanıcı öğrenci seçip etkinliğe gelene kadar sunucu uyanır.
+// Sunucu kimliği olmayan demo misafir sunucu sesini zaten kullanamaz.
 let _ttsWarmed = false;
 function warmTts() {
-    if (_ttsWarmed || !_authToken || isGuestUser()) return;
+    if (_ttsWarmed || !_authToken || String(_authToken).startsWith('demo_')) return;
     _ttsWarmed = true;
     fetchTtsBlob(t('tts_warm')).catch(() => { _ttsWarmed = false; });
 }
@@ -6691,6 +6692,7 @@ async function continueAsGuest() {
 
     if (started) {
         _authToken = started.token;
+        warmTts();
         // Sunucudaki hak durumu yereldekini ezer — uygulama silinip yeniden
         // kurulduğunda kota kaldığı yerden devam eder
         const used = {};
