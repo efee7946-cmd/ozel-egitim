@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yildizcan-shell-v29';
+const CACHE_NAME = 'yildizcan-shell-v30';
 
 const PRECACHE = [
     '/',

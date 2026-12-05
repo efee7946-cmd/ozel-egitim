@@ -910,6 +910,10 @@ const STRINGS = {
     auth_guest_hint: 'Kayıt olmadan dene',
     guest_banner_title: 'Misafir modu: 1 konuşma pratiği ve 1 nesne tanıma hakkınız var',
     guest_banner_sub: 'Kayıt ücretsiz. Kayıt olunca ikisi de sınırsız olur.',
+    guest_banner_title_therapy: 'Misafir modu: 1 konuşma pratiği hakkınız kaldı',
+    guest_banner_title_obj: 'Misafir modu: 1 nesne tanıma hakkınız kaldı',
+    guest_banner_title_done: 'Deneme hakkınız bitti',
+    guest_banner_sub_more: 'Kayıt ücretsiz. Kayıt olunca konuşma pratiği ve nesne tanıma sınırsız olur.',
     guest_banner_btn: 'Ücretsiz Kayıt Ol',
     guest_limit_title: 'Deneme bitti',
     guest_limit_sub: 'Ücretsiz kayıt olunca konuşma pratiği ve nesne tanıma sınırsız olur, haritada sıradaki konulara geçebilirsiniz.',
@@ -1898,6 +1902,10 @@ const STRINGS = {
     auth_guest_hint: 'Try without signing up',
     guest_banner_title: 'Guest mode: you have 1 speech practice and 1 object recognition',
     guest_banner_sub: 'Signing up is free. Once you sign up, both are unlimited.',
+    guest_banner_title_therapy: 'Guest mode: you have 1 speech practice left',
+    guest_banner_title_obj: 'Guest mode: you have 1 object recognition left',
+    guest_banner_title_done: 'Your trial is over',
+    guest_banner_sub_more: 'Signing up is free. Once you sign up, speech practice and object recognition are unlimited.',
     guest_banner_btn: 'Sign Up Free',
     guest_limit_title: 'Your trial is over',
     guest_limit_sub: 'With a free account, speech practice and object recognition are unlimited, and you can move on to the next topics on the map.',
@@ -2619,9 +2627,22 @@ function guestPraise() {
     return list[_guestPraiseIdx];
 }
 
+// Şerit kalan hakkı söyler; anahtar data-i18n'e yazılır ki dil değişince de doğru kalsın.
 function updateGuestBanner() {
     const el = document.getElementById('guestBanner');
-    if (el) el.style.display = isGuestUser() ? '' : 'none';
+    if (!el) return;
+    el.style.display = isGuestUser() ? '' : 'none';
+    if (!isGuestUser()) return;
+    const used = _guestUsed();
+    const titleKey = used.therapy && used.obj ? 'guest_banner_title_done'
+        : used.therapy ? 'guest_banner_title_obj'
+        : used.obj ? 'guest_banner_title_therapy'
+        : 'guest_banner_title';
+    const subKey = used.therapy || used.obj ? 'guest_banner_sub_more' : 'guest_banner_sub';
+    const title = el.querySelector('.menu-banner-text strong');
+    const sub = el.querySelector('.menu-banner-text small');
+    if (title) { title.setAttribute('data-i18n', titleKey); title.textContent = t(titleKey); }
+    if (sub) { sub.setAttribute('data-i18n', subKey); sub.textContent = t(subKey); }
 }
 
 function showGuestLimitModal() {
