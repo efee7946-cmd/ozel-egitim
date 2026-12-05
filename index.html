@@ -47,6 +47,7 @@
     <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
@@ -1085,6 +1086,7 @@ document.addEventListener('DOMContentLoaded', function(){
             </div>
             <div class="aac-sentence-actions">
                 <button type="button" class="aac-action-btn speak" id="aacSpeakBtn" onclick="speakAacSentence()" aria-label="Cümleyi seslendir" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+                <button type="button" class="aac-action-btn undo" id="aacUndoBtn" onclick="removeLastAacWord()" aria-label="Son kelimeyi sil" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-backspace"/></svg></button>
                 <button type="button" class="aac-action-btn clear" onclick="clearAacSentence()" aria-label="Cümleyi temizle"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
         </div>
@@ -1317,6 +1319,7 @@ document.addEventListener('DOMContentLoaded', function(){
             <div id="thAacSentence" class="th-aac-sentence-words"></div>
             <div class="aac-sentence-actions">
                 <button type="button" class="aac-action-btn speak" id="thAacSpeakBtn" onclick="submitTherapyAacAnswer()" aria-label="Yanıtı gönder" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <button type="button" class="aac-action-btn undo" id="thAacUndoBtn" onclick="removeLastTherapyAacWord()" aria-label="Son kelimeyi sil" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-backspace"/></svg></button>
                 <button type="button" class="aac-action-btn clear" onclick="clearTherapyAacSentence()" aria-label="Cümleyi temizle"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
         </div>

@@ -4299,6 +4299,17 @@ function removeTherapyAacWord(index) {
     _updateTherapyAacSentence();
 }
 
+function removeLastTherapyAacWord() {
+    if (!_thAacSentence.length) return;
+    _thAacSentence.pop();
+    _updateTherapyAacSentence();
+}
+
+function setDisabled(id, disabled) {
+    const el = document.getElementById(id);
+    if (el) el.disabled = disabled;
+}
+
 function clearTherapyAacSentence() {
     _thAacSentence = [];
     _updateTherapyAacSentence();
@@ -4311,8 +4322,10 @@ function _updateTherapyAacSentence() {
     if (!_thAacSentence.length) {
         wrap.innerHTML = `<span class="aac-sentence-placeholder">${t('aac_sentence_placeholder')}</span>`;
         if (btn) btn.disabled = true;
+        setDisabled('thAacUndoBtn', true);
         return;
     }
+    setDisabled('thAacUndoBtn', false);
     wrap.innerHTML = _thAacSentence.map((w, i) => `
         <button type="button" class="aac-word-chip" onclick="removeTherapyAacWord(${i})" aria-label="${escapeHtml(w.label)}: çıkar">${escapeHtml(w.label)} <svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     `).join('');
@@ -5594,8 +5607,10 @@ function _aacUpdateSentenceBar() {
     if (!_aacSentence.length) {
         wrap.innerHTML = `<span class="aac-sentence-placeholder">${t('aac_sentence_placeholder')}</span>`;
         if (speakBtn) speakBtn.disabled = true;
+        setDisabled('aacUndoBtn', true);
         return;
     }
+    setDisabled('aacUndoBtn', false);
     wrap.innerHTML = _aacSentence.map((w, i) => `
         <button type="button" class="aac-word-chip" onclick="removeAacWord(${i})" aria-label="${escapeHtml(w.label)}: çıkar">${escapeHtml(w.label)} <svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     `).join('');
@@ -5605,6 +5620,12 @@ function _aacUpdateSentenceBar() {
 
 function removeAacWord(index) {
     _aacSentence.splice(index, 1);
+    _aacUpdateSentenceBar();
+}
+
+function removeLastAacWord() {
+    if (!_aacSentence.length) return;
+    _aacSentence.pop();
     _aacUpdateSentenceBar();
 }
 
