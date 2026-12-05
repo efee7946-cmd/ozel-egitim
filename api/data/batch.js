@@ -1,6 +1,7 @@
 import { query } from '../_db.js';
 import { sessionUsername } from '../_auth.js';
 import { allowOrigin } from '../_cors.js';
+import { checkWrite, QUOTA_STATUS, MAX_BATCH_ITEMS } from '../_quota.js';
 
 function cors(req, res) {
     allowOrigin(req, res);
@@ -58,18 +59,22 @@ export default async function handler(req, res) {
             .filter(item => item && typeof item.key === 'string' && item.key.trim())
             .map(item => ({ key: item.key.trim(), value: item.value }));
         if (!validItems.length) return res.status(400).json({ error: 'items array required' });
+        if (validItems.length > MAX_BATCH_ITEMS) return res.status(413).json({ error: 'TOO_MANY_ITEMS' });
+
+        // Aynı anahtar iki kez gelirse ON CONFLICT tek komutta iki kez güncelleyemez; son değer kalır.
+        const byKey = new Map();
+        for (const item of validItems) byKey.set(item.key, JSON.stringify(item.value) ?? 'null');
 
         const values = [];
-        const placeholders = validItems.map((item, index) => {
-            const keyIndex = index * 2 + 1;
-            const valueIndex = index * 2 + 2;
-            const v = JSON.stringify(item.value);
-            if (v.length > 262144) throw new Error('VALUE_TOO_LARGE');
-            values.push(`${username}:${item.key}`, v);
-            return `($${keyIndex}, $${valueIndex}, now())`;
+        const placeholders = [...byKey].map(([key, v], index) => {
+            values.push(`${username}:${key}`, v);
+            return `($${index * 2 + 1}, $${index * 2 + 2}, now())`;
         });
 
         try {
+            const quotaError = await checkWrite(username, [...byKey].map(([key, json]) => ({ key, json })));
+            if (quotaError) return res.status(QUOTA_STATUS[quotaError]).json({ error: quotaError });
+
             const rows = await query(
                 `INSERT INTO app_data (user_key, value, updated_at) VALUES ${placeholders.join(', ')}
                  ON CONFLICT (user_key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()
@@ -87,9 +92,6 @@ export default async function handler(req, res) {
             });
             return res.json(result);
         } catch (err) {
-            if (err.message === 'VALUE_TOO_LARGE') {
-                return res.status(413).json({ error: 'VALUE_TOO_LARGE' });
-            }
             console.error('Data batch write error:', err);
             return res.status(500).json({ error: 'SERVER_ERROR' });
         }

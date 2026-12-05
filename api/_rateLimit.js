@@ -23,16 +23,24 @@ async function cleanupOld() {
     const now = Date.now();
     if (now - _lastCleanup < 10 * 60 * 1000) return; // en fazla 10 dakikada bir dene
     _lastCleanup = now;
-    await query(`DELETE FROM rate_limits WHERE window_start < now() - interval '2 hours'`);
+    // Günlük pencereler de olduğu için 2 gün tutulur.
+    await query(`DELETE FROM rate_limits WHERE window_start < now() - interval '2 days'`);
 }
 
-// bucketKey saatte en fazla maxPerHour kez geçebilir. true: devam edilebilir,
-// false: limit aşılmış.
-export async function checkRateLimit(bucketKey, maxPerHour) {
+// Pencerenin başlangıcı: saatlikte saat başı, günlükte UTC gün başı.
+export function windowStartFor(now, daily) {
+    const d = new Date(now);
+    if (daily) d.setUTCHours(0, 0, 0, 0);
+    else d.setMinutes(0, 0, 0);
+    return d;
+}
+
+// bucketKey bir pencerede en fazla max kez geçebilir (varsayılan saatlik).
+// true: devam edilebilir, false: limit aşılmış.
+export async function checkRateLimit(bucketKey, max, { daily = false } = {}) {
     await ensureTable();
     cleanupOld().catch(() => {});
-    const windowStart = new Date();
-    windowStart.setMinutes(0, 0, 0);
+    const windowStart = windowStartFor(Date.now(), daily);
     const rows = await query(
         `INSERT INTO rate_limits (bucket_key, window_start, count)
          VALUES ($1, $2, 1)
@@ -40,5 +48,5 @@ export async function checkRateLimit(bucketKey, maxPerHour) {
          RETURNING count`,
         [bucketKey, windowStart]
     );
-    return rows[0].count <= maxPerHour;
+    return rows[0].count <= max;
 }

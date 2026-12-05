@@ -31,5 +31,8 @@ jobs:
     - name: Hazır cevap testleri
       run: node --test scripts/reply-engine.test.mjs
 
+    - name: Sunucu testleri (ölçüm, kota)
+      run: node --test tests/events.node.mjs tests/analytics.node.mjs tests/quota.node.mjs
+
     - name: Testleri çalıştır
       run: npx playwright test

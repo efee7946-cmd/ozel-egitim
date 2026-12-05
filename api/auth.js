@@ -99,6 +99,9 @@ async function emailInUse(userEmail, exceptUsername) {
 }
 
 const CODE_MAX_ATTEMPTS = 5;
+// Hesap başına günlük kod tavanı: kod başına 5 deneme × günde 5 kod = 25 tahmin / 1.000.000.
+const RESET_CODES_PER_DAY = 5;
+const VERIFY_CODES_PER_DAY = 10;
 const CODE_COLUMNS = {
     reset: { hash: 'reset_hash', expires: 'reset_expires', attempts: 'reset_attempts' },
     verify: { hash: 'verify_hash', expires: 'verify_expires', attempts: 'verify_attempts' },
@@ -338,6 +341,11 @@ export default async function handler(req, res) {
             // 60 sn içinde tekrar istenmesin
             if (user.reset_expires && new Date(user.reset_expires).getTime() - Date.now() > 14 * 60 * 1000)
                 return res.json(genericResetResponse());
+            // Hesap başına günde en fazla RESET_CODES_PER_DAY kod: her yeni kod 5 deneme
+            // hakkını sıfırladığı için sınırsız kod, çok IP'yle kodu tahmin etmeye izin verirdi.
+            // Yanıt aynı kalır, hesabın varlığı anlaşılmaz.
+            if (!(await checkRateLimit('reset_user:' + user.username, RESET_CODES_PER_DAY, { daily: true })))
+                return res.json(genericResetResponse());
 
             const code = generateSixDigitCode();
             const codeHash = await bcrypt.hash(code, 8);
@@ -439,6 +447,8 @@ export default async function handler(req, res) {
             if (!user || !user.email) return res.status(400).json({ error: 'AUTH_NO_EMAIL' });
             if (user.verify_expires && new Date(user.verify_expires).getTime() - Date.now() > 14 * 60 * 1000)
                 return res.status(429).json({ error: 'AUTH_RESET_TOO_SOON' });
+            if (!(await checkRateLimit('verify_user:' + user.username, VERIFY_CODES_PER_DAY, { daily: true })))
+                return res.status(429).json({ error: 'AUTH_RATE_LIMITED' });
             try {
                 await sendVerificationCode(user.username, user.email);
             } catch (e) {
