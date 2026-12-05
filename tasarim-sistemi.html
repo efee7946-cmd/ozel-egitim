@@ -365,6 +365,25 @@
         </div>
     </div>
 
+    <h3 style="margin-top:var(--space-6)">Ayar satırı</h3>
+    <p>Ayarlar penceresinde her seçenek bir <code>&lt;label class="a11y-setting-row"&gt;</code>: solda simge, kalın ad ve bir cümlelik açıklama, sağda <code>.a11y-toggle</code> anahtarı. Satırın tamamı tıklanır, anahtar klavyeyle de açılıp kapanır. Açıklama, anahtarın açıkken ne yaptığını söyler. Yeni satırlarda simge SVG'dir (<code>.a11y-setting-icon</code> içinde <code>.ui-icon</code>); eski satırlardaki emoji simgeler zamanla SVG'ye taşınır. Gizlilikle ilgili seçenekler "Gizlilik" başlığı altında durur ve misafirde de görünür.</p>
+    <div class="ds-box ds-demo" style="max-width:480px;background:var(--color-bg)">
+        <p><b>Kullanım istatistikleri</b> · <code>.a11y-setting-row</code>, <code>.a11y-toggle</code></p>
+        <div class="a11y-section-title a11y-list-title">Gizlilik</div>
+        <div class="a11y-settings-list">
+            <label class="a11y-setting-row">
+                <span class="a11y-setting-label">
+                    <span class="a11y-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+                    <span>
+                        <strong>Kullanım istatistikleri</strong>
+                        <small>Hangi ekranların kullanıldığını adsız sayar; uygulamayı iyileştirmemize yardım eder. Ad, cevap ya da e-posta gönderilmez.</small>
+                    </span>
+                </span>
+                <input type="checkbox" class="a11y-toggle" checked>
+            </label>
+        </div>
+    </div>
+
     <h2>Simgeler</h2>
     <p>Arayüz simgeleri tek tarzda çizgi SVG'lerdir (Lucide, ISC lisanslı; <code>vendor/icons/LICENSE.txt</code>). Her cihazda aynı görünürler. Rengi yazı renginden, boyutu yazı boyutundan alırlar: <code>&lt;svg class="ui-icon" aria-hidden="true"&gt;&lt;use href="#i-mic"/&gt;&lt;/svg&gt;</code>. Simgenin yanında yazı yoksa düğmeye <code>aria-label</code> verilir. Ad iki dilde okunsun diye ayrıca <code>data-i18n-aria="anahtar"</code> eklenir; dil değişince ad çeviri tablosundan yenilenir (AAC düğmeleri bu kuralla yazıldı).</p>
     <p>Emoji yalnızca çocuğun gördüğü içerikte kalır: AAC kartları, avatar seçimi, kutlamalar.</p>

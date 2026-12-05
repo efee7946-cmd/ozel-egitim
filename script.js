@@ -820,6 +820,9 @@ const STRINGS = {
     sync_never: 'Henüz senkron olmadı',
     sync_device_only: 'Veriler sadece bu cihazda',
     sync_toggle_label: 'Bulut yedekleme',
+    privacy_section: 'Gizlilik',
+    analytics_toggle_label: 'Kullanım istatistikleri',
+    analytics_toggle_hint: 'Hangi ekranların kullanıldığını adsız sayar; uygulamayı iyileştirmemize yardım eder. Ad, cevap ya da e-posta gönderilmez.',
     sync_toggle_hint: 'Kapalıyken veriler sadece bu cihazda kalır. Açarsan yurt dışındaki sunucuda şifreli yedeklenir ve diğer cihazlarla eşitlenir.',
     sync_on_title: 'Bulut yedekleme açılsın mı?',
     sync_on_confirm: 'Açarsanız çocuğunuzun adı, ilerlemesi ve (verdiyseniz) sağlık bilgileri şifrelenerek yurt dışındaki sunucularda (Vercel, Aiven) yedeklenir. Böylece telefon değişse de veriler kaybolmaz. İstediğiniz zaman kapatabilirsiniz; kapatınca buluttaki kopya silinir.',
@@ -1812,6 +1815,9 @@ const STRINGS = {
     sync_never: 'Not synced yet',
     sync_device_only: 'Data stays on this device',
     sync_toggle_label: 'Cloud backup',
+    privacy_section: 'Privacy',
+    analytics_toggle_label: 'Usage statistics',
+    analytics_toggle_hint: 'Counts which screens are used, anonymously, to help us improve the app. No names, answers or emails are sent.',
     sync_toggle_hint: 'When off, data stays only on this device. When on, it is backed up encrypted on servers abroad and synced with your other devices.',
     sync_on_title: 'Turn on cloud backup?',
     sync_on_confirm: "If you turn this on, your child's name, progress and (if given) health information are backed up encrypted on servers abroad (Vercel, Aiven), so nothing is lost if you change phones. You can turn it off at any time; the cloud copy is then deleted.",
@@ -2051,6 +2057,103 @@ function apiAuthHeaders() {
 // =============================================
 // HATA İZLEME — client hataları /api/log'a gider
 // =============================================
+// =============================================
+// KULLANIM ÖLÇÜMÜ — günlük giriş, ekranlar, hunideki adımlar.
+// Kişisel veri gönderilmez: yalnızca api/_events.js'teki olay adları ve
+// sabit değerler. Ad, cevap, e-posta, kullanıcı adı yok; hesapla bağlanmaz.
+// Ayarlar'dan kapatılabilir (lms_analytics_off). Yerel geliştirmede gönderilmez.
+// =============================================
+const _trackQueue = [];
+let _trackTimer = null;
+let _lastTrackedScreen = '';
+let _micPermTracked = false;
+
+function analyticsEnabled() {
+    try { return localStorage.getItem('lms_analytics_off') !== '1'; } catch (_) { return true; }
+}
+
+function _analyticsDeviceId() {
+    let id = null;
+    try { id = localStorage.getItem('lms_analytics_id'); } catch (_) {}
+    if (!id) {
+        const rand = (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '')
+            : Date.now().toString(36) + Math.random().toString(36).slice(2, 14);
+        id = 'a' + rand;
+        try { localStorage.setItem('lms_analytics_id', id); } catch (_) {}
+    }
+    return id;
+}
+
+function _analyticsPlatform() {
+    try {
+        if (typeof Capacitor !== 'undefined' && Capacitor.isNativePlatform()) return Capacitor.getPlatform();
+    } catch (_) {}
+    return 'web';
+}
+
+function _analyticsLocalDev() {
+    const h = location.hostname;
+    return _analyticsPlatform() === 'web' && (h === 'localhost' || h === '127.0.0.1' || location.protocol === 'file:');
+}
+
+function track(event, detail, value) {
+    if (!analyticsEnabled()) return;
+    const item = { e: event, t: Date.now() };
+    if (detail !== undefined && detail !== null) item.d = String(detail);
+    if (typeof value === 'number' && isFinite(value)) item.v = Math.max(0, Math.round(value));
+    _trackQueue.push(item);
+    if (_trackQueue.length >= 30) flushTrack();
+    else if (!_trackTimer) _trackTimer = setTimeout(flushTrack, 10000);
+}
+
+function flushTrack() {
+    clearTimeout(_trackTimer);
+    _trackTimer = null;
+    if (!_trackQueue.length) return;
+    const events = _trackQueue.splice(0, 30);
+    if (!analyticsEnabled() || _analyticsLocalDev()) return;
+    try {
+        fetch(API_BASE + '/api/log', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+                device: _analyticsDeviceId(),
+                platform: _analyticsPlatform(),
+                guest: isGuestUser(),
+                events
+            })
+        }).catch(() => {});
+    } catch (_) {}
+    if (_trackQueue.length) _trackTimer = setTimeout(flushTrack, 1000);
+}
+
+function setAnalyticsEnabled(on) {
+    try {
+        if (on) localStorage.removeItem('lms_analytics_off');
+        else localStorage.setItem('lms_analytics_off', '1');
+    } catch (_) {}
+    if (!on) { _trackQueue.length = 0; clearTimeout(_trackTimer); _trackTimer = null; }
+}
+window.setAnalyticsEnabled = setAnalyticsEnabled;
+
+function trackMicPerm(granted) {
+    if (_micPermTracked) return;
+    _micPermTracked = true;
+    track('mic_perm', granted ? 'granted' : 'denied');
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushTrack();
+});
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('a11yAnalytics');
+    if (toggle) toggle.checked = analyticsEnabled();
+    let first = false;
+    try { first = !localStorage.getItem('lms_analytics_id'); } catch (_) {}
+    track('app_open', first ? 'first' : 'return');
+});
+
 const _reportedErrors = new Set();
 
 function reportClientError(message, stack) {
@@ -2426,6 +2529,7 @@ async function showOnly(id, options = {}) {
             _updateBottomNav('game-container');
             return;
         }
+        track('session_end', 'left', turnCount || 0);
         currentTopic = '';
         therapySessionCompleted = false;
         stopSpeech();
@@ -2461,6 +2565,7 @@ async function showOnly(id, options = {}) {
         } catch (_) {}
     }
     currentScreenId = id;
+    if (id !== _lastTrackedScreen) { _lastTrackedScreen = id; track('screen', id); }
     if (id === 'menu-screen') {
         maybeShowOnboarding();
     }
@@ -2606,7 +2711,7 @@ function guestTrialUsed(kind) {
 function guestTryConsume(kind) {
     if (!isGuestUser()) return true;
     const used = _guestUsed();
-    if (used[kind]) { showGuestLimitModal(); return false; }
+    if (used[kind]) { showGuestLimitModal(kind); return false; }
     used[kind] = Date.now();
     try { localStorage.setItem('lms_guest_used', JSON.stringify(used)); } catch {}
     if (String(_authToken).startsWith('guest_')) {
@@ -2645,7 +2750,8 @@ function updateGuestBanner() {
     if (sub) { sub.setAttribute('data-i18n', subKey); sub.textContent = t(subKey); }
 }
 
-function showGuestLimitModal() {
+function showGuestLimitModal(kind) {
+    track('guest_limit_view', kind === 'obj' ? 'obj' : 'therapy');
     const modal = document.getElementById('guestLimitModal');
     if (modal) modal.style.display = 'flex';
 }
@@ -2661,7 +2767,7 @@ function guestCtaHtml() {
                 <strong>${t('guest_cta_title')}</strong>
                 <span>${t('guest_limit_sub')}</span>
             </div>
-            <button type="button" class="recovery-close-btn guest-cta-btn" onclick="guestExitToRegister()">${t('guest_limit_btn')}</button>
+            <button type="button" class="recovery-close-btn guest-cta-btn" onclick="guestExitToRegister('complete')">${t('guest_limit_btn')}</button>
         </div>`;
 }
 
@@ -2675,7 +2781,8 @@ function guestLimitToMenu() {
     goToMenu();
 }
 
-async function guestExitToRegister() {
+async function guestExitToRegister(from) {
+    track('guest_cta', from === 'complete' || from === 'modal' ? from : 'banner');
     closeGuestLimitModal();
     await clearAuthSessionLocal();
     showOnly('auth-screen');
@@ -3078,6 +3185,7 @@ async function goToMenu() {
         if (!confirmed) {
             return;
         }
+        track('session_end', 'left', turnCount || 0);
         currentTopic = '';
         therapySessionCompleted = false;
     }
@@ -4561,6 +4669,7 @@ function showTherapySessionComplete() {
     box.className = 'therapy-complete therapy-session-ui';
     box.id = 'therapyCompleteBox';
     const answered = sessionTotalQuestions || turnCount || 0;
+    track('session_end', 'completed', answered);
     const achName = escapeHtml(activeStudentName || childName || '');
     const achDate = new Date().toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long' });
     const unlockLine = firstCompletion && nextTopic
@@ -4763,7 +4872,7 @@ function onMapNodeTap(topicKey) {
     const state = getSpeechMapState();
     const index = SPEECH_MAP_TOPICS.findIndex(topic => topic.key === topicKey);
     if (index < 0) return;
-    if (!state.stars[topicKey] && guestTrialUsed('therapy')) { showGuestLimitModal(); return; }
+    if (!state.stars[topicKey] && guestTrialUsed('therapy')) { showGuestLimitModal('therapy'); return; }
     if (index >= speechMapUnlockedCount(state)) {
         const prev = SPEECH_MAP_TOPICS[index - 1];
         showToast(t('map_locked_toast').replace('{label}', prev.label));
@@ -4807,6 +4916,7 @@ function renderMapLevelOptions() {
 
 function chooseMapLevel(levelKey) {
     if (!THERAPY_LEVELS[levelKey]) return;
+    track('level_pick', levelKey);
     currentTherapyLevelKey = levelKey;
     const s = getSpeechMapState();
     s.level = levelKey;
@@ -4826,6 +4936,7 @@ function startMapTopic(topicKey) {
         return;
     }
     if (!guestTryConsume('therapy')) return;
+    track('session_start');
     currentMapTopic = topic;
     currentTherapyCategoryKey = topic.category;
     currentTopic = '';
@@ -5063,6 +5174,7 @@ document.addEventListener('keydown', e => {
 });
 
 let _onboardingStep = 0;
+let _obTrackedStep = -1;
 const ONBOARDING_STEPS = 3;
 
 function maybeShowOnboarding() {
@@ -5070,6 +5182,7 @@ function maybeShowOnboarding() {
     const modal = document.getElementById('onboardingModal');
     if (!modal) return;
     _onboardingStep = 0;
+    _obTrackedStep = -1;
     _renderOnboardingStep();
     modal.style.display = 'flex';
     dialogOpened(modal, finishOnboarding, document.getElementById('onboardingNextBtn'));
@@ -5088,15 +5201,17 @@ function _renderOnboardingStep() {
     }
     const nextBtn = document.getElementById('onboardingNextBtn');
     if (nextBtn) nextBtn.textContent = _onboardingStep === ONBOARDING_STEPS - 1 ? t('ob_start') : t('ob_next');
+    if (_onboardingStep !== _obTrackedStep) { _obTrackedStep = _onboardingStep; track('map_tour', _onboardingStep + 1); }
 }
 
 function nextOnboardingStep() {
-    if (_onboardingStep >= ONBOARDING_STEPS - 1) return finishOnboarding();
+    if (_onboardingStep >= ONBOARDING_STEPS - 1) return finishOnboarding(true);
     _onboardingStep++;
     _renderOnboardingStep();
 }
 
-function finishOnboarding() {
+function finishOnboarding(completed) {
+    if (!localStorage.getItem('lms_onboarding_done')) track('map_tour', completed === true ? 'done' : 'skip');
     localStorage.setItem('lms_onboarding_done', '1');
     const modal = document.getElementById('onboardingModal');
     if (modal) { modal.style.display = 'none'; dialogClosed(modal); }
@@ -5127,6 +5242,7 @@ function _renderIntroStep() {
     }
     const nextBtn = document.getElementById('introNextBtn');
     if (nextBtn) nextBtn.textContent = _introStep === INTRO_STEPS - 1 ? t('ob_start') : t('intro_next');
+    track('intro_step', _introStep + 1);
 }
 
 function nextIntroStep() {
@@ -5142,6 +5258,7 @@ function prevIntroStep() {
 }
 
 function finishIntro(skipped) {
+    if (skipped) track('intro_skip');
     localStorage.setItem('lms_intro_seen', '1');
     if (!skipped) localStorage.setItem('lms_onboarding_done', '1');
     const screen = document.getElementById('intro-screen');
@@ -5709,6 +5826,7 @@ function aacSentenceText(words) {
 
 function speakAacSentence() {
     if (!_aacSentence.length) return;
+    track('aac_speak');
     speakText(aacSentenceText(_aacSentence), null, _aacTtsRate);
 }
 
@@ -6048,6 +6166,7 @@ let _objStartRender = null, _objStopRender = null;
 
 async function goToObjectRecognition() {
     if (!guestTryConsume('obj')) return;
+    track('obj_start');
     showOnly('object-screen');
     document.getElementById('objComplete').style.display = 'none';
     document.querySelector('.object-canvas-card').style.display = '';
@@ -6338,6 +6457,7 @@ function _objComplete() {
     document.getElementById('objSkipBtn').style.display = 'none';
     document.getElementById('objFeedback').textContent = '';
     document.getElementById('objComplete').style.display = '';
+    track('obj_end', 'completed');
     document.getElementById('objGuestCta').innerHTML = guestCtaHtml();
     _saveObjResult().catch(() => {});
     addStars(_objErrors === 0 ? 3 : (_objErrors <= 2 ? 2 : 1));
@@ -6440,6 +6560,7 @@ async function recognizeSpeechOnce() {
             if (!avail || !avail.available) return '';
             try {
                 const perm = await native.requestPermissions();
+                trackMicPerm(!(perm && perm.speechRecognition === 'denied'));
                 if (perm && perm.speechRecognition === 'denied') return '';
             } catch (_) {}
             if (Capacitor.getPlatform() === 'ios') return await _recognizeSpeechOnceIos(native);
@@ -6464,10 +6585,14 @@ async function recognizeSpeechOnce() {
         let done = false;
         const finish = (val) => { if (done) return; done = true; try { recognition.stop(); } catch (_) {} resolve(val); };
         recognition.onresult = (e) => {
+            trackMicPerm(true);
             const text = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
             finish((text || '').trim());
         };
-        recognition.onerror = () => finish('');
+        recognition.onerror = (e) => {
+            if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) trackMicPerm(false);
+            finish('');
+        };
         recognition.onend = () => finish('');
         setTimeout(() => finish(''), isSafari ? 6000 : 8000);
         try { recognition.start(); } catch (_) { finish(''); }
@@ -6804,6 +6929,7 @@ async function continueAsGuest() {
 
     if (started) {
         _authToken = started.token;
+        track('guest_start', 'server');
         warmTts();
         // Sunucudaki hak durumu yereldekini ezer — uygulama silinip yeniden
         // kurulduğunda kota kaldığı yerden devam eder
@@ -6813,6 +6939,7 @@ async function continueAsGuest() {
         try { localStorage.setItem('lms_guest_used', JSON.stringify(used)); } catch (_) {}
     } else {
         _authToken = 'demo_' + Date.now();
+        track('guest_start', 'local');
     }
     _authUser = { username: 'guest', displayName: _lang === 'en' ? 'Guest' : 'Misafir' };
     await DB.initEncryption(_authToken).catch(() => {});
@@ -7101,9 +7228,14 @@ function regWizReset() {
     regWizRender();
 }
 
+let _regTrackedStep = 0;
 function regWizRender() {
     const form = document.getElementById('registerForm');
     if (!form) return;
+    if (_regStep !== _regTrackedStep && form.offsetParent !== null) {
+        _regTrackedStep = _regStep;
+        track('register_step', ['email', 'password', 'username'][_regStep - 1]);
+    }
     form.querySelectorAll('.wiz-step').forEach(step => {
         step.classList.toggle('active', Number(step.getAttribute('data-step')) === _regStep);
     });
@@ -7267,6 +7399,7 @@ async function exitVerifyModal() {
     }
 
     const exitMode = _verifyModalExitMode;
+    if (exitMode === 'delete_signup') track('verify_exit');
     if (exitMode === 'delete_signup' && _authToken && !_authToken.startsWith('demo_')) {
         await authApi('delete', { token: _authToken });
         await clearAuthSessionLocal();
@@ -7341,6 +7474,7 @@ async function submitEmailVerification() {
             if (res.email) _authUser.email = res.email;
             _authUser.emailVerified = true;
         }
+        track('verify_ok');
         closeVerifyModal();
         if (typeof postVerifyAction === 'function') await postVerifyAction();
         showToast(t('verify_success'));
@@ -7466,6 +7600,7 @@ async function handleLogin(e) {
     }
     if (!res.ok) return showAuthError(t(res.error) || t('auth_fill_all'));
     _authToken = res.token;
+    track('login_ok');
     warmTts();
     _authUser  = {
         username: username.toLowerCase(),
@@ -7524,6 +7659,7 @@ async function handleRegister(e) {
     }
     if (!res.ok) return showAuthError(t(res.error) || t('auth_fill_all'));
     _authToken = res.token;
+    track('register_ok');
     warmTts();
     _authUser  = {
         username: username.toLowerCase(),
@@ -7569,6 +7705,7 @@ function openKvkkModal(e) {
         <p><strong>Saklama Süresi:</strong> Hesap silinene kadar. Uygulama içi "Hesabı Sil" ile tüm veriler anında, e-posta ile iletilen silme talepleri en geç 30 gün içinde kalıcı olarak silinir. Kişisel bilgi içermeyen teknik hata kayıtları en fazla 30 gün saklanır.</p>
         <p><strong>Aktarılan Taraflar:</strong> Vercel (barındırma altyapısı), Aiven (veritabanı), Gmail SMTP (e-posta gönderimi), Pexels (görsel içerik). Seslendirme (metin okuma) kendi sunucumuzda yerel olarak yapılır; bu amaçla hiçbir veri üçüncü tarafa aktarılmaz. Bu hizmetler yalnızca teknik işleme amacıyla kullanılmakta olup kişisel verileriniz pazarlama amaçlı üçüncü taraflarla paylaşılmamaktadır.</p>
         <p><strong>Misafir Modu:</strong> Kayıt olmadan deneme yapıldığında öğrenci bilgileri yalnızca cihazınızda saklanır, sunucuya gönderilmez. Deneme hakkının kötüye kullanılmasını önlemek için cihaz kimliğinin geri döndürülemez bir karma (hash) özeti sunucuda tutulur; bu özet kimliğinizle ilişkilendirilmez. Uygulamayı iyileştirmek için bu kayıtta yalnızca hangi deneme adımlarına ulaşıldığı (öğrenci profilinin oluşturulması, konuşma pratiği ve nesne tanımanın denenmesi) ve zamanı tutulur; ad ya da başka bir bilgi tutulmaz. Konuşma pratiğindeki geri bildirimler cihazda, önceden hazırlanmış metinlerden seçilir; çocuğun yanıtları hiçbir sunucuya veya yapay zekâ hizmetine gönderilmez.</p>
+        <p><strong>Kullanım İstatistikleri:</strong> Uygulamayı iyileştirmek için hangi ekranların açıldığı ve hangi adımlara ulaşıldığı (ör. öğrenci profili oluşturuldu, seans başladı ya da bitti, mikrofon izni verildi) adsız olarak sayılır. Bu kayıtlarda ad, kullanıcı adı, e-posta, çocuğun cevapları ya da IP adresi tutulmaz ve hesabınızla ilişkilendirilmez; cihaz yalnızca uygulamanın oluşturduğu rastgele bir kimliğin geri döndürülemez karma (hash) özetiyle ayırt edilir. Kayıtlar kendi veritabanımızda (Aiven) 90 gün tutulur; üçüncü taraf analiz hizmeti kullanılmaz. Hukuki sebep: hizmetin iyileştirilmesi için meşru menfaat (md. 5/2-f). Ayarlar › Gizlilik › Kullanım istatistikleri anahtarıyla istediğiniz an kapatabilirsiniz.</p>
         <p><strong>Haklarınız (KVKK Md. 11):</strong> Verilerinize erişim, düzeltme, silme, işlemeyi kısıtlama ve taşıma haklarına sahipsiniz. Talepleriniz için uygulama içi "Hesabı Sil" veya "Verilerimi İndir" özelliklerini kullanabilirsiniz.</p>
         <h4>Gizlilik Politikası</h4>
         <p>YıldızCan, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında kişisel verilerinizi korumayı taahhüt eder. Çocuklara ait veriler yalnızca eğitim amacıyla işlenir, hiçbir koşulda satılmaz veya reklam amacıyla kullanılmaz.</p>
@@ -7587,6 +7724,7 @@ function openKvkkModal(e) {
         <p><strong>Retention:</strong> Until account deletion. In-app "Delete Account" removes all data immediately; deletion requests sent by email are fulfilled within 30 days. Technical error logs containing no personal information are kept for at most 30 days.</p>
         <p><strong>Third Parties:</strong> Vercel (hosting), Aiven (database), Gmail SMTP (email delivery), Pexels (images). Speech synthesis runs locally on our own server; no data is transferred to any third party for this purpose. These services are used for technical processing only — your data is never shared with third parties for marketing purposes.</p>
         <p><strong>Guest Mode:</strong> When trying the app without an account, student data stays on your device only and is not sent to the server. To prevent abuse of the free trial, an irreversible hash of your device identifier is kept on the server; it is never linked to your identity. Speech practice feedback is chosen on the device from pre-written texts; the child's answers are never sent to any server or AI service.</p>
+        <p><strong>Usage Statistics:</strong> To improve the app, we count anonymously which screens are opened and which steps are reached (e.g. student profile created, session started or finished, microphone permission granted). These records contain no names, usernames, emails, children's answers or IP addresses and are not linked to your account; a device is told apart only by an irreversible hash of a random ID the app creates. Records are kept in our own database (Aiven) for 90 days; no third-party analytics service is used. Legal basis: legitimate interest in improving the service (Art. 5/2-f). You can turn it off at any time under Settings › Privacy › Usage statistics.</p>
         <p><strong>Your Rights:</strong> You have the right to access, correct, delete, restrict processing, and port your data. Use the in-app "Delete Account" or "Export My Data" features to exercise these rights.</p>
         <h4>Privacy Policy</h4>
         <p>YıldızCan is committed to protecting your personal data. Student data is processed solely for educational purposes and will never be sold or used for advertising.</p>
@@ -7979,12 +8117,15 @@ function wizHealthConsentChanged() {
 
 function wizReset() {
     _wizStep = 1;
+    _wizTrackedStep = 0;
     wizRender();
 }
 
+let _wizTrackedStep = 0;
 function wizRender() {
     const form = document.getElementById('loginAddForm');
     if (!form) return;
+    if (_wizStep !== _wizTrackedStep) { _wizTrackedStep = _wizStep; track('wiz_step', _wizStep); }
     form.querySelectorAll('.wiz-step').forEach(step => {
         step.classList.toggle('active', Number(step.getAttribute('data-step')) === _wizStep);
     });
@@ -8109,6 +8250,7 @@ async function createStudentFromLogin() {
     onAuthSuccessWithStudent(student);
     if (!existing) {
         // Ölçüm: misafir profil adımını geçti (ad sunucuya gitmez, yalnızca "oluşturuldu" işareti)
+        track('wiz_done');
         if (_authToken && String(_authToken).startsWith('guest_')) {
             authApi('guest_use', { token: _authToken, kind: 'profile' }).catch(() => {});
         }

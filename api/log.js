@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { query } from './_db.js';
 import { checkRateLimit } from './_rateLimit.js';
 import { allowOrigin } from './_cors.js';
+import { cleanBatch } from './_events.js';
 
 function safeCompare(a, b) {
     const bufA = Buffer.from(String(a || ''));
@@ -23,6 +24,53 @@ async function ensureTable() {
         created_at TIMESTAMPTZ DEFAULT now()
     )`);
     _tableEnsured = true;
+}
+
+// Kullanım ölçümü. Kişisel veri yok: cihaz kimliği uygulamanın kendi rastgele
+// kimliğinin pepper'lı hash'i, IP saklanmaz, hesapla ilişkilendirilmez. 90 gün tutulur.
+let _eventsEnsured = false;
+async function ensureEventsTable() {
+    if (_eventsEnsured) return;
+    await query(`CREATE TABLE IF NOT EXISTS analytics_events (
+        id        BIGSERIAL PRIMARY KEY,
+        ts        TIMESTAMPTZ NOT NULL DEFAULT now(),
+        day       DATE NOT NULL DEFAULT (now() AT TIME ZONE 'Europe/Istanbul')::date,
+        device    TEXT NOT NULL,
+        platform  TEXT NOT NULL,
+        is_guest  BOOLEAN NOT NULL DEFAULT false,
+        event     TEXT NOT NULL,
+        detail    TEXT,
+        value     INT
+    )`);
+    await query('CREATE INDEX IF NOT EXISTS analytics_events_day ON analytics_events (day)');
+    await query('CREATE INDEX IF NOT EXISTS analytics_events_event_day ON analytics_events (event, day)');
+    await query("DELETE FROM analytics_events WHERE ts < now() - interval '90 days'").catch(() => {});
+    _eventsEnsured = true;
+}
+
+function hashDevice(raw) {
+    const pepper = process.env.AUTH_PEPPER || '';
+    return crypto.createHash('sha256').update('analytics:' + pepper + ':' + raw).digest('hex').slice(0, 32);
+}
+
+async function saveEvents(req, res) {
+    // Hızı ölç ama sayma: sınır aşılırsa olaylar sessizce düşer, uygulama etkilenmez
+    if (!(await checkRateLimit('events:' + clientIp(req), 600))) return res.json({ ok: true });
+    const batch = cleanBatch(req.body);
+    if (!batch) return res.json({ ok: true });
+    await ensureEventsTable();
+    const device = hashDevice(batch.device);
+    const params = [];
+    const rows = batch.events.map((ev, i) => {
+        const b = i * 7;
+        params.push(new Date(ev.ts), device, batch.platform, batch.guest, ev.event, ev.detail, ev.value);
+        return `($${b + 1}, ($${b + 1}::timestamptz AT TIME ZONE 'Europe/Istanbul')::date, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6}, $${b + 7})`;
+    });
+    await query(
+        `INSERT INTO analytics_events (ts, day, device, platform, is_guest, event, detail, value) VALUES ${rows.join(', ')}`,
+        params
+    );
+    return res.json({ ok: true });
 }
 
 function clientIp(req) {
@@ -48,6 +96,10 @@ export default async function handler(req, res) {
     if (req.method === 'OPTIONS') return res.status(200).end();
 
     try {
+        if (req.method === 'POST' && req.body && Array.isArray(req.body.events)) {
+            return await saveEvents(req, res);
+        }
+
         await ensureTable();
 
         if (req.method === 'POST') {
