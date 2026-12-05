@@ -1080,14 +1080,14 @@ document.addEventListener('DOMContentLoaded', function(){
 <div id="aac-screen">
     <div class="aac-board">
         <div class="aac-sentence-bar">
-            <button type="button" class="aac-home-btn" onclick="goToMenu()" aria-label="Menüye dön"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button type="button" class="aac-home-btn" onclick="goToMenu()" aria-label="Menüye dön" data-i18n-aria="aac_aria_back"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
             <div id="aacSentenceWords" class="aac-sentence-words">
                 <span class="aac-sentence-placeholder" data-i18n="aac_sentence_placeholder">Kart seç, cümle oluştur...</span>
             </div>
             <div class="aac-sentence-actions">
-                <button type="button" class="aac-action-btn speak" id="aacSpeakBtn" onclick="speakAacSentence()" aria-label="Cümleyi seslendir" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
-                <button type="button" class="aac-action-btn undo" id="aacUndoBtn" onclick="removeLastAacWord()" aria-label="Son kelimeyi sil" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-backspace"/></svg></button>
-                <button type="button" class="aac-action-btn clear" onclick="clearAacSentence()" aria-label="Cümleyi temizle"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+                <button type="button" class="aac-action-btn speak" id="aacSpeakBtn" onclick="speakAacSentence()" aria-label="Cümleyi seslendir" data-i18n-aria="aac_aria_speak" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+                <button type="button" class="aac-action-btn undo" id="aacUndoBtn" onclick="removeLastAacWord()" aria-label="Son kelimeyi sil" data-i18n-aria="aac_aria_undo" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-backspace"/></svg></button>
+                <button type="button" class="aac-action-btn clear" onclick="clearAacSentence()" aria-label="Cümleyi temizle" data-i18n-aria="aac_aria_clear"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
         </div>
         <div class="aac-cats" id="aacCats"></div>
@@ -1311,16 +1311,16 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="aac-search-box th-aac-box">
         <div class="aac-search-head">
             <h3 data-i18n="therapy_card_answer_btn">Kartla Yanıtla</h3>
-            <button type="button" class="aac-search-close" onclick="document.getElementById('therapy-aac-modal').style.display='none'" aria-label="Kapat"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+            <button type="button" class="aac-search-close" onclick="document.getElementById('therapy-aac-modal').style.display='none'" aria-label="Kapat" data-i18n-aria="close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="th-aac-tabs" id="thAacTabs"></div>
         <div class="th-aac-grid" id="thAacGrid"></div>
         <div class="th-aac-sentence-bar">
             <div id="thAacSentence" class="th-aac-sentence-words"></div>
             <div class="aac-sentence-actions">
-                <button type="button" class="aac-action-btn speak" id="thAacSpeakBtn" onclick="submitTherapyAacAnswer()" aria-label="Yanıtı gönder" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg></button>
-                <button type="button" class="aac-action-btn undo" id="thAacUndoBtn" onclick="removeLastTherapyAacWord()" aria-label="Son kelimeyi sil" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-backspace"/></svg></button>
-                <button type="button" class="aac-action-btn clear" onclick="clearTherapyAacSentence()" aria-label="Cümleyi temizle"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+                <button type="button" class="aac-action-btn speak" id="thAacSpeakBtn" onclick="submitTherapyAacAnswer()" aria-label="Yanıtı gönder" data-i18n-aria="aac_aria_send" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <button type="button" class="aac-action-btn undo" id="thAacUndoBtn" onclick="removeLastTherapyAacWord()" aria-label="Son kelimeyi sil" data-i18n-aria="aac_aria_undo" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-backspace"/></svg></button>
+                <button type="button" class="aac-action-btn clear" onclick="clearTherapyAacSentence()" aria-label="Cümleyi temizle" data-i18n-aria="aac_aria_clear"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
         </div>
     </div>

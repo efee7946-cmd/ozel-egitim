@@ -263,6 +263,12 @@ const STRINGS = {
     weekday_fri: 'Cum', weekday_sat: 'Cmt', weekday_sun: 'Paz',
     // AAC ekranı
     aac_sentence_placeholder: 'Kart seç, cümle oluştur...',
+    aac_aria_back: 'Menüye dön',
+    aac_aria_speak: 'Cümleyi seslendir',
+    aac_aria_undo: 'Son kelimeyi sil',
+    aac_aria_clear: 'Cümleyi temizle',
+    aac_aria_send: 'Yanıtı gönder',
+    aac_aria_remove: '{word}: çıkar',
     aac_edit_btn: 'Düzenle',
     aac_edit_done: 'Bitti',
     aac_hold_to_edit: 'Düzenlemek için 2 saniye basılı tutun',
@@ -1243,6 +1249,12 @@ const STRINGS = {
     weekday_fri: 'Fri', weekday_sat: 'Sat', weekday_sun: 'Sun',
     // AAC screen
     aac_sentence_placeholder: 'Pick a card, build a sentence...',
+    aac_aria_back: 'Back to menu',
+    aac_aria_speak: 'Speak the sentence',
+    aac_aria_undo: 'Delete last word',
+    aac_aria_clear: 'Clear the sentence',
+    aac_aria_send: 'Send answer',
+    aac_aria_remove: 'Remove {word}',
     aac_edit_btn: 'Edit',
     aac_edit_done: 'Done',
     aac_hold_to_edit: 'Hold for 2 seconds to edit',
@@ -1994,6 +2006,9 @@ function applyLang() {
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
   });
   document.querySelectorAll('.pw-toggle').forEach(btn => {
     const input = btn.parentElement && btn.parentElement.querySelector('input');
@@ -4327,7 +4342,7 @@ function _updateTherapyAacSentence() {
     }
     setDisabled('thAacUndoBtn', false);
     wrap.innerHTML = _thAacSentence.map((w, i) => `
-        <button type="button" class="aac-word-chip" onclick="removeTherapyAacWord(${i})" aria-label="${escapeHtml(w.label)}: çıkar">${escapeHtml(w.label)} <svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button type="button" class="aac-word-chip" onclick="removeTherapyAacWord(${i})" aria-label="${escapeHtml(t('aac_aria_remove').replace('{word}', w.label))}">${escapeHtml(w.label)} <svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     `).join('');
     if (btn) btn.disabled = false;
 }
@@ -5612,7 +5627,7 @@ function _aacUpdateSentenceBar() {
     }
     setDisabled('aacUndoBtn', false);
     wrap.innerHTML = _aacSentence.map((w, i) => `
-        <button type="button" class="aac-word-chip" onclick="removeAacWord(${i})" aria-label="${escapeHtml(w.label)}: çıkar">${escapeHtml(w.label)} <svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button type="button" class="aac-word-chip" onclick="removeAacWord(${i})" aria-label="${escapeHtml(t('aac_aria_remove').replace('{word}', w.label))}">${escapeHtml(w.label)} <svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     `).join('');
     wrap.scrollLeft = wrap.scrollWidth;
     if (speakBtn) speakBtn.disabled = false;

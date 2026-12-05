@@ -110,7 +110,7 @@
         { key: 'place_bathroom',  label: 'Banyoya',     spoken: 'Banyoya gitmek istiyorum',    visual: { type: 'emoji', value: '🛁' } },
         { key: 'place_room',      label: 'Odama',       spoken: 'Odama gitmek istiyorum',      visual: { type: 'emoji', value: '🛏️' } },
         { key: 'place_kitchen',   label: 'Mutfağa',     spoken: 'Mutfağa gitmek istiyorum',    visual: { type: 'emoji', value: '🍳' } },
-        { key: 'place_playground',label: 'Parka gidek', spoken: 'Oyun parkına gidelim',        visual: { type: 'emoji', value: '🎡' } },
+        { key: 'place_playground',label: 'Oyun parkına', spoken: 'Oyun parkına gidelim',      visual: { type: 'emoji', value: '🎡' } },
         { key: 'place_library',   label: 'Kütüphane',   spoken: 'Kütüphaneye gitmek istiyorum',visual: { type: 'emoji', value: '📖' } },
       ],
     },
