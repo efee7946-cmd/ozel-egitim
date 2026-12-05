@@ -169,6 +169,8 @@ async function ensureGuestTable() {
         created_at    TIMESTAMPTZ DEFAULT now(),
         last_seen     TIMESTAMPTZ DEFAULT now()
     )`);
+    // Ölçüm: misafir öğrenci profilini oluşturdu mu (yalnızca zaman; ad/tanı sunucuya gelmez).
+    await query(`ALTER TABLE guest_devices ADD COLUMN IF NOT EXISTS profile_at TIMESTAMPTZ`);
     // Saklama süresi: 1 yıl kullanılmayan misafir cihaz kaydı silinir (KVKK m.7).
     await query(`DELETE FROM guest_devices WHERE last_seen < now() - interval '1 year'`).catch(() => {});
     _guestTableEnsured = true;
@@ -528,6 +530,14 @@ export default async function handler(req, res) {
             const g = await guestByToken(token);
             if (!g) return res.status(401).json({ error: 'Geçersiz oturum' });
             const { kind } = req.body || {};
+            if (kind === 'profile') {
+                await ensureGuestTable();
+                await query(
+                    `UPDATE guest_devices SET profile_at = COALESCE(profile_at, now()), last_seen = now() WHERE device_hash = $1`,
+                    [g.device_hash]
+                );
+                return res.json({ ok: true });
+            }
             const column = kind === 'therapy' ? 'therapy_used' : (kind === 'obj' ? 'obj_used' : null);
             if (!column) return res.status(400).json({ error: 'Geçersiz istek' });
             await query(

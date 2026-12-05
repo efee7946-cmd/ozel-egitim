@@ -8108,6 +8108,10 @@ async function createStudentFromLogin() {
     childName = student.name;
     onAuthSuccessWithStudent(student);
     if (!existing) {
+        // Ölçüm: misafir profil adımını geçti (ad sunucuya gitmez, yalnızca "oluşturuldu" işareti)
+        if (_authToken && String(_authToken).startsWith('guest_')) {
+            authApi('guest_use', { token: _authToken, kind: 'profile' }).catch(() => {});
+        }
         if (_mobileFirstLaunchActive) _mobileFirstLaunchStep = 1;
         maybeStartFirstPractice();
     }
