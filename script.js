@@ -4806,6 +4806,7 @@ async function loadNext() {
     currentObj = unaskedQuestions[rIndex];
     unaskedQuestions.splice(rIndex, 1);
     updateProgressBar();
+    prefetchSpeech(currentObj.q);
 
     const vEl = document.getElementById('v');
     if (!sessionData.therapyTurns.length && turnCount === 0) {
@@ -5216,6 +5217,13 @@ function warmTts() {
     if (_ttsWarmed || !_authToken || String(_authToken).startsWith('demo_')) return;
     _ttsWarmed = true;
     fetchTtsBlob(t('tts_warm')).catch(() => { _ttsWarmed = false; });
+}
+
+// Soru sesi video yüklenirken istenir; soru ekrana gelince önbellekten hemen çalar.
+function prefetchSpeech(text) {
+    if (!text || !_authToken || String(_authToken).startsWith('demo_')) return;
+    const clean = sanitizeForSpeech(text);
+    if (clean) fetchTtsBlob(clean).catch(() => {});
 }
 
 // Ses sunucudan gelirken (yaklaşık 0,4 sn'den uzun sürerse) ekranın üstünde bekleme göstergesi çıkar.
