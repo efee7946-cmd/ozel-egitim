@@ -2591,6 +2591,10 @@ function _guestUsed() {
     try { return JSON.parse(localStorage.getItem('lms_guest_used')) || {}; } catch { return {}; }
 }
 
+function guestTrialUsed(kind) {
+    return isGuestUser() && !!_guestUsed()[kind];
+}
+
 function guestTryConsume(kind) {
     if (!isGuestUser()) return true;
     const used = _guestUsed();
@@ -2643,6 +2647,11 @@ function guestCtaHtml() {
 function closeGuestLimitModal() {
     const modal = document.getElementById('guestLimitModal');
     if (modal) modal.style.display = 'none';
+}
+
+function guestLimitToMenu() {
+    closeGuestLimitModal();
+    goToMenu();
 }
 
 async function guestExitToRegister() {
@@ -4637,6 +4646,8 @@ function renderSpeechMap() {
     detectMapAssets();
     const state = getSpeechMapState();
     const unlocked = speechMapUnlockedCount(state);
+    // Konuşma hakkını kullanmış misafirde açık konu kalmaz: kayıt olunca açılır.
+    const guestOut = guestTrialUsed('therapy');
     const doneCount = SPEECH_MAP_TOPICS.filter(topic => state.stars[topic.key]).length;
 
     const starEl = document.getElementById('mapStarCount');
@@ -4662,7 +4673,7 @@ function renderSpeechMap() {
         const row = Math.floor(i / 3);
         const col = isLast ? 1 : (row % 2 ? 2 - (i % 3) : i % 3);
         const stars = state.stars[topic.key] || 0;
-        const status = stars ? 'done' : (i < unlocked ? 'current' : 'locked');
+        const status = stars ? 'done' : (i < unlocked && !guestOut ? 'current' : 'locked');
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -4731,6 +4742,7 @@ function onMapNodeTap(topicKey) {
     const state = getSpeechMapState();
     const index = SPEECH_MAP_TOPICS.findIndex(topic => topic.key === topicKey);
     if (index < 0) return;
+    if (!state.stars[topicKey] && guestTrialUsed('therapy')) { showGuestLimitModal(); return; }
     if (index >= speechMapUnlockedCount(state)) {
         const prev = SPEECH_MAP_TOPICS[index - 1];
         showToast(t('map_locked_toast').replace('{label}', prev.label));
@@ -6587,6 +6599,7 @@ window.toggleRoutineReminder = toggleRoutineReminder;
 window.renderWeeklySummaryCard = renderWeeklySummaryCard;
 window.guestExitToRegister = guestExitToRegister;
 window.closeGuestLimitModal = closeGuestLimitModal;
+window.guestLimitToMenu = guestLimitToMenu;
 // Yeni özellikler
 window.goToSchedule = goToSchedule;
 window.goToAac = goToAac;
