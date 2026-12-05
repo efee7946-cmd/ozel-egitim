@@ -206,6 +206,7 @@ const STRINGS = {
     change_student: 'Öğrenci Değiştir',
     thinking: 'Düşünüyorum...',
     tts_wait: 'Ses hazırlanıyor',
+    tts_warm: 'Merhaba',
     mic_start: 'Mikrofon',
     send_btn: 'Gönder',
     session_end: 'Oturumu Bitir',
@@ -1185,6 +1186,7 @@ const STRINGS = {
     change_student: 'Change Student',
     thinking: 'Thinking...',
     tts_wait: 'Getting the voice ready',
+    tts_warm: 'Hello',
     mic_start: 'Microphone',
     send_btn: 'Send',
     session_end: 'End Session',
@@ -5206,6 +5208,15 @@ function fetchTtsBlob(text) {
     return p;
 }
 
+// Ses sunucusu bir süre boş kalınca kapanır ve ilk ses ~7 sn gecikir. Oturum açılır açılmaz
+// arka planda kısa bir ses istenir; kullanıcı öğrenci seçip etkinliğe gelene kadar sunucu uyanır.
+let _ttsWarmed = false;
+function warmTts() {
+    if (_ttsWarmed || !_authToken || isGuestUser()) return;
+    _ttsWarmed = true;
+    fetchTtsBlob(t('tts_warm')).catch(() => { _ttsWarmed = false; });
+}
+
 // Ses sunucudan gelirken (yaklaşık 0,4 sn'den uzun sürerse) ekranın üstünde bekleme göstergesi çıkar.
 let _ttsWaitId = 0;
 function setTtsWaitVisible(visible) {
@@ -6578,6 +6589,7 @@ async function checkAuthSession() {
         if (savedToken && savedUser) {
             _authToken = savedToken;
             _authUser  = savedUser;
+            warmTts();
             await DB.initEncryption(savedDataKey || savedToken).catch(() => {});
             const res = await authApi('verify', { token: savedToken });
             if (res && !res.valid && !res.fallback) {
@@ -7253,6 +7265,7 @@ async function handleResetPassword(e) {
     if (!res.ok) return showAuthError(t(res.error) || t('AUTH_RESET_CODE_INVALID'));
 
     _authToken = res.token;
+    warmTts();
     _authUser  = { username: res.username || identifier.toLowerCase(), displayName: res.displayName };
     await DB.initEncryption(res.dataKey || res.token);
     DB.set(authStorageKey(), _authToken);
@@ -7339,6 +7352,7 @@ async function handleLogin(e) {
     }
     if (!res.ok) return showAuthError(t(res.error) || t('auth_fill_all'));
     _authToken = res.token;
+    warmTts();
     _authUser  = {
         username: username.toLowerCase(),
         displayName: res.displayName,
@@ -7396,6 +7410,7 @@ async function handleRegister(e) {
     }
     if (!res.ok) return showAuthError(t(res.error) || t('auth_fill_all'));
     _authToken = res.token;
+    warmTts();
     _authUser  = {
         username: username.toLowerCase(),
         displayName: res.displayName,
