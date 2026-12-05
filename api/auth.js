@@ -496,8 +496,10 @@ export default async function handler(req, res) {
         }
 
         /* ---- MİSAFİR BAŞLAT (cihaz başına kalıcı deneme hakkı) ---- */
+        // Okul laboratuvarında bütün bilgisayarlar tek IP'yi paylaşır; 20 sınırı
+        // bir sınıfın son öğrencilerini sunucusuz demo moduna düşürüyordu.
         if (action === 'guest_start') {
-            if (!(await checkRateLimit('guest_start_ip:' + getClientIp(req), 20)))
+            if (!(await checkRateLimit('guest_start_ip:' + getClientIp(req), 100)))
                 return res.status(429).json({ error: 'AUTH_RATE_LIMITED' });
             const rawId = String(req.body?.deviceId || '').trim();
             if (rawId.length < 8 || rawId.length > 128)
