@@ -1,0 +1,20 @@
+# Vercel'e gönderilmeyen dosyalar: site ve api/ bunları kullanmaz.
+# Her dağıtım daha az yer tutar, bu dosyalar da herkese açık adreste görünmez.
+# Derleme (npm run build) scripts/setup-piper.js ve build-web.js'i kullanır, onlar kalır.
+
+/android
+/ios
+/store-assets
+/tests
+/.github
+/.claude
+/docs
+
+/scripts/*
+!/scripts/setup-piper.js
+
+/server.js
+/schema.sql
+/playwright.config.js
+/capacitor.config.json
+/*.md

@@ -5230,8 +5230,8 @@ function maybeShowIntro() {
 }
 
 function _renderIntroStep() {
-    const track = document.getElementById('introTrack');
-    if (track) track.style.transform = 'translateX(-' + (_introStep * 100) + '%)';
+    const slides = document.getElementById('introTrack');
+    if (slides) slides.style.transform = 'translateX(-' + (_introStep * 100) + '%)';
     document.querySelectorAll('#intro-screen .intro-slide').forEach(el => {
         el.classList.toggle('active', Number(el.dataset.step) === _introStep);
     });
