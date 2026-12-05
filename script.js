@@ -3882,7 +3882,7 @@ function _loadFallbackVideo(vEl) {
     vEl.onloadeddata = function() {
         clearTimeout(t);
         vEl.play().catch(function() {});
-        setTimeout(function() { startQuestion(); }, 1200);
+        setTimeout(function() { startQuestion(); }, VIDEO_LEAD_MS);
     };
     vEl.onerror = function() { clearTimeout(t); startQuestion(); };
 }
@@ -4786,6 +4786,9 @@ function getBestVideoUrl(videoFiles) {
     return sd ? sd.link : mp4Files[0].link;
 }
 
+// Video başladıktan sonra soru gelmeden önce çocuğun videoya bakacağı süre.
+const VIDEO_LEAD_MS = 1000;
+
 async function loadNext() {
     if (isWaiting) return;
     const completeBox = document.getElementById('therapyCompleteBox');
@@ -4840,7 +4843,7 @@ async function loadNext() {
                 clearTimeout(videoTimeout);
                 var p = vEl.play();
                 if (p !== undefined) p.catch(function() {});
-                setTimeout(function() { startQuestion(); }, 2000);
+                setTimeout(function() { startQuestion(); }, VIDEO_LEAD_MS);
             };
             vEl.onerror = function() { clearTimeout(videoTimeout); startQuestion(); };
         } else {
