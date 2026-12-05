@@ -4328,7 +4328,7 @@ async function submitTherapyAacAnswer() {
         showToast(t('therapy_wait_turn'));
         return;
     }
-    const text = _thAacSentence.map(w => w.spoken).join(' ');
+    const text = aacSentenceText(_thAacSentence);
     document.getElementById('therapy-aac-modal').style.display = 'none';
     _thAacSentence = [];
     if (micBtn) micBtn.disabled = true;
@@ -5608,9 +5608,17 @@ function removeAacWord(index) {
     _aacUpdateSentenceBar();
 }
 
+// Tek kart kendi tam cümlesini söyler ("Su istiyorum"). Birden çok kartta her kartın
+// cümlesi art arda okununca "İstiyorum Su istiyorum" gibi tekrarlar çıkıyordu; kartların
+// kısa adları çocuğun dizdiği sırayla okunur.
+function aacSentenceText(words) {
+    if (words.length === 1) return words[0].spoken || words[0].label;
+    return words.map(w => w.label).join(' ');
+}
+
 function speakAacSentence() {
     if (!_aacSentence.length) return;
-    speakText(_aacSentence.map(w => w.spoken).join(' '), null, _aacTtsRate);
+    speakText(aacSentenceText(_aacSentence), null, _aacTtsRate);
 }
 
 function clearAacSentence() {
