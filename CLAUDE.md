@@ -35,6 +35,7 @@ Tüm anahtarlar `lms_` öneki ile başlar: `lms_students`, `lms_obj_results_<stu
 ## Dış API'ler
 - Yapay zekâ servisi yok. Konuşma pratiği cevapları cihazda hazır metinlerden seçilir (`reply-engine.js` + `therapy-replies.js`, test: `node --test scripts/reply-engine.test.mjs`). Haftalık özet, rapor değerlendirmesi ve BEP taslağı `report-text.js` ile kurallı üretilir. `/api/chat` ve admin `generate`/`analyze` 410 döner.
 - TTS için env yok — seslendirme sunucuda yerel yapılır (`api/tts.js`): Türkçe **EMA Lightning** (`api/_ema.js`, onnxruntime-web WASM), İngilizce **Piper** (`en_US-lessac-medium`). Oturum açılınca (sunucu kimlikli misafir dahil) `warmTts()` sunucuyu arka planda uyandırır; ses yine de 0,4 sn'de gelmezse ekranda `.tts-wait` göstergesi çıkar. Bulut TTS servisi kullanılmaz; gizlilik politikası da bunu böyle beyan eder.
+- Misafir kayıt daveti (`guestCtaHtml()`, "Deneme bitti" penceresi, menü şeridi) kaydı yapacak yetişkine "siz" diye seslenir, emoji kullanmaz ve yalnızca kayıtla gerçekten açılanı söyler. Misafir verisi yeni hesaba taşınmadığı için "ilerlemeniz kaybolmaz" yazılmaz. Kurallar katalogda: Kayıt daveti.
 - `PEXELS_KEY` — Pexels fotoğraf/video
 - `GMAIL_USER` + `GMAIL_APP_PASSWORD` — Gmail SMTP (şifre sıfırlama/doğrulama kodları)
 - `DATABASE_URL` — PostgreSQL/Aiven bağlantısı

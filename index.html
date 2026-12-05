@@ -513,8 +513,8 @@
     <!-- Misafir modu şeridi -->
     <button type="button" id="guestBanner" class="menu-banner" style="display:none" onclick="guestExitToRegister()">
         <span class="menu-banner-text">
-            <strong data-i18n="guest_banner_title">👀 Misafir modundasın — deneme hakkın: 1 konuşma pratiği + 1 nesne tanıma</strong>
-            <small data-i18n="guest_banner_sub">Kayıt tamamen ücretsiz: tüm etkinliklere tam erişim kazanırsın, ilerlemen kaybolmaz.</small>
+            <strong data-i18n="guest_banner_title">Misafir modu: 1 konuşma pratiği ve 1 nesne tanıma hakkınız var</strong>
+            <small data-i18n="guest_banner_sub">Kayıt ücretsiz. Kayıt olunca ikisi de sınırsız olur.</small>
         </span>
         <span class="menu-banner-cta" data-i18n="guest_banner_btn">Ücretsiz Kayıt Ol</span>
     </button>
@@ -647,11 +647,11 @@
 <div id="guestLimitModal" class="recovery-modal-overlay" style="display:none">
     <div class="recovery-modal-card">
         <button type="button" class="recovery-modal-dismiss" onclick="closeGuestLimitModal()" aria-label="Kapat">✕</button>
-        <div class="recovery-modal-icon">🌟</div>
-        <h3 data-i18n="guest_limit_title">Deneme hakkın doldu 🌟</h3>
-        <p data-i18n="guest_limit_sub">Beğendiysen ücretsiz kayıt ol — tüm etkinliklere tam erişim kazanırsın, istersen ilerlemeni buluta yedekleyebilirsin.</p>
+        <div class="recovery-modal-icon guest-limit-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-star"/></svg></div>
+        <h3 data-i18n="guest_limit_title">Deneme bitti</h3>
+        <p data-i18n="guest_limit_sub">Ücretsiz kayıt olunca konuşma pratiği ve nesne tanıma sınırsız olur, haritada sıradaki konulara geçebilirsiniz.</p>
         <button type="button" class="recovery-close-btn" onclick="guestExitToRegister()" data-i18n="guest_limit_btn">Ücretsiz Kayıt Ol</button>
-        <button type="button" class="auth-forgot-link" onclick="closeGuestLimitModal()" data-i18n="guest_limit_later">Menüye dön</button>
+        <button type="button" class="auth-forgot-link" onclick="closeGuestLimitModal()" data-i18n="guest_limit_later">Menüye Dön</button>
     </div>
 </div>
 
@@ -814,6 +814,7 @@ document.addEventListener('DOMContentLoaded', function(){
             <div class="object-complete-icon">🏆</div>
             <h2 data-i18n="object_complete_title">Hepsini Bildin!</h2>
             <p data-i18n="object_complete_sub">Nesne tanımada harikaydın!</p>
+            <div id="objGuestCta"></div>
             <div class="object-complete-btns">
                 <button type="button" class="btn-primary-gradient" onclick="goToObjectRecognition()" data-i18n="object_play_again">Tekrar Oyna</button>
                 <button type="button" class="menu-ghost-btn" onclick="goToMenu()" data-i18n="object_back_to_menu">← Menüye Dön</button>

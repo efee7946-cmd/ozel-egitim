@@ -908,13 +908,15 @@ const STRINGS = {
     routine_removed_toast: 'Hatırlatma kapatıldı',
     auth_guest_try: 'Uygulamayı Keşfet',
     auth_guest_hint: 'Kayıt olmadan dene',
-    guest_banner_title: '👀 Misafir modundasın — deneme hakkın: 1 konuşma pratiği + 1 nesne tanıma',
-    guest_banner_sub: 'Kayıt tamamen ücretsiz: tüm etkinliklere tam erişim kazanırsın, ilerlemen kaybolmaz.',
+    guest_banner_title: 'Misafir modu: 1 konuşma pratiği ve 1 nesne tanıma hakkınız var',
+    guest_banner_sub: 'Kayıt ücretsiz. Kayıt olunca ikisi de sınırsız olur.',
     guest_banner_btn: 'Ücretsiz Kayıt Ol',
-    guest_limit_title: 'Deneme hakkın doldu 🌟',
-    guest_limit_sub: 'Beğendiysen ücretsiz kayıt ol — tüm etkinliklere tam erişim kazanırsın, istersen ilerlemeni buluta yedekleyebilirsin.',
+    guest_limit_title: 'Deneme bitti',
+    guest_limit_sub: 'Ücretsiz kayıt olunca konuşma pratiği ve nesne tanıma sınırsız olur, haritada sıradaki konulara geçebilirsiniz.',
     guest_limit_btn: 'Ücretsiz Kayıt Ol',
-    guest_limit_later: 'Menüye dön',
+    guest_limit_later: 'Menüye Dön',
+    guest_cta_title: 'Beğendiyseniz devam edin',
+    guest_next_locked: 'Sıradaki konu: {label}. Kayıt olunca açılır.',
     therapy_complete_stat: '{name} bugün {n} soruya cevap verdi! 👏',
     therapy_complete_show: 'Bu ekranı ailene göster 🌟',
     first_run_toast: 'Harika, hazırsınız! İlk pratik için bir konu seçin 🎤',
@@ -1894,13 +1896,15 @@ const STRINGS = {
     routine_removed_toast: 'Reminder turned off',
     auth_guest_try: 'Explore the App',
     auth_guest_hint: 'Try without signing up',
-    guest_banner_title: '👀 Guest mode — your trial: 1 speech practice + 1 object recognition',
-    guest_banner_sub: 'Signing up is completely free: you get full access to all activities and your progress is saved.',
+    guest_banner_title: 'Guest mode: you have 1 speech practice and 1 object recognition',
+    guest_banner_sub: 'Signing up is free. Once you sign up, both are unlimited.',
     guest_banner_btn: 'Sign Up Free',
-    guest_limit_title: 'Your trial is used up 🌟',
-    guest_limit_sub: 'Liked it? Sign up for free — you get full access to all activities, and you can back up your progress to the cloud if you like.',
+    guest_limit_title: 'Your trial is over',
+    guest_limit_sub: 'With a free account, speech practice and object recognition are unlimited, and you can move on to the next topics on the map.',
     guest_limit_btn: 'Sign Up Free',
-    guest_limit_later: 'Back to menu',
+    guest_limit_later: 'Back to Menu',
+    guest_cta_title: 'Liked it? Keep going',
+    guest_next_locked: 'Next topic: {label}. Unlocks when you sign up.',
     therapy_complete_stat: '{name} answered {n} questions today! 👏',
     therapy_complete_show: 'Show this screen to your family 🌟',
     first_run_toast: 'Great, you are all set! Pick a topic for the first practice 🎤',
@@ -2619,6 +2623,21 @@ function updateGuestBanner() {
 function showGuestLimitModal() {
     const modal = document.getElementById('guestLimitModal');
     if (modal) modal.style.display = 'flex';
+}
+
+// Seans sonu ekranlarında, yalnızca misafire: kaydı yapacak yetişkine davet.
+// Yetişkin içeriği olduğu için emoji yok, simge SVG (katalog: Kayıt daveti).
+function guestCtaHtml() {
+    if (!isGuestUser()) return '';
+    return `
+        <div class="guest-cta">
+            <svg class="ui-icon guest-cta-icon" aria-hidden="true"><use href="#i-star"/></svg>
+            <div class="guest-cta-text">
+                <strong>${t('guest_cta_title')}</strong>
+                <span>${t('guest_limit_sub')}</span>
+            </div>
+            <button type="button" class="recovery-close-btn guest-cta-btn" onclick="guestExitToRegister()">${t('guest_limit_btn')}</button>
+        </div>`;
 }
 
 function closeGuestLimitModal() {
@@ -4515,7 +4534,9 @@ function showTherapySessionComplete() {
     const achName = escapeHtml(activeStudentName || childName || '');
     const achDate = new Date().toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long' });
     const unlockLine = firstCompletion && nextTopic
-        ? `<p class="therapy-complete-unlock">${t('map_complete_next').replace('{label}', nextTopic.label)}</p>`
+        ? (isGuestUser()
+            ? `<p class="therapy-complete-unlock locked"><svg class="ui-icon" aria-hidden="true"><use href="#i-lock"/></svg> ${t('guest_next_locked').replace('{label}', nextTopic.label)}</p>`
+            : `<p class="therapy-complete-unlock">${t('map_complete_next').replace('{label}', nextTopic.label)}</p>`)
         : (finishedAll ? `<p class="therapy-complete-unlock">${t('map_finished_sub')}</p>` : '');
     box.innerHTML = `
         <div class="therapy-complete-glow" aria-hidden="true"></div>
@@ -4528,6 +4549,7 @@ function showTherapySessionComplete() {
             <p class="therapy-complete-date">${escapeHtml(achDate)}</p>
             <p class="therapy-complete-show">${t('therapy_complete_show')}</p>
         </div>
+        ${guestCtaHtml()}
         <div class="therapy-complete-actions">
             <button type="button" class="btn-primary-gradient therapy-complete-btn" onclick="returnToMapFromComplete()">${t('map_back_to_map')}</button>
             <button type="button" class="menu-ghost-btn therapy-complete-btn" onclick="goToMenu();">${t('therapy_complete_menu')}</button>
@@ -6283,6 +6305,7 @@ function _objComplete() {
     document.getElementById('objSkipBtn').style.display = 'none';
     document.getElementById('objFeedback').textContent = '';
     document.getElementById('objComplete').style.display = '';
+    document.getElementById('objGuestCta').innerHTML = guestCtaHtml();
     _saveObjResult().catch(() => {});
     addStars(_objErrors === 0 ? 3 : (_objErrors <= 2 ? 2 : 1));
     if (_objErrors <= 2) noteReviewMoment();

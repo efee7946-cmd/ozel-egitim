@@ -7150,3 +7150,40 @@ body.has-bottom-nav #object-screen {
     border: 1.5px solid #f5c6cb; background: #fff; color: #c0392b;
     font-size: 0.8rem; font-weight: 700; cursor: pointer;
 }
+
+/* ===================== KAYIT DAVETİ (misafir, yetişkine) ===================== */
+/* Seans sonu ekranında çocuğun kutlamasının altında durur; yetişkin içeriği:
+   ana mor vurgu, emoji yok. Katalog: tasarim-sistemi.html > Kayıt daveti */
+.guest-cta {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-3);
+    align-items: start;
+    width: min(100%, 380px);
+    margin: var(--space-6) auto 0;
+    padding: var(--space-4);
+    background: var(--color-primary-soft);
+    border: 1.5px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    text-align: left;
+    box-sizing: border-box;
+}
+.guest-cta-icon { font-size: 1.5rem; color: var(--color-primary); }
+.guest-cta-text { display: flex; flex-direction: column; gap: var(--space-1); }
+.guest-cta-text strong { color: var(--color-ink); font-size: var(--fs-md); }
+.guest-cta-text span { color: var(--color-muted); font-size: var(--fs-sm); line-height: 1.5; }
+.guest-cta .guest-cta-btn { grid-column: 1 / -1; margin: var(--space-1) 0 0; min-height: 48px; }
+.therapy-complete-unlock.locked {
+    color: var(--color-ink);
+    background: var(--color-surface-2);
+    border-color: var(--color-border);
+    font-weight: 700;
+}
+.therapy-complete-unlock.locked .ui-icon { color: var(--color-muted); vertical-align: -0.15em; }
+.guest-limit-icon { color: var(--color-primary); line-height: 1; }
+/* Seans sonu kartı masaüstündeki sabit 90vh yüksekliğe sığmayınca kesiliyordu
+   (kayıt daveti eklenince düğmeler görünmez oluyordu): kart küçülmez, kap uzar. */
+.therapy-complete { flex-shrink: 0; }
+#game-container:has(#therapyCompleteBox) { height: auto; min-height: 90vh; }
