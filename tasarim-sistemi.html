@@ -365,6 +365,51 @@
         </div>
     </div>
 
+    <h3 style="margin-top:var(--space-6)">İlk açılış (misafir)</h3>
+    <p>İlk açılışta uygulama denemeyi bir dokunuşa indirir. Karşılama ekranı <code>#intro-screen</code> tek ekrandır: ana düğme "Hemen Dene" misafir olarak başlatır, altındaki metin bağlantısı <code>.intro-login-link</code> giriş formunu bırakır. Kaydırmalı tanıtım, nokta ve "Atla" yoktur. Misafirin ilk profili tek adımdır (<code>.wiz-quick</code>): yalnızca ad sorulur, ilerleme çubuğu gizlenir, düğme "Başla" olur ve adın altında tek satır aydınlatma notu (<code>.guest-quick-notice</code>) durur. Avatar, destek düzeyi, tanı ve konuşma düzeyi misafire sorulmaz; kayıtlı hesapta tam sihirbaz ve harita düzey penceresi aynen çalışır. Profilden sonra ilk konu kelime düzeyinde kendiliğinden açılır. Harita ilk kez açılınca tek cümlelik ipucu (<code>#onboardingModal</code>) bir kez çıkar, "Tamam" ile kapanır.</p>
+    <div class="ds-flex">
+        <div class="ds-box ds-demo" style="flex:1 1 300px;padding:0;overflow:hidden">
+            <div id="intro-screen" style="position:relative;inset:auto;z-index:auto;min-height:440px">
+                <div class="intro-slide active">
+                    <div class="intro-visual">
+                        <span class="intro-fx intro-twinkle tw1">⭐</span>
+                        <span class="intro-fx intro-twinkle tw3">⭐</span>
+                        <div class="intro-avatar-ring"><img src="avatar.png" alt=""></div>
+                    </div>
+                    <h2>YıldızCan'a hoş geldiniz 👋</h2>
+                    <p>Çocuğunuz konuşarak pratik yapsın, kartlarla iletişim kursun. Denemek için hesap gerekmez.</p>
+                </div>
+                <div class="intro-footer">
+                    <button type="button" class="intro-next">Hemen Dene</button>
+                    <button type="button" class="intro-login-link">Hesabım var, giriş yap</button>
+                </div>
+            </div>
+        </div>
+        <div class="ds-box ds-demo" style="flex:1 1 300px">
+            <p><b>Misafir profili</b> · <code>.login-add-form.wiz.wiz-quick</code></p>
+            <div class="login-add-form wiz wiz-quick" style="display:block">
+                <div class="wiz-topbar"><div class="wiz-progress"><div class="wiz-progress-bar"></div></div></div>
+                <div class="wiz-step active" data-step="1">
+                    <div class="wiz-step-head">
+                        <span class="wiz-step-icon">✏️</span>
+                        <h3 class="wiz-step-title" id="dsWizName">Öğrencinin adı ne?</h3>
+                        <p class="wiz-step-sub">Yıldız Can ona bu adla seslenecek.</p>
+                    </div>
+                    <input type="text" class="wiz-text-input" aria-labelledby="dsWizName" placeholder="Öğrenci adı">
+                    <div class="guest-name-hint">Takma ad da yazabilirsiniz.</div>
+                    <p class="veli-notice guest-quick-notice">Ad yalnızca bu cihazda saklanır. Ayrıntılar: <a href="#">Aydınlatma Metni</a></p>
+                </div>
+                <div class="wiz-nav"><button type="button" class="login-save-btn wiz-save-btn">Başla</button></div>
+            </div>
+            <p style="margin-top:var(--space-4)"><b>Harita ipucu</b> · <code>.onboarding-card</code></p>
+            <div class="onboarding-card" style="box-shadow:var(--shadow-md);margin:0 auto">
+                <div class="onboarding-icon" aria-hidden="true">👆</div>
+                <p>Yeni bir konu seçmek için haritada bir konuya dokunun.</p>
+                <div class="onboarding-btns"><button type="button" class="onboarding-next">Tamam</button></div>
+            </div>
+        </div>
+    </div>
+
     <h3 style="margin-top:var(--space-6)">Ayar satırı</h3>
     <p>Ayarlar penceresinde her seçenek bir <code>&lt;label class="a11y-setting-row"&gt;</code>: solda simge, kalın ad ve bir cümlelik açıklama, sağda <code>.a11y-toggle</code> anahtarı. Satırın tamamı tıklanır, anahtar klavyeyle de açılıp kapanır. Açıklama, anahtarın açıkken ne yaptığını söyler. Yeni satırlarda simge SVG'dir (<code>.a11y-setting-icon</code> içinde <code>.ui-icon</code>); eski satırlardaki emoji simgeler zamanla SVG'ye taşınır. Gizlilikle ilgili seçenekler "Gizlilik" başlığı altında durur ve misafirde de görünür.</p>
     <div class="ds-box ds-demo" style="max-width:480px;background:var(--color-bg)">

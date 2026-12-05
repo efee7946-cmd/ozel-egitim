@@ -19,13 +19,8 @@ const W = `ts > now() - make_interval(days => $1::int)`;
 // Tanıtımı atlamak isteğe bağlı olduğu için huni adımı değil, ayrı sayı (introSkip).
 export const FIRST_OPEN_STEPS = [
     ['guest_start', 'Misafir girdi', `event = 'guest_start'`],
-    ['wiz_1', 'Sihirbaz 1: ad', `event = 'wiz_step' AND detail = '1'`],
-    ['wiz_2', 'Sihirbaz 2: avatar', `event = 'wiz_step' AND detail = '2'`],
-    ['wiz_3', 'Sihirbaz 3: destek', `event = 'wiz_step' AND detail = '3'`],
-    ['wiz_5', 'Sihirbaz 5: onay', `event = 'wiz_step' AND detail = '5'`],
+    ['wiz_1', 'Ad adımı', `event = 'wiz_step' AND detail = '1'`],
     ['wiz_done', 'Profil oluşturuldu', `event = 'wiz_done'`],
-    ['map', 'Harita açıldı', `event = 'screen' AND detail = 'speechmap-screen'`],
-    ['level_pick', 'Düzey seçti', `event = 'level_pick'`],
     ['session_start', 'Seans başladı', `event = 'session_start'`],
     ['mic_granted', 'Mikrofon izni verdi', `event = 'mic_perm' AND detail = 'granted'`],
     ['session_done', 'Seansı bitirdi', `event = 'session_end' AND detail = 'completed'`],
@@ -56,7 +51,7 @@ const FIRST_OPEN = `
 WITH yeni AS (SELECT DISTINCT device FROM analytics_events WHERE ${W} AND event = 'app_open' AND detail = 'first'),
 ev AS (SELECT e.event, e.detail, e.device FROM analytics_events e JOIN yeni USING (device))
 SELECT (SELECT count(*) FROM yeni)::int AS first_open,
-  (SELECT count(DISTINCT device) FROM ev WHERE event = 'intro_skip')::int AS intro_skip,
+  (SELECT count(DISTINCT device) FROM ev WHERE event = 'intro_skip' OR (event = 'welcome' AND detail = 'login'))::int AS intro_skip,
 ${FIRST_OPEN_STEPS.map(([k, , c]) => `  (SELECT count(DISTINCT device) FROM ev WHERE ${c})::int AS ${k}`).join(',\n')}`;
 
 const REGISTER = `

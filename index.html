@@ -73,57 +73,22 @@
     <div class="splash-spinner"></div>
 </div>
 
-<!-- ===================== İLK KURULUM TANITIMI ===================== -->
-<div id="intro-screen" style="display:none">
-    <button type="button" class="intro-skip" onclick="finishIntro(true)" data-i18n="ob_skip">Atla</button>
-    <div class="intro-track" id="introTrack">
-        <div class="intro-slide active" data-step="0">
-            <div class="intro-visual">
-                <span class="intro-fx intro-twinkle tw1">⭐</span>
-                <span class="intro-fx intro-twinkle tw2">✨</span>
-                <span class="intro-fx intro-twinkle tw3">⭐</span>
-                <span class="intro-fx intro-twinkle tw4">✨</span>
-                <div class="intro-avatar-ring"><img src="avatar.png" alt=""></div>
-                <span class="intro-fx intro-wave">👋</span>
-            </div>
-            <h2 data-i18n="intro_s1_title">YıldızCan'a Hoş Geldin!</h2>
-            <p data-i18n="intro_s1_text">Özel gereksinimli çocuklar için konuşma, iletişim ve öğrenme arkadaşı. Kısaca tanıtalım mı?</p>
+<!-- ===================== KARŞILAMA EKRANI ===================== -->
+<div id="intro-screen" style="display:none" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-slide active">
+        <div class="intro-visual">
+            <span class="intro-fx intro-twinkle tw1">⭐</span>
+            <span class="intro-fx intro-twinkle tw2">✨</span>
+            <span class="intro-fx intro-twinkle tw3">⭐</span>
+            <span class="intro-fx intro-twinkle tw4">✨</span>
+            <div class="intro-avatar-ring"><img src="avatar.png" alt=""></div>
         </div>
-        <div class="intro-slide" data-step="1">
-            <div class="intro-visual">
-                <div class="intro-mic-rings"><span></span><span></span></div>
-                <span class="intro-emoji-main">🎤</span>
-                <span class="intro-fx intro-bubble bb1">💬</span>
-                <span class="intro-fx intro-bubble bb2">🗨️</span>
-            </div>
-            <h2 data-i18n="intro_s2_title">Konuşarak Pratik Yap</h2>
-            <p data-i18n="intro_s2_text">Bir konu seç, Yıldız Can sorular sorsun. Çocuk mikrofona konuşarak yanıt verir, anında teşvik alır.</p>
-        </div>
-        <div class="intro-slide" data-step="2">
-            <div class="intro-visual">
-                <div class="intro-cards">
-                    <span class="intro-card ic1">🍎</span>
-                    <span class="intro-card ic2">⚽</span>
-                    <span class="intro-card ic3">🚗</span>
-                </div>
-            </div>
-            <h2 data-i18n="intro_s3_title">Kartlarla İletişim Kur</h2>
-            <p data-i18n="intro_s3_text">Konuşmanın zor olduğu anlarda AAC panosundaki kartlara dokunarak iletişim kurun; Günlük Görevler rutinleri kolaylaştırsın.</p>
-        </div>
-        <div class="intro-slide" data-step="3">
-            <div class="intro-visual">
-                <span class="intro-fx intro-drop dr1">⭐</span>
-                <span class="intro-fx intro-drop dr2">⭐</span>
-                <span class="intro-fx intro-drop dr3">⭐</span>
-                <span class="intro-emoji-main">🏆</span>
-            </div>
-            <h2 data-i18n="intro_s4_title">Yıldız Topla, Gelişimi İzle</h2>
-            <p data-i18n="intro_s4_text">Oyunlar ve seanslarla yıldız biriktirin. Gelişim grafiği, veli raporu ve BEP taslağı Analiz ekranında hazır.</p>
-        </div>
+        <h2 id="introTitle" data-i18n="welcome_title">YıldızCan'a hoş geldiniz 👋</h2>
+        <p data-i18n="welcome_text">Çocuğunuz konuşarak pratik yapsın, kartlarla iletişim kursun. Denemek için hesap gerekmez.</p>
     </div>
     <div class="intro-footer">
-        <div class="onboarding-dots" id="introDots"></div>
-        <button type="button" class="intro-next" id="introNextBtn" onclick="nextIntroStep()">Devam →</button>
+        <button type="button" class="intro-next" id="introNextBtn" onclick="welcomeTryNow()" data-i18n="welcome_try">Hemen Dene</button>
+        <button type="button" class="intro-login-link" onclick="welcomeLogin()" data-i18n="welcome_login">Hesabım var, giriş yap</button>
     </div>
 </div>
 
@@ -269,28 +234,13 @@
     </div>
 </div>
 
-<!-- ===================== İLK AÇILIŞ REHBERİ ===================== -->
-<div id="onboardingModal" class="onboarding-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="obTitle0">
+<!-- ===================== HARİTA İPUCU ===================== -->
+<div id="onboardingModal" class="onboarding-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="obText">
     <div class="onboarding-card">
-        <div class="onboarding-step" data-step="0">
-            <div class="onboarding-icon">🎤</div>
-            <h3 id="obTitle0" data-i18n="ob_step1_title">Konuşma Pratiği ile başlayın</h3>
-            <p data-i18n="ob_step1_text">Haritadan bir konu seçin, Yıldız Can o konuda sorular sorsun. Çocuk mikrofona konuşarak yanıt verir, anında teşvik alır.</p>
-        </div>
-        <div class="onboarding-step" data-step="1" style="display:none">
-            <div class="onboarding-icon">🗣️</div>
-            <h3 id="obTitle1" data-i18n="ob_step2_title">Program ve AAC her zaman elinizde</h3>
-            <p data-i18n="ob_step2_text">Günlük Program ile rutinleri görselleştirin, AAC panosuyla konuşamayan anlarda kartlara dokunarak iletişim kurun.</p>
-        </div>
-        <div class="onboarding-step" data-step="2" style="display:none">
-            <div class="onboarding-icon">📊</div>
-            <h3 id="obTitle2" data-i18n="ob_step3_title">Gelişim kendiliğinden kaydedilir</h3>
-            <p data-i18n="ob_step3_text">Her seans otomatik kaydedilir. Analiz ekranında gelişim grafiğini görün, veli raporu ve BEP taslağı oluşturun.</p>
-        </div>
-        <div class="onboarding-dots" id="onboardingDots"></div>
+        <div class="onboarding-icon" aria-hidden="true">👆</div>
+        <p id="obText" data-i18n="map_hint_text">Yeni bir konu seçmek için haritada bir konuya dokunun.</p>
         <div class="onboarding-btns">
-            <button type="button" class="onboarding-skip" onclick="finishOnboarding()" data-i18n="ob_skip">Atla</button>
-            <button type="button" class="onboarding-next" id="onboardingNextBtn" onclick="nextOnboardingStep()" data-i18n="ob_next">İleri →</button>
+            <button type="button" class="onboarding-next" id="onboardingNextBtn" onclick="finishOnboarding()" data-i18n="map_hint_ok">Tamam</button>
         </div>
     </div>
 </div>
@@ -344,13 +294,14 @@
                 <div class="wiz-step-head">
                     <span class="wiz-step-icon">✏️</span>
                     <h3 class="wiz-step-title" id="wizNameTitle" data-i18n="wiz_name_title">Öğrencinin adı ne?</h3>
-                    <p class="wiz-step-sub" data-i18n="wiz_name_sub">Uygulama boyunca bu isimle hitap edeceğiz.</p>
+                    <p class="wiz-step-sub" data-i18n="wiz_name_sub">Yıldız Can ona bu adla seslenecek.</p>
                 </div>
                 <input type="text" id="loginNameInput" class="wiz-text-input" aria-labelledby="wizNameTitle"
                     data-i18n-placeholder="student_placeholder" placeholder="Öğrenci adı" maxlength="30"
                     autocomplete="off"
                     onkeydown="if(event.key==='Enter'){event.preventDefault();wizNext();}">
-                <div class="guest-name-hint" id="guestNameHint" style="display:none" data-i18n="guest_name_hint">Denemek için gerçek isim yerine takma ad yazabilirsiniz.</div>
+                <div class="guest-name-hint" id="guestNameHint" style="display:none" data-i18n="guest_name_hint">Takma ad da yazabilirsiniz.</div>
+                <p class="veli-notice guest-quick-notice"><span data-i18n="guest_notice_pre">Ad yalnızca bu cihazda saklanır. Ayrıntılar: </span><a href="#" onclick="openKvkkModal(event)" data-i18n="auth_kvkk_link1">Aydınlatma Metni</a></p>
             </div>
 
             <!-- Adım 2: Avatar -->

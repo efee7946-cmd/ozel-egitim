@@ -10,6 +10,7 @@ export const EVENTS = {
     app_open: ['first', 'return'],
     intro_step: ['1', '2', '3', '4'],
     intro_skip: null,
+    welcome: ['shown', 'guest', 'login'],
     guest_start: ['server', 'local'],
     login_ok: null,
     register_step: ['email', 'password', 'username'],

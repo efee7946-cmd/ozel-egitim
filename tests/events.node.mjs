@@ -69,3 +69,13 @@ test('olay listesindeki her detay kısa ve boşluksuz', () => {
         if (allowed) for (const d of allowed) assert.match(d, /^[a-z0-9-]{1,24}$/, name);
     }
 });
+
+test('karşılama ekranı seçimi: yalnızca üç değer', () => {
+    const out = cleanBatch(base([
+        { e: 'welcome', d: 'shown', t: NOW },
+        { e: 'welcome', d: 'guest', t: NOW },
+        { e: 'welcome', d: 'login', t: NOW },
+        { e: 'welcome', d: 'Ali', t: NOW },
+    ]), NOW);
+    assert.deepEqual(out.events.map(e => e.detail), ['shown', 'guest', 'login']);
+});

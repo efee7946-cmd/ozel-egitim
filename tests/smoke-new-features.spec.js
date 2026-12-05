@@ -11,31 +11,36 @@ test.describe('Veli kapısı, misafir modu ve ilk kullanım akışı', () => {
     await page.evaluate(() => { localStorage.clear(); localStorage.setItem('lms_lang', 'tr'); });
     await page.reload();
 
-    // İlk kurulumda tanıtım ekranı auth'un üstünde açılır, Atla kapatır
+    // İlk kurulumda tek karşılama ekranı açılır; "Hesabım var" giriş formunu bırakır
     await page.waitForSelector('#intro-screen', { state: 'visible' });
-    await expect(page.locator('#introDots .ob-dot')).toHaveCount(4);
-    await page.click('.intro-skip');
+    await page.click('.intro-login-link');
     await expect(page.locator('#intro-screen')).toBeHidden();
-
-    // Giriş ekranında misafir butonu görünür ve çalışır olmalı
     await page.waitForSelector('#auth-screen', { state: 'visible' });
+
+    // Giriş ekranındaki misafir butonu da çalışır; misafire yalnızca ad sorulur
     await page.click('.auth-guest-btn');
     await page.waitForSelector('#login-screen', { state: 'visible' });
-
+    await expect(page.locator('#wizNextBtn')).toBeHidden();
+    await expect(page.locator('.guest-quick-notice')).toBeVisible();
     await page.fill('#loginNameInput', 'Deneme Çocuk');
-    for (let i = 0; i < 3; i++) await page.click('#wizNextBtn');
     await page.click('#loginSaveBtn');
 
-    // P2: ilk öğrenci sonrası menü yerine doğrudan konu haritası açılmalı
+    // Konu ve düzey sorulmadan ilk konu kendiliğinden açılır
+    await page.waitForSelector('#game-container', { state: 'visible', timeout: 8000 });
+    await expect(page.locator('#mapLevelModal')).toBeHidden();
+    // Seanstan çıkış onayını atlayıp haritaya dön; ilk harita açılışında tek ipucu çıkar
+    await page.evaluate(() => { window.showOnly('speechmap-screen', { skipTherapyConfirm: true }); });
     await page.waitForSelector('#speechmap-screen', { state: 'visible', timeout: 8000 });
+    await page.waitForSelector('#onboardingModal', { state: 'visible' });
+    await page.click('#onboardingNextBtn');
+    await expect(page.locator('#onboardingModal')).toBeHidden();
     await expect(page.locator('.map-node')).toHaveCount(10);
-    await expect(page.locator('.map-node-locked')).toHaveCount(9);
+    // Konuşma hakkı ilk seansta kullanıldı: bitirilmeyen konular misafire kilitli görünür
+    await expect(page.locator('.map-node-locked')).toHaveCount(10);
 
     // Menüye dön — tüm karolar tek menüde görünür olmalı
     await page.evaluate(() => window.goToMenu());
     await page.waitForSelector('#menu-screen', { state: 'visible' });
-    const obSkip = page.locator('#onboardingModal .onboarding-skip');
-    if (await obSkip.isVisible().catch(() => false)) await obSkip.click();
     await expect(page.locator('.parent-link')).toBeVisible();
 
     // Misafir şeridi menüde görünmeli

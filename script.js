@@ -45,7 +45,7 @@ const STRINGS = {
     auth_cond_ekolali: 'Ekolali',
     auth_cond_stereotipik: 'Stereotipik Hareket',
     wiz_name_title: 'Öğrencinin adı ne?',
-    wiz_name_sub: 'Uygulama boyunca bu isimle hitap edeceğiz.',
+    wiz_name_sub: 'Yıldız Can ona bu adla seslenecek.',
     wiz_emoji_title: 'Bir avatar seç',
     wiz_emoji_sub: 'Öğrencinin profilinde bu simge görünecek.',
     wiz_level_title: 'Destek düzeyi (isteğe bağlı)',
@@ -319,7 +319,9 @@ const STRINGS = {
     setup_add_new_divider: 'Yeni öğrenci ekle',
     veli_consent_link: 'KVKK Aydınlatma Metni',
     veli_notice_pre: 'Çocuğun adı ve çalışma kayıtları, istediğiniz hizmeti sunmak için işlenir. Ayrıntılar: ',
-    guest_name_hint: 'Denemek için gerçek isim yerine takma ad yazabilirsiniz.',
+    guest_name_hint: 'Takma ad da yazabilirsiniz.',
+    guest_notice_pre: 'Ad yalnızca bu cihazda saklanır. Ayrıntılar: ',
+    guest_start_btn: 'Başla',
     // Accessibility panel
     a11y_export_label: '📥 Verilerimi İndir',
     a11y_delete_label: '🗑️ Hesabı Sil',
@@ -845,24 +847,6 @@ const STRINGS = {
     analysis_trend_table: 'Tablo görünümü',
     analysis_trend_col_date: 'Tarih',
     analysis_trend_col_pct: 'Bağımsız %',
-    ob_step1_title: 'Konuşma Pratiği ile başlayın',
-    ob_step1_text: 'Haritadan bir konu seçin, Yıldız Can o konuda sorular sorsun. Çocuk mikrofona konuşarak yanıt verir, anında teşvik alır.',
-    ob_step2_title: 'Günlük Görevler ve AAC her zaman elinizde',
-    ob_step2_text: 'Günlük Görevler ile çocuğu her gün farklı hedeflere yönlendirin, AAC panosuyla konuşamayan anlarda kartlara dokunarak iletişim kurun.',
-    ob_step3_title: 'Gelişim kendiliğinden kaydedilir',
-    ob_step3_text: 'Her seans otomatik kaydedilir. Analiz ekranında gelişim grafiğini görün, veli raporu ve BEP taslağı oluşturun.',
-    ob_skip: 'Atla',
-    ob_next: 'İleri →',
-    ob_start: 'Başlayalım! 🎉',
-    intro_s1_title: "YıldızCan'a Hoş Geldin! 👋",
-    intro_s1_text: 'Özel gereksinimli çocuklar için konuşma, iletişim ve öğrenme arkadaşı. Kısaca tanıtalım mı?',
-    intro_s2_title: 'Konuşarak Pratik Yap',
-    intro_s2_text: 'Bir konu seç, Yıldız Can sorular sorsun. Çocuk mikrofona konuşarak yanıt verir, anında teşvik alır.',
-    intro_s3_title: 'Kartlarla İletişim Kur',
-    intro_s3_text: 'Konuşmanın zor olduğu anlarda AAC panosundaki kartlara dokunarak iletişim kurun; Günlük Görevler rutinleri kolaylaştırsın.',
-    intro_s4_title: 'Yıldız Topla, Gelişimi İzle',
-    intro_s4_text: 'Oyunlar ve seanslarla yıldız biriktirin. Gelişim grafiği, veli raporu ve BEP taslağı Analiz ekranında hazır.',
-    intro_next: 'Devam →',
     auth_email_label: 'E-posta',
     AUTH_EMAIL_REQUIRED: 'E-posta adresi gerekli',
     auth_reset_email_info: 'Kullanıcı adınızı veya e-postanızı girin, kayıtlı e-postanıza sıfırlama kodu gönderelim.',
@@ -927,6 +911,13 @@ const STRINGS = {
     therapy_complete_stat: '{name} bugün {n} soruya cevap verdi! 👏',
     therapy_complete_show: 'Bu ekranı ailene göster 🌟',
     first_run_toast: 'Harika, hazırsınız! İlk pratik için bir konu seçin 🎤',
+    first_run_auto_toast: 'Hadi başlayalım! İlk pratik açılıyor 🎤',
+    welcome_title: "YıldızCan'a hoş geldiniz 👋",
+    welcome_text: 'Çocuğunuz konuşarak pratik yapsın, kartlarla iletişim kursun. Denemek için hesap gerekmez.',
+    welcome_try: 'Hemen Dene',
+    welcome_login: 'Hesabım var, giriş yap',
+    map_hint_text: 'Yeni bir konu seçmek için haritada bir konuya dokunun.',
+    map_hint_ok: 'Tamam',
 
     map_title: 'Konu Haritası',
     map_greeting: 'Merhaba!',
@@ -1041,7 +1032,7 @@ const STRINGS = {
     auth_cond_ekolali: 'Echolalia',
     auth_cond_stereotipik: 'Stereotypic Movement',
     wiz_name_title: "What's the student's name?",
-    wiz_name_sub: "We'll use this name throughout the app.",
+    wiz_name_sub: 'Yıldız Can will call them by this name.',
     wiz_emoji_title: 'Pick an avatar',
     wiz_emoji_sub: "This icon will appear on the student's profile.",
     wiz_level_title: 'Support level (optional)',
@@ -1314,7 +1305,9 @@ const STRINGS = {
     setup_add_new_divider: 'Add new student',
     veli_consent_link: 'Privacy Notice (KVKK)',
     veli_notice_pre: "The child's name and practice records are processed to provide the service you asked for. Details: ",
-    guest_name_hint: 'You can use a nickname instead of a real name while trying the app.',
+    guest_name_hint: 'A nickname is fine too.',
+    guest_notice_pre: 'The name is stored only on this device. Details: ',
+    guest_start_btn: 'Start',
     // Accessibility panel
     a11y_export_label: '📥 Export My Data',
     a11y_delete_label: '🗑️ Delete Account',
@@ -1840,24 +1833,6 @@ const STRINGS = {
     analysis_trend_table: 'Table view',
     analysis_trend_col_date: 'Date',
     analysis_trend_col_pct: 'Independent %',
-    ob_step1_title: 'Start with Speech Practice',
-    ob_step1_text: 'Pick a topic on the map and Yıldız Can will ask questions about it. The child answers by speaking into the microphone and gets instant encouragement.',
-    ob_step2_title: 'Daily Tasks and AAC always at hand',
-    ob_step2_text: 'Daily Tasks guide the child toward a different goal every day, and use the AAC board to communicate by tapping cards when speaking is hard.',
-    ob_step3_title: 'Progress is recorded automatically',
-    ob_step3_text: 'Every session is saved automatically. See the progress chart on the Analysis screen and generate parent reports and IEP drafts.',
-    ob_skip: 'Skip',
-    ob_next: 'Next →',
-    ob_start: "Let's start! 🎉",
-    intro_s1_title: 'Welcome to YıldızCan! 👋',
-    intro_s1_text: 'A speech, communication and learning buddy for children with special needs. Here is a quick tour.',
-    intro_s2_title: 'Practice by Speaking',
-    intro_s2_text: 'Pick a topic and Yıldız Can asks questions. The child answers by speaking into the microphone and gets instant encouragement.',
-    intro_s3_title: 'Communicate with Cards',
-    intro_s3_text: 'When speaking is hard, tap the AAC board cards to communicate; Daily Tasks make routines easier.',
-    intro_s4_title: 'Collect Stars, Track Progress',
-    intro_s4_text: 'Earn stars through games and sessions. The progress chart, parent report and IEP draft are ready on the Analysis screen.',
-    intro_next: 'Continue →',
     auth_email_label: 'Email',
     AUTH_EMAIL_REQUIRED: 'Email address is required',
     auth_reset_email_info: 'Enter your username or email and we will send a reset code to your registered email.',
@@ -1922,6 +1897,13 @@ const STRINGS = {
     therapy_complete_stat: '{name} answered {n} questions today! 👏',
     therapy_complete_show: 'Show this screen to your family 🌟',
     first_run_toast: 'Great, you are all set! Pick a topic for the first practice 🎤',
+    first_run_auto_toast: "Let's go! Your first practice is starting 🎤",
+    welcome_title: 'Welcome to YıldızCan 👋',
+    welcome_text: 'Your child practises speaking and communicates with cards. No account needed to try it.',
+    welcome_try: 'Try It Now',
+    welcome_login: 'I have an account, sign in',
+    map_hint_text: 'Tap a topic on the map to pick a new one.',
+    map_hint_ok: 'OK',
 
     map_title: 'Topic Map',
     map_greeting: 'Hello!',
@@ -2566,11 +2548,9 @@ async function showOnly(id, options = {}) {
     }
     currentScreenId = id;
     if (id !== _lastTrackedScreen) { _lastTrackedScreen = id; track('screen', id); }
-    if (id === 'menu-screen') {
-        maybeShowOnboarding();
-    }
     if (id === 'speechmap-screen') {
         requestAnimationFrame(() => renderSpeechMap());
+        maybeShowOnboarding();
     }
     _updateBottomNav(id);
     if (_objStopRender) (id === 'object-screen' ? _objStartRender : _objStopRender)();
@@ -3064,9 +3044,24 @@ async function maybeStartFirstPractice() {
     try {
         const history = await loadReportHistory();
         if (history.length) return;
+        if (isGuestUser()) return startGuestFirstSession();
         showToast(t('first_run_toast'));
         goToTherapy();
     } catch (_) {}
+}
+
+// Misafire konu ve düzey sorulmaz: ilk konu, kelime düzeyinde kendiliğinden açılır.
+// Düzey seçimi kayıtlı hesapta haritadan yapılır.
+function startGuestFirstSession() {
+    const state = getSpeechMapState();
+    if (!state.level) {
+        state.level = 'word';
+        DB.set(_speechMapKey(), state);
+    }
+    currentTherapyLevelKey = state.level;
+    if (guestTrialUsed('therapy')) { goToTherapy(); return; }
+    showToast(t('first_run_auto_toast'));
+    startMapTopic(SPEECH_MAP_TOPICS[0].key);
 }
 
 function updateMenuIdentity() {
@@ -5173,117 +5168,52 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-let _onboardingStep = 0;
-let _obTrackedStep = -1;
-const ONBOARDING_STEPS = 3;
-
+// Harita ipucu: ilk kez harita açılınca bir kez, tek cümle.
 function maybeShowOnboarding() {
     if (localStorage.getItem('lms_onboarding_done')) return;
     const modal = document.getElementById('onboardingModal');
     if (!modal) return;
-    _onboardingStep = 0;
-    _obTrackedStep = -1;
-    _renderOnboardingStep();
     modal.style.display = 'flex';
+    track('map_tour', '1');
     dialogOpened(modal, finishOnboarding, document.getElementById('onboardingNextBtn'));
 }
 
-function _renderOnboardingStep() {
-    document.querySelectorAll('#onboardingModal .onboarding-step').forEach(el => {
-        el.style.display = Number(el.dataset.step) === _onboardingStep ? '' : 'none';
-    });
-    const modal = document.getElementById('onboardingModal');
-    if (modal) modal.setAttribute('aria-labelledby', 'obTitle' + _onboardingStep);
-    const dots = document.getElementById('onboardingDots');
-    if (dots) {
-        dots.innerHTML = Array.from({ length: ONBOARDING_STEPS }, (_, i) =>
-            `<span class="ob-dot${i === _onboardingStep ? ' active' : ''}"></span>`).join('');
-    }
-    const nextBtn = document.getElementById('onboardingNextBtn');
-    if (nextBtn) nextBtn.textContent = _onboardingStep === ONBOARDING_STEPS - 1 ? t('ob_start') : t('ob_next');
-    if (_onboardingStep !== _obTrackedStep) { _obTrackedStep = _onboardingStep; track('map_tour', _onboardingStep + 1); }
-}
-
-function nextOnboardingStep() {
-    if (_onboardingStep >= ONBOARDING_STEPS - 1) return finishOnboarding(true);
-    _onboardingStep++;
-    _renderOnboardingStep();
-}
-
-function finishOnboarding(completed) {
-    if (!localStorage.getItem('lms_onboarding_done')) track('map_tour', completed === true ? 'done' : 'skip');
+function finishOnboarding() {
+    if (!localStorage.getItem('lms_onboarding_done')) track('map_tour', 'done');
     localStorage.setItem('lms_onboarding_done', '1');
     const modal = document.getElementById('onboardingModal');
     if (modal) { modal.style.display = 'none'; dialogClosed(modal); }
 }
 
-let _introStep = 0;
-const INTRO_STEPS = 4;
-
+// Karşılama ekranı: ilk açılışta tek ekran. "Hemen Dene" misafir olarak
+// başlatır, "Hesabım var" altta bekleyen giriş formunu bırakır.
 function maybeShowIntro() {
     if (localStorage.getItem('lms_intro_seen') || localStorage.getItem('lms_onboarding_done')) return;
     const screen = document.getElementById('intro-screen');
     if (!screen) return;
-    _introStep = 0;
-    _renderIntroStep();
     screen.style.display = 'flex';
+    track('welcome', 'shown');
+    setTimeout(() => document.getElementById('introNextBtn')?.focus(), 60);
 }
 
-function _renderIntroStep() {
-    const slides = document.getElementById('introTrack');
-    if (slides) slides.style.transform = 'translateX(-' + (_introStep * 100) + '%)';
-    document.querySelectorAll('#intro-screen .intro-slide').forEach(el => {
-        el.classList.toggle('active', Number(el.dataset.step) === _introStep);
-    });
-    const dots = document.getElementById('introDots');
-    if (dots) {
-        dots.innerHTML = Array.from({ length: INTRO_STEPS }, (_, i) =>
-            `<span class="ob-dot${i === _introStep ? ' active' : ''}"></span>`).join('');
-    }
-    const nextBtn = document.getElementById('introNextBtn');
-    if (nextBtn) nextBtn.textContent = _introStep === INTRO_STEPS - 1 ? t('ob_start') : t('intro_next');
-    track('intro_step', _introStep + 1);
-}
-
-function nextIntroStep() {
-    if (_introStep >= INTRO_STEPS - 1) return finishIntro(false);
-    _introStep++;
-    _renderIntroStep();
-}
-
-function prevIntroStep() {
-    if (_introStep <= 0) return;
-    _introStep--;
-    _renderIntroStep();
-}
-
-function finishIntro(skipped) {
-    if (skipped) track('intro_skip');
+function _closeIntro() {
     localStorage.setItem('lms_intro_seen', '1');
-    if (!skipped) localStorage.setItem('lms_onboarding_done', '1');
     const screen = document.getElementById('intro-screen');
     if (screen) screen.style.display = 'none';
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    const screen = document.getElementById('intro-screen');
-    if (!screen) return;
-    let introSwipeStartX = null;
-    screen.addEventListener('touchstart', e => {
-        introSwipeStartX = e.touches[0].clientX;
-    }, { passive: true });
-    screen.addEventListener('touchend', e => {
-        if (introSwipeStartX === null) return;
-        const dx = e.changedTouches[0].clientX - introSwipeStartX;
-        introSwipeStartX = null;
-        if (Math.abs(dx) < 50) return;
-        if (dx < 0) {
-            if (_introStep < INTRO_STEPS - 1) nextIntroStep();
-        } else {
-            prevIntroStep();
-        }
-    }, { passive: true });
-});
+function welcomeTryNow() {
+    track('welcome', 'guest');
+    _closeIntro();
+    continueAsGuest();
+}
+
+function welcomeLogin() {
+    track('welcome', 'login');
+    _closeIntro();
+    switchAuthTab('login');
+    document.getElementById('loginUsername')?.focus();
+}
 
 function _getNativeSpeech() {
     try {
@@ -8075,6 +8005,11 @@ async function renderLoginStudents(students) {
     if (nameInput) nameInput.value = student?.name || '';
     const guestHint = document.getElementById('guestNameHint');
     if (guestHint) guestHint.style.display = isGuestUser() ? '' : 'none';
+    // Misafirin ilk profili tek adım: yalnızca ad. Avatar, destek düzeyi ve tanı kayıtta sorulur.
+    const quick = isGuestUser() && !student;
+    document.getElementById('loginAddForm')?.classList.toggle('wiz-quick', quick);
+    wrap.style.display = quick ? 'none' : '';
+    if (saveBtn && quick) saveBtn.textContent = t('guest_start_btn');
     renderLoginEmojiPicker(student?.emoji || '🌟');
     const healthEl = document.getElementById('loginHealthConsent');
     if (healthEl) healthEl.checked = !!profile?.healthConsentAt;
@@ -8138,7 +8073,8 @@ function wizRender() {
     const counter = document.getElementById('wizStepCounter');
     if (counter) counter.textContent = shownStep + ' / ' + shownTotal;
 
-    const isLast = _wizStep === WIZ_TOTAL_STEPS;
+    const quick = form.classList.contains('wiz-quick');
+    const isLast = quick || _wizStep === WIZ_TOTAL_STEPS;
     const backBtn = document.getElementById('wizBackBtn');
     const nextBtn = document.getElementById('wizNextBtn');
     const saveBtn = document.getElementById('loginSaveBtn');
@@ -8149,7 +8085,7 @@ function wizRender() {
     const statusEl = document.getElementById('loginProfileStatus');
     if (statusEl) statusEl.textContent = '';
 
-    if (isLast) wizRenderSummary();
+    if (_wizStep === WIZ_TOTAL_STEPS) wizRenderSummary();
 
     const active = form.querySelector('.wiz-step.active');
     const firstText = active?.querySelector('input[type="text"]');
@@ -8192,6 +8128,7 @@ function wizValidateStep(step) {
 
 function wizNext() {
     if (!wizValidateStep(_wizStep)) return;
+    if (document.getElementById('loginAddForm')?.classList.contains('wiz-quick')) return createStudentFromLogin();
     if (_wizStep < WIZ_TOTAL_STEPS) {
         _wizStep++;
         if (_wizStep === 4 && !wizHasHealthConsent()) _wizStep++;
