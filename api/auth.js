@@ -209,7 +209,9 @@ export default async function handler(req, res) {
     try {
         /* ---- KAYIT OL ---- */
         if (action === 'register') {
-            if (!(await checkRateLimit('register_ip:' + getClientIp(req), 5)))
+            // Okul ve kurumlarda birçok kişi tek IP'yi paylaşır. Her kayıt bir doğrulama
+            // e-postası gönderdiği için sınır misafir girişinden düşük tutulur.
+            if (!(await checkRateLimit('register_ip:' + getClientIp(req), 30)))
                 return res.status(429).json({ error: 'AUTH_RATE_LIMITED' });
             if (!username || !password)
                 return res.status(400).json({ error: 'AUTH_FIELDS_REQUIRED' });
