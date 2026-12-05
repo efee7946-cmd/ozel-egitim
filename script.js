@@ -205,6 +205,7 @@ const STRINGS = {
     start_btn: 'Başla',
     change_student: 'Öğrenci Değiştir',
     thinking: 'Düşünüyorum...',
+    tts_wait: 'Ses hazırlanıyor',
     mic_start: 'Mikrofon',
     send_btn: 'Gönder',
     session_end: 'Oturumu Bitir',
@@ -1183,6 +1184,7 @@ const STRINGS = {
     start_btn: 'Start',
     change_student: 'Change Student',
     thinking: 'Thinking...',
+    tts_wait: 'Getting the voice ready',
     mic_start: 'Microphone',
     send_btn: 'Send',
     session_end: 'End Session',
@@ -5204,9 +5206,36 @@ function fetchTtsBlob(text) {
     return p;
 }
 
+// Ses sunucudan gelirken (yaklaşık 0,4 sn'den uzun sürerse) ekranın üstünde bekleme göstergesi çıkar.
+let _ttsWaitId = 0;
+function setTtsWaitVisible(visible) {
+    let el = document.getElementById('ttsWait');
+    if (!el) {
+        if (!visible) return;
+        el = document.createElement('div');
+        el.id = 'ttsWait';
+        el.className = 'tts-wait';
+        el.setAttribute('role', 'status');
+        el.innerHTML = '<span class="thinking-dot"></span><span class="thinking-dot"></span><span class="thinking-dot"></span><span class="tts-wait-label"></span>';
+        document.body.appendChild(el);
+    }
+    if (visible) el.querySelector('.tts-wait-label').textContent = t('tts_wait');
+    el.classList.toggle('show', visible);
+}
+
+function ttsWaiting(promise) {
+    const id = ++_ttsWaitId;
+    const timer = setTimeout(() => { if (id === _ttsWaitId) setTtsWaitVisible(true); }, 400);
+    const done = () => { clearTimeout(timer); if (id === _ttsWaitId) setTtsWaitVisible(false); };
+    promise.then(done, done);
+    return promise;
+}
+
 // Çalan sesi (sunucu ya da cihaz) durdurur.
 function stopSpeech() {
     _ttsSeq++;
+    _ttsWaitId++;
+    setTtsWaitVisible(false);
     if (_ttsAudio) { try { _ttsAudio.pause(); } catch(_) {} _ttsAudio = null; }
     try { window.speechSynthesis.cancel(); } catch(_) {}
 }
@@ -5220,7 +5249,7 @@ function speakText(t, callback, rate) {
     let done = false;
     const finish = () => { if (done) return; done = true; if (callback) callback(); };
     setTimeout(finish, 25000 + t.split(' ').length * 600);
-    fetchTtsBlob(t).then(blob => {
+    ttsWaiting(fetchTtsBlob(t)).then(blob => {
         if (seq !== _ttsSeq) return finish();
         const url = URL.createObjectURL(blob);
         const a = new Audio(url);
@@ -5272,7 +5301,7 @@ async function speakWithLipsync(text, onEnd, emotion = CharacterEmotion.NEUTRAL)
 
     try {
         stopSpeech();
-        const blob = await fetchTtsBlob(text);
+        const blob = await ttsWaiting(fetchTtsBlob(text));
 
         initAudioContext();
         if (audioCtx.state === 'suspended') {

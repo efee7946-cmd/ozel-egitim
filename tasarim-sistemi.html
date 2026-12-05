@@ -210,6 +210,11 @@
         </div>
     </div>
 
+    <p style="margin-top:var(--space-4)"><b>Ses bekleme göstergesi</b> · <code>.tts-wait</code> (<code>.show</code> ile görünür), içinde <code>.thinking-dot</code> ×3 ve <code>.tts-wait-label</code>. Ses sunucudan 0,4 sn içinde gelmezse ekranın üstünde çıkar, ses başlayınca ya da cihaz sesine geçilince kaybolur. Dokunmayı engellemez (<code>pointer-events: none</code>), <code>role="status"</code> taşır. Kodda elle eklenmez: <code>setTtsWaitVisible()</code> oluşturur.</p>
+    <div class="ds-box ds-demo" style="position:relative;height:72px">
+        <div class="tts-wait show" role="status" style="position:absolute;top:12px"><span class="thinking-dot"></span><span class="thinking-dot"></span><span class="thinking-dot"></span><span class="tts-wait-label">Ses hazırlanıyor</span></div>
+    </div>
+
     <h3 style="margin-top:var(--space-6)">AAC panosu</h3>
     <p>Stiller <code>aac.css</code> dosyasında. Zemin düz ve açıktır (<code>--color-bg</code>), resimli kartlarla yarışmaz. Vurgu rengi AAC turkuazıdır (<code>--color-aac</code>): seçili kategori, seslendirme düğmesi, dokunulan kartın çerçevesi. Cümledeki kelimeler düğmedir; dokununca kelime cümleden çıkar.</p>
     <div class="ds-box ds-demo" style="background:var(--color-bg);max-width:760px">
