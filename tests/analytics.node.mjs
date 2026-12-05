@@ -13,7 +13,7 @@ function fakeRun(tableExists = true) {
         if (sql.includes('WITH yeni')) return [{ first_open: 10, intro_skip: 4, guest_start: 6, wiz_1: 5, session_done: 1 }];
         if (sql.includes('verify_exit')) return [{ limit_view: 3, cta: 2, register_ok: 1, verify_exit: 1 }];
         if (sql.includes("event = 'screen'")) return [{ screen: 'menu-screen', devices: 3, opens: 9 }];
-        return [{ speech_started: 4, speech_completed: 2, avg_questions: 6 }];
+        return [{ devices: 5, speech_started: 4, speech_completed: 2, avg_questions: 6 }];
     };
     return { run, calls };
 }
@@ -42,6 +42,10 @@ test('rapor şekli: huniler sıralı, eksik adım 0', async () => {
     assert.equal(r.firstOpen.length, FIRST_OPEN_STEPS.length + 1);
     assert.deepEqual(r.firstOpen[0], { key: 'first_open', label: 'İlk açılış', devices: 10 });
     assert.equal(r.firstOpen.find(s => s.key === 'guest_start').devices, 6);
+    assert.equal(r.firstOpen.find(s => s.key === 'intro_skip'), undefined, 'isteğe bağlı adım hunide olmamalı');
+    assert.equal(r.introSkip, 4);
+    assert.equal(r.totalDevices, 5);
+    assert.equal(r.sessions.devices, undefined);
     assert.equal(r.firstOpen.find(s => s.key === 'mic_granted').devices, 0);
     assert.equal(r.register.length, REGISTER_STEPS.length);
     assert.equal(r.register[0].key, 'limit_view');

@@ -16,8 +16,8 @@ export function clampDays(v, fallback = 14) {
 const W = `ts > now() - make_interval(days => $1::int)`;
 
 // Huni adımları: [anahtar, etiket, koşul]. Koşul analytics_events satırına uygulanır.
+// Tanıtımı atlamak isteğe bağlı olduğu için huni adımı değil, ayrı sayı (introSkip).
 export const FIRST_OPEN_STEPS = [
-    ['intro_skip', 'Tanıtımı atladı', `event = 'intro_skip'`],
     ['guest_start', 'Misafir girdi', `event = 'guest_start'`],
     ['wiz_1', 'Sihirbaz 1: ad', `event = 'wiz_step' AND detail = '1'`],
     ['wiz_2', 'Sihirbaz 2: avatar', `event = 'wiz_step' AND detail = '2'`],
@@ -56,6 +56,7 @@ const FIRST_OPEN = `
 WITH yeni AS (SELECT DISTINCT device FROM analytics_events WHERE ${W} AND event = 'app_open' AND detail = 'first'),
 ev AS (SELECT e.event, e.detail, e.device FROM analytics_events e JOIN yeni USING (device))
 SELECT (SELECT count(*) FROM yeni)::int AS first_open,
+  (SELECT count(DISTINCT device) FROM ev WHERE event = 'intro_skip')::int AS intro_skip,
 ${FIRST_OPEN_STEPS.map(([k, , c]) => `  (SELECT count(DISTINCT device) FROM ev WHERE ${c})::int AS ${k}`).join(',\n')}`;
 
 const REGISTER = `
@@ -71,6 +72,7 @@ GROUP BY detail ORDER BY devices DESC, screen`;
 
 const SESSIONS = `
 SELECT
+  count(DISTINCT device)::int AS devices,
   count(*) FILTER (WHERE event = 'session_start')::int AS speech_started,
   count(*) FILTER (WHERE event = 'session_end' AND detail = 'completed')::int AS speech_completed,
   count(*) FILTER (WHERE event = 'session_end' AND detail = 'left')::int AS speech_left,
@@ -99,15 +101,19 @@ export async function readAnalytics(run, days) {
         run(DAILY, p), run(FIRST_OPEN, p), run(REGISTER, p), run(SCREENS, p), run(SESSIONS, p),
     ]);
     const reg = register[0] || {};
+    const fo = firstOpen[0] || {};
+    const { devices: totalDevices = 0, ...sessionCounts } = sessions[0] || {};
     return {
         ready: true,
         days: d,
         generatedAt: new Date().toISOString(),
+        totalDevices,
         daily,
-        firstOpen: funnel(firstOpen[0] || {}, FIRST_OPEN_STEPS, 'first_open', 'İlk açılış'),
+        firstOpen: funnel(fo, FIRST_OPEN_STEPS, 'first_open', 'İlk açılış'),
+        introSkip: fo.intro_skip || 0,
         register: funnel(reg, REGISTER_STEPS),
         verifyExit: reg.verify_exit || 0,
         screens,
-        sessions: sessions[0] || {},
+        sessions: sessionCounts,
     };
 }

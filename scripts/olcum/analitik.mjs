@@ -33,8 +33,9 @@ try {
     if (!r.ready) {
         console.log('analytics_events tablosu henüz yok: yeni sürümle ilk olay gelince oluşur.');
     } else {
-        console.log(`\nGünlük cihaz (son ${r.days} gün)`); console.table(r.daily);
-        console.log('\nİlk açılış hunisi (bu dönemde ilk kez açanlar)'); console.table(funnelTable(r.firstOpen));
+        console.log(`\nSon ${r.days} gün: ${r.totalDevices} tekil cihaz`);
+        console.log('\nGünlük cihaz'); console.table(r.daily);
+        console.log(`\nİlk açılış hunisi (bu dönemde ilk kez açanlar; tanıtımı atlayan: ${r.introSkip})`); console.table(funnelTable(r.firstOpen));
         console.log(`\nKayıt hunisi (doğrulamadan çıkan: ${r.verifyExit})`); console.table(funnelTable(r.register));
         console.log('\nEkranlar'); console.table(r.screens);
         console.log('\nSeanslar'); console.table(r.sessions);
