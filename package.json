@@ -34,6 +34,7 @@
     "@capacitor/haptics": "^7.0.5",
     "@capacitor/local-notifications": "^7.0.1",
     "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6",
     "bcryptjs": "^2.4.3",
     "express": "^5.2.1",
     "nodemailer": "^9.0.3",

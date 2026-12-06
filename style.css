@@ -118,6 +118,8 @@
 html {
     -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
+    /* Uygulamada sayfanın tamamı esnemesin, aşağı çekince yenilenmesin */
+    overscroll-behavior: none;
 }
 
 body {
@@ -125,6 +127,7 @@ body {
     user-select: none;
     -webkit-touch-callout: none;
     touch-action: manipulation;
+    overscroll-behavior: none;
     font-family: var(--font);
     color: var(--color-ink);
     background: radial-gradient(circle at top left, rgba(82, 138, 255, 0.16) 0%, transparent 28%),
@@ -223,7 +226,7 @@ input, textarea, [contenteditable],
     transition: 0.3s; 
     box-shadow: 0 5px 15px rgba(76,175,80,0.3); 
 }
-.btn-start:hover { transform: scale(1.05); background: #45a049; }
+@media (hover: hover) { .btn-start:hover { transform: scale(1.05); background: #45a049; } }
 
 /* ========== ANA MENÜ ========== */
 #menu-screen {
@@ -401,10 +404,10 @@ input, textarea, [contenteditable],
     color: rgba(255,255,255,0.76);
 }
 
-.sidebar-nav-btn:hover,
+@media (hover: hover) { .sidebar-nav-btn:hover,
 .sidebar-link-btn:hover {
     transform: translateX(2px);
-}
+} }
 
 .sidebar-nav-btn.active {
     background: linear-gradient(135deg, #18a999 0%, #4c8dff 100%);
@@ -560,10 +563,10 @@ input, textarea, [contenteditable],
     color: #47607d;
 }
 
-.menu-ghost-btn:hover,
+@media (hover: hover) { .menu-ghost-btn:hover,
 .menu-cta-btn:hover {
     transform: translateY(-1px);
-}
+} }
 
 .logout-btn {
     background: #fff1f1;
@@ -625,10 +628,10 @@ input, textarea, [contenteditable],
     font-size: 1.55rem;
 }
 
-.menu-action-card:hover {
+@media (hover: hover) { .menu-action-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 20px 40px rgba(38, 84, 140, 0.11);
-}
+} }
 
 .menu-ghost-btn.menu-action-card {
     background: #ffffff;
@@ -648,17 +651,17 @@ input, textarea, [contenteditable],
     color: white;
 }
 
-.menu-cta-btn.menu-action-card:hover {
+@media (hover: hover) { .menu-cta-btn.menu-action-card:hover {
     box-shadow: 0 24px 50px rgba(41, 108, 220, 0.2);
-}
+} }
 
 .menu-cta-btn.menu-action-card p {
     color: rgba(255,255,255,0.9);
 }
 
-.menu-ghost-btn.menu-action-card:hover {
+@media (hover: hover) { .menu-ghost-btn.menu-action-card:hover {
     background: #f4f8ff;
-}
+} }
 
 .menu-insights {
     display: grid;
@@ -713,10 +716,10 @@ input, textarea, [contenteditable],
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.workspace-tab:hover {
+@media (hover: hover) { .workspace-tab:hover {
     transform: translateY(-1px);
     border-color: #b8cdef;
-}
+} }
 
 .workspace-tab.active {
     background: linear-gradient(135deg, #10998d 0%, #2d7ff9 100%);
@@ -917,12 +920,12 @@ input, textarea, [contenteditable],
     justify-content: space-between;
 }
 
-.city-option-card:hover {
+@media (hover: hover) { .city-option-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 20px 35px rgba(40, 84, 145, 0.12);
     border-color: #a4c2fc;
     background: #f7fbff;
-}
+} }
 
 .city-option-card.active {
     border-color: #4c8dff;
@@ -986,11 +989,11 @@ input, textarea, [contenteditable],
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.city-scene-actions button:hover {
+@media (hover: hover) { .city-scene-actions button:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 24px rgba(40, 84, 145, 0.12);
     background: #eef5ff;
-}
+} }
 
 .therapy-entry-card .city-scene,
 .therapy-entry-card .city-focus-panel {
@@ -1133,7 +1136,7 @@ input, textarea, [contenteditable],
     position: relative;
     border: 3px solid transparent;
 }
-.menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+@media (hover: hover) { .menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); } }
 
 .therapy-card { background: var(--soft-purple); border-color: var(--accent); }
 .therapy-card h3 { color: var(--accent); }
@@ -1220,7 +1223,7 @@ input, textarea, [contenteditable],
     display: flex;
     align-items: center;
 }
-.btn-back:hover { background: var(--color-surface-2); }
+@media (hover: hover) { .btn-back:hover { background: var(--color-surface-2); } }
 .btn-back:active { transform: scale(0.96); background: var(--color-border); }
 
 /* ========== KONUŞMA TERAPİSTİ ========== */
@@ -1372,7 +1375,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     pointer-events: auto;
     transition: color 0.15s;
 }
-.pexels-credit:hover { color: rgba(255,255,255,0.95); }
+@media (hover: hover) { .pexels-credit:hover { color: rgba(255,255,255,0.95); } }
 
 /* ── Konu Seçim Overlay ── */
 .topic-overlay {
@@ -1410,11 +1413,11 @@ video { width: 100%; height: 100%; object-fit: cover; }
     display: flex; align-items: center; gap: 6px;
     transition: all 0.2s ease;
 }
-.topic-back-btn:hover {
+@media (hover: hover) { .topic-back-btn:hover {
     background: #6C63FF; color: #fff; border-color: #6C63FF;
     transform: translateX(-2px);
     box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
-}
+} }
 .topic-back-btn:active {
     transform: scale(0.95) translateX(-2px);
 }
@@ -1482,9 +1485,9 @@ video { width: 100%; height: 100%; object-fit: cover; }
     padding: 4px; border-radius: 50%;
     line-height: 1; transition: all 0.15s;
 }
-.topic-input-clear:hover {
+@media (hover: hover) { .topic-input-clear:hover {
     color: #4a5568; background: #edf2f7;
-}
+} }
 .topic-input:not(:placeholder-shown) ~ .topic-input-clear {
     display: block;
 }
@@ -1512,11 +1515,11 @@ video { width: 100%; height: 100%; object-fit: cover; }
     background: var(--chip-bg, #f0f2f8);
     color: var(--chip-color, #5a6a8a);
 }
-.topic-chip:hover {
+@media (hover: hover) { .topic-chip:hover {
     transform: scale(1.08) translateY(-2px);
     box-shadow: 0 6px 15px rgba(0,0,0,0.06);
     background: var(--chip-bg, #e2eaf8);
-}
+} }
 .topic-chip:active {
     transform: scale(0.95);
 }
@@ -1548,11 +1551,11 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
     position: relative; box-sizing: border-box;
 }
-.topic-level-btn:hover {
+@media (hover: hover) { .topic-level-btn:hover {
     transform: translateY(-4px);
     border-color: #cbd5e0;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-}
+} }
 .topic-level-btn.active {
     border-color: #6C63FF;
     background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
@@ -1654,11 +1657,11 @@ video { width: 100%; height: 100%; object-fit: cover; }
     bottom: 8px;
     z-index: 5;
 }
-.topic-start-btn:hover {
+@media (hover: hover) { .topic-start-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 30px rgba(108, 99, 255, 0.45);
     background: linear-gradient(135deg, #7b73ff 0%, #9978ff 100%);
-}
+} }
 .topic-start-btn:active {
     transform: translateY(1px) scale(0.98);
     box-shadow: 0 5px 15px rgba(108, 99, 255, 0.25);
@@ -1724,10 +1727,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: background 0.18s, color 0.18s, transform 0.15s;
 }
 
-.therapy-category-btn:hover {
+@media (hover: hover) { .therapy-category-btn:hover {
     background: #e2eaf8;
     transform: translateY(-1px);
-}
+} }
 
 .therapy-category-btn.active {
     background: linear-gradient(135deg, #4a7bff, #7b5ea7);
@@ -1822,7 +1825,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     display: flex; align-items: center; justify-content: center;
     box-shadow: var(--shadow-md); transition: transform 0.2s ease, background 0.2s ease;
 }
-.btn-next:hover { background: var(--color-primary-soft); transform: translateY(-2px); }
+@media (hover: hover) { .btn-next:hover { background: var(--color-primary-soft); transform: translateY(-2px); } }
 /* Cevap verildi: sonraki soruya geçmeyi hatırlatan sarı nabız */
 .pulse-anim { animation: pulse-btn 1.2s infinite; background: var(--color-warning) !important; color: var(--color-ink) !important; border-color: var(--color-warning) !important; }
 
@@ -1895,7 +1898,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     padding: 16px 0 8px;
 }
 .footer a { color: var(--color-primary); text-decoration: none; font-weight: 600; }
-.footer a:hover { text-decoration: underline; }
+@media (hover: hover) { .footer a:hover { text-decoration: underline; } }
 
 /* ========== MENÜ RAPOR KARTI ========== */
 .report-card { background: var(--color-surface-2); border-color: var(--color-primary); }
@@ -1981,7 +1984,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: 0.2s;
     white-space: nowrap;
 }
-.btn-print:hover { background: var(--color-primary); color: white; }
+@media (hover: hover) { .btn-print:hover { background: var(--color-primary); color: white; } }
 
 /* Özet istatistik kartları */
 .report-stats {
@@ -2197,10 +2200,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.calendar-day:hover {
+@media (hover: hover) { .calendar-day:hover {
     transform: translateY(-1px);
     box-shadow: 0 10px 18px rgba(85, 72, 217, 0.12);
-}
+} }
 
 .calendar-day-empty {
     background: rgba(255,255,255,0.35);
@@ -2398,9 +2401,9 @@ video { width: 100%; height: 100%; object-fit: cover; }
     justify-content: center;
 }
 
-.btn-reread:hover {
+@media (hover: hover) { .btn-reread:hover {
     background: var(--color-primary-soft);
-}
+} }
 
 /* ========== KATEGORİ EMOJI ========== */
 .therapy-cat-emoji {
@@ -2443,10 +2446,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
 
 .ai-mode-btn .ui-icon { color: var(--color-primary); font-size: 1.15em; }
 
-.ai-mode-btn:hover {
+@media (hover: hover) { .ai-mode-btn:hover {
     border-color: var(--color-primary);
     background: var(--color-primary-soft);
-}
+} }
 
 /* ========== ANİMASYONLAR ========== */
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
@@ -2711,10 +2714,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-.tab-btn:hover {
+@media (hover: hover) { .tab-btn:hover {
     color: var(--auth-ink);
     transform: translateY(-1px);
-}
+} }
 
 .tab-btn.active {
     background: white;
@@ -2818,11 +2821,11 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.student-card:hover {
+@media (hover: hover) { .student-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 28px rgba(32, 74, 128, 0.12);
     border-color: #9fc2f3;
-}
+} }
 
 .student-card.active {
     border-color: #2d7ff9;
@@ -3035,10 +3038,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
 }
 
-.btn-primary-gradient:hover {
+@media (hover: hover) { .btn-primary-gradient:hover {
     transform: translateY(-2px);
     box-shadow: 0 24px 42px rgba(44, 112, 230, 0.28);
-}
+} }
 
 .btn-primary-gradient:disabled {
     opacity: 0.68;
@@ -3059,9 +3062,9 @@ video { width: 100%; height: 100%; object-fit: cover; }
     text-decoration: none;
 }
 
-.forgot-link a:hover {
+@media (hover: hover) { .forgot-link a:hover {
     text-decoration: underline;
-}
+} }
 
 #auth-status {
     min-height: 24px;
@@ -3272,10 +3275,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     white-space: nowrap;
 }
 
-.student-pill:hover {
+@media (hover: hover) { .student-pill:hover {
     border-color: #4c8dff;
     background: var(--color-primary-soft);
-}
+} }
 
 .pill-dot {
     width: 8px;
@@ -3308,10 +3311,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     flex-shrink: 0;
 }
 
-.icon-btn-logout:hover {
+@media (hover: hover) { .icon-btn-logout:hover {
     background: #fee2e2;
     transform: scale(1.05);
-}
+} }
 
 /* Karşılama */
 .menu-welcome {
@@ -3387,7 +3390,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     box-shadow: 0 4px 14px rgba(247,181,32,0.18);
     transition: transform 0.15s, box-shadow 0.15s;
 }
-.menu-nudge:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(247,181,32,0.28); }
+@media (hover: hover) { .menu-nudge:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(247,181,32,0.28); } }
 
 /* ========== YILDIZ BİLGİ MODALI ========== */
 .star-info-body { padding: 4px 2px 2px; }
@@ -3542,9 +3545,9 @@ video { width: 100%; height: 100%; object-fit: cover; }
     padding: 10px 22px;
     transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
-.object-skip-btn:hover {
+@media (hover: hover) { .object-skip-btn:hover {
     background: var(--color-surface-2);
-}
+} }
 .object-skip-btn:active { transform: scale(0.96); }
 .object-answer-row {
     display: flex;
@@ -3567,7 +3570,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     box-shadow: 0 6px 18px rgba(47, 95, 224, 0.35);
     transition: transform 0.15s ease;
 }
-.object-mic-btn:hover { transform: translateY(-1px); }
+@media (hover: hover) { .object-mic-btn:hover { transform: translateY(-1px); } }
 .object-mic-btn:disabled { background: var(--color-border); color: var(--color-muted); box-shadow: none; opacity: 0.7; cursor: default; }
 .object-mic-btn.listening,
 .object-mic-btn.listening:disabled {
@@ -3614,7 +3617,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
-.object-submit-btn:hover { transform: translateY(-1px); }
+@media (hover: hover) { .object-submit-btn:hover { transform: translateY(-1px); } }
 .therapy-complete {
     position: relative;
     width: min(100%, 560px);
@@ -3701,9 +3704,9 @@ video { width: 100%; height: 100%; object-fit: cover; }
     box-shadow: 0 10px 24px rgba(106, 123, 159, 0.08);
 }
 
-.menu-ghost-btn.therapy-complete-btn:hover {
+@media (hover: hover) { .menu-ghost-btn.therapy-complete-btn:hover {
     background: #ffffff;
-}
+} }
 
 .object-complete { text-align: center; padding: 40px 16px 20px; }
 .object-complete-icon { font-size: 5rem; margin-bottom: 14px; }
@@ -3823,7 +3826,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     font-size: var(--fs-sm);
     cursor: pointer;
 }
-.store-cat-tab:hover { background: var(--color-store-soft); }
+@media (hover: hover) { .store-cat-tab:hover { background: var(--color-store-soft); } }
 .store-cat-tab.active { background: var(--color-store); border-color: var(--color-store); color: #fff; }
 
 .store-grid {
@@ -3863,9 +3866,9 @@ video { width: 100%; height: 100%; object-fit: cover; }
     background: var(--color-surface);
     color: var(--color-ink);
 }
-.store-item-btn:hover { background: var(--color-surface-2); }
+@media (hover: hover) { .store-item-btn:hover { background: var(--color-surface-2); } }
 .store-item-btn.primary { background: var(--color-store); border-color: var(--color-store); color: #fff; }
-.store-item-btn.primary:hover { background: #b02455; }
+@media (hover: hover) { .store-item-btn.primary:hover { background: #b02455; } }
 .store-cat-tab:focus-visible, .store-item-btn:focus-visible, .star-info-store-btn:focus-visible {
     outline: 3px solid var(--color-store);
     outline-offset: 3px;
@@ -3959,10 +3962,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.parent-link:hover {
+@media (hover: hover) { .parent-link:hover {
     border-color: #a8c8ff;
     box-shadow: 0 8px 22px rgba(40,84,145,0.1);
-}
+} }
 
 .parent-link-icon {
     font-size: var(--fs-xl);
@@ -4015,11 +4018,11 @@ video { width: 100%; height: 100%; object-fit: cover; }
     line-height: 1.3;
 }
 
-.menu-tile:hover {
+@media (hover: hover) { .menu-tile:hover {
     transform: translateY(-4px);
     box-shadow: 0 14px 32px rgba(40,84,145,0.13);
     border-color: #a8c8ff;
-}
+} }
 
 .menu-tile:active {
     transform: translateY(-1px);
@@ -4032,10 +4035,10 @@ video { width: 100%; height: 100%; object-fit: cover; }
     box-shadow: 0 8px 28px rgba(74,123,255,0.32);
 }
 
-.tile-primary:hover {
+@media (hover: hover) { .tile-primary:hover {
     box-shadow: 0 16px 40px rgba(74,123,255,0.42);
     border-color: transparent;
-}
+} }
 
 .tile-icon {
     font-size: var(--fs-2xl);
@@ -4176,7 +4179,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     cursor: pointer;
     transition: background 0.18s;
 }
-.icon-btn-a11y:hover { background: rgba(255,255,255,0.32); }
+@media (hover: hover) { .icon-btn-a11y:hover { background: rgba(255,255,255,0.32); } }
 
 /* ======================================================
    ERİŞİLEBİLİRLİK PANELİ
@@ -4230,7 +4233,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     display: flex; align-items: center; justify-content: center;
     transition: background 0.15s;
 }
-.a11y-close-btn:hover { background: rgba(255,255,255,0.32); }
+@media (hover: hover) { .a11y-close-btn:hover { background: rgba(255,255,255,0.32); } }
 .a11y-panel-body {
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -4246,7 +4249,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     gap: 12px;
     min-height: 44px;
 }
-.a11y-setting-row:hover { background: #f5f7ff; }
+@media (hover: hover) { .a11y-setting-row:hover { background: #f5f7ff; } }
 .a11y-setting-label {
     display: flex;
     align-items: center;
@@ -4360,7 +4363,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     transition: all 0.18s ease;
     box-shadow: 0 2px 8px rgba(255,159,67,0.07);
 }
-.task-card:hover { border-color: #ff9f43; transform: translateY(-2px); }
+@media (hover: hover) { .task-card:hover { border-color: #ff9f43; transform: translateY(-2px); } }
 .task-card.done {
     background: #f0fff4;
     border-color: #38a169;
@@ -4446,7 +4449,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     box-shadow: 0 6px 18px rgba(254,202,87,0.4);
     transition: transform .15s, opacity .15s;
 }
-.star-modal-btn:hover { opacity: .9; transform: translateY(-1px); }
+@media (hover: hover) { .star-modal-btn:hover { opacity: .9; transform: translateY(-1px); } }
 
 /* Responsive */
 @media (max-width: 480px) {
@@ -4541,7 +4544,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     transition: all 0.2s;
     box-shadow: 0 4px 16px rgba(40,84,145,0.06);
 }
-.login-student-card:hover { transform: translateY(-4px); border-color: #a8c8ff; box-shadow: 0 12px 32px rgba(40,84,145,0.12); }
+@media (hover: hover) { .login-student-card:hover { transform: translateY(-4px); border-color: #a8c8ff; box-shadow: 0 12px 32px rgba(40,84,145,0.12); } }
 .login-student-card:active { transform: scale(0.97); }
 .login-student-emoji {
     width: 68px; height: 68px;
@@ -4565,7 +4568,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     cursor: pointer;
     transition: all 0.18s;
 }
-.login-add-btn:hover { background: var(--color-primary-soft); border-color: var(--color-primary); }
+@media (hover: hover) { .login-add-btn:hover { background: var(--color-primary-soft); border-color: var(--color-primary); } }
 
 .login-add-form {
     width: 100%;
@@ -4720,7 +4723,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     padding: 13px 20px; font-size: var(--fs-sm); font-weight: 700; color: var(--color-muted);
     cursor: pointer; transition: all .15s;
 }
-.wiz-back-btn:hover { background: #e6ebf5; }
+@media (hover: hover) { .wiz-back-btn:hover { background: #e6ebf5; } }
 .wiz-next-btn {
     flex: 1; border: none; border-radius: var(--radius-md); padding: 13px;
     font-size: var(--fs-md); font-weight: 800; color: #fff; cursor: pointer;
@@ -4728,7 +4731,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     box-shadow: 0 6px 18px rgba(74,123,255,0.28);
     transition: transform .12s, box-shadow .15s;
 }
-.wiz-next-btn:hover { box-shadow: 0 8px 22px rgba(74,123,255,0.36); }
+@media (hover: hover) { .wiz-next-btn:hover { box-shadow: 0 8px 22px rgba(74,123,255,0.36); } }
 .wiz-next-btn:active { transform: scale(0.98); }
 .login-add-form.wiz .wiz-save-btn {
     flex: 1; padding: 13px; font-size: var(--fs-md); font-weight: 800;
@@ -4739,7 +4742,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     font-size: var(--fs-sm); font-weight: 600; color: #9aa8bd; cursor: pointer;
     padding: 6px 10px;
 }
-.wiz-exit-btn:hover { color: var(--color-primary); }
+@media (hover: hover) { .wiz-exit-btn:hover { color: var(--color-primary); } }
 .wiz-login-link { display: none; }
 body.mobile-first-launch .wiz-login-link { display: block; }
 .login-teacher-btn {
@@ -4747,7 +4750,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     padding: 12px 24px; font-size: var(--fs-sm); font-weight: 700; color: var(--color-primary);
     cursor: pointer; transition: all 0.18s;
 }
-.login-teacher-btn:hover { border-color: var(--color-primary); background: #f5f0ff; }
+@media (hover: hover) { .login-teacher-btn:hover { border-color: var(--color-primary); background: #f5f0ff; } }
 
 /* ======================================================
    ÖĞRETMEN PANELİ OVERLAY
@@ -4792,7 +4795,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     font-size: 1.2rem; font-weight: 700; color: #1a2f4a;
     cursor: pointer; transition: all 0.15s;
 }
-.teacher-pin-pad button:hover { background: #eef4ff; border-color: #a8c8ff; }
+@media (hover: hover) { .teacher-pin-pad button:hover { background: #eef4ff; border-color: #a8c8ff; } }
 .teacher-pin-pad button:active { transform: scale(0.93); }
 .pin-clear { color: #7a8fa8 !important; font-size: 1rem !important; }
 .pin-cancel { color: #e74c3c !important; }
@@ -4826,16 +4829,16 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     font-size: 0.82rem; font-weight: 700; color: #1a2f4a;
 }
 .teacher-tool-card span:first-child { font-size: 1.8rem; }
-.teacher-tool-card:hover { border-color: #a8c8ff; transform: translateY(-2px); background: #f0f6ff; }
+@media (hover: hover) { .teacher-tool-card:hover { border-color: #a8c8ff; transform: translateY(-2px); background: #f0f6ff; } }
 .teacher-tool-lock { color: #7a8fa8 !important; }
-.teacher-tool-lock:hover { border-color: #e74c3c !important; background: #fff5f5 !important; }
+@media (hover: hover) { .teacher-tool-lock:hover { border-color: #e74c3c !important; background: #fff5f5 !important; } }
 .teacher-change-pin-btn {
     display: block; width: calc(100% - 32px); margin: 0 16px 16px;
     background: none; border: 2px solid #dde3ee; border-radius: 12px;
     padding: 10px; font-size: 0.82rem; font-weight: 700; color: #a0b4c8;
     cursor: pointer; transition: all 0.15s;
 }
-.teacher-change-pin-btn:hover { border-color: #6c5ce7; color: #6c5ce7; }
+@media (hover: hover) { .teacher-change-pin-btn:hover { border-color: #6c5ce7; color: #6c5ce7; } }
 #changePinForm {
     margin: 0 16px 16px; display: flex; gap: 8px;
 }
@@ -4858,7 +4861,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     cursor: pointer;
     transition: background 0.18s;
 }
-.icon-btn-teacher:hover { background: rgba(255,255,255,0.32); }
+@media (hover: hover) { .icon-btn-teacher:hover { background: rgba(255,255,255,0.32); } }
 .auth-emoji-picker {
     display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
 }
@@ -4995,7 +4998,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     border-radius: 10px; font-size: 0.9rem; font-weight: 700;
     cursor: pointer; transition: opacity .2s;
 }
-.bep-save-btn:hover { opacity: .88; }
+@media (hover: hover) { .bep-save-btn:hover { opacity: .88; } }
 .bep-profile-row {
     display: flex; gap: 10px; padding: 5px 0;
     border-bottom: 1px solid #f0f2f8; font-size: 0.88rem;
@@ -5054,7 +5057,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     transition: opacity .2s, transform .1s;
     box-shadow: var(--shadow-sm);
 }
-.bep-report-btn:hover { opacity: .9; transform: translateY(-1px); }
+@media (hover: hover) { .bep-report-btn:hover { opacity: .9; transform: translateY(-1px); } }
 .bep-report-btn:disabled { opacity: .6; cursor: default; transform: none; }
 .bep-report-output {
     background: var(--color-surface-2); border-radius: 16px;
@@ -5097,7 +5100,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     cursor: pointer; transition: opacity .2s;
     text-align: center;
 }
-.bep-copy-btn:hover { background: var(--color-surface-2); }
+@media (hover: hover) { .bep-copy-btn:hover { background: var(--color-surface-2); } }
 
 /* =============================================
    ANALİZ EKRANI – AZ VE ÖZ KARTLAR
@@ -5259,7 +5262,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     transition: color .2s, background-color .2s;
 }
 .pw-toggle svg { width: 21px; height: 21px; display: block; }
-.pw-toggle:hover { color: var(--color-ink); background: var(--color-primary-soft); }
+@media (hover: hover) { .pw-toggle:hover { color: var(--color-ink); background: var(--color-primary-soft); } }
 .pw-toggle:active { background: var(--color-primary-soft); transform: translateY(-50%); }
 .pw-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; color: var(--color-ink); }
 body.a11y-large-touch .pw-wrap input { min-height: 56px; }
@@ -5272,7 +5275,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     cursor: pointer; transition: opacity .2s, transform .1s;
     letter-spacing: .3px;
 }
-.auth-submit-btn:hover { opacity: .92; transform: translateY(-1px); }
+@media (hover: hover) { .auth-submit-btn:hover { opacity: .92; transform: translateY(-1px); } }
 .auth-submit-btn:active { opacity: 1; transform: translateY(0); }
 .auth-submit-btn:disabled { opacity: .6; cursor: default; transform: none; }
 .auth-error {
@@ -5288,7 +5291,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     cursor: pointer; text-align: center;
     min-height: 44px;
 }
-.auth-forgot-link:hover { text-decoration: underline; }
+@media (hover: hover) { .auth-forgot-link:hover { text-decoration: underline; } }
 .auth-reset-info {
     margin: 0 0 12px; padding: 10px 14px;
     background: var(--color-primary-soft); border-radius: var(--radius-sm);
@@ -5324,9 +5327,9 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     align-items: center;
     justify-content: center;
 }
-.recovery-modal-dismiss:hover {
+@media (hover: hover) { .recovery-modal-dismiss:hover {
     background: #dde5ff;
-}
+} }
 .recovery-modal-icon { font-size: var(--fs-2xl); margin-bottom: 8px; }
 .recovery-modal-card h3 { margin: 0 0 8px; color: var(--color-ink); }
 .recovery-modal-card p { margin: 0 0 16px; font-size: var(--fs-sm); color: var(--color-muted); line-height: 1.5; }
@@ -5717,16 +5720,16 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     display: flex; align-items: center;
     transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
-.a11y-account-btn:hover { background: #f0f6ff; border-color: #c8def4; }
+@media (hover: hover) { .a11y-account-btn:hover { background: #f0f6ff; border-color: #c8def4; } }
 .a11y-account-btn:active { transform: scale(0.98); }
 .a11y-danger-btn { border-color: #fdd; color: #c0392b; }
-.a11y-danger-btn:hover { background: #fff5f5; border-color: #f7c4c4; }
+@media (hover: hover) { .a11y-danger-btn:hover { background: #fff5f5; border-color: #f7c4c4; } }
 .a11y-kvkk-link {
     display: inline-block;
     font-size: 0.82rem; color: #6C63FF; text-decoration: none;
     font-weight: 600;
 }
-.a11y-kvkk-link:hover { text-decoration: underline; }
+@media (hover: hover) { .a11y-kvkk-link:hover { text-decoration: underline; } }
 
 /* ---- Yardım paneli ---- */
 .help-section { padding: 18px 20px; border-bottom: 1px solid #eef2f7; }
@@ -5793,7 +5796,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     cursor: pointer; white-space: nowrap; flex-shrink: 0;
     transition: background 0.18s;
 }
-.aac-add-symbol-btn:hover { background: #dceeff; }
+@media (hover: hover) { .aac-add-symbol-btn:hover { background: #dceeff; } }
 
 /* Modal overlay */
 .aac-search-overlay {
@@ -5829,7 +5832,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     display: inline-flex; align-items: center; justify-content: center;
     border-radius: var(--radius-sm);
 }
-.aac-search-close:hover { background: var(--color-surface-2); color: var(--color-ink); }
+@media (hover: hover) { .aac-search-close:hover { background: var(--color-surface-2); color: var(--color-ink); } }
 
 /* Emoji / Fotoğraf mod sekmeleri */
 .aac-mode-tabs {
@@ -5859,7 +5862,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     background: #6C63FF; color: white; font-size: 0.9rem;
     font-weight: 700; cursor: pointer; transition: opacity 0.15s;
 }
-.aac-photo-search-btn:hover { opacity: 0.88; }
+@media (hover: hover) { .aac-photo-search-btn:hover { opacity: 0.88; } }
 
 .aac-photo-grid {
     flex: 1; overflow-y: auto; padding: 6px 12px;
@@ -5875,7 +5878,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     background: none; padding: 0; cursor: pointer; overflow: hidden;
     aspect-ratio: 4/3; transition: border-color 0.15s;
 }
-.aac-photo-item:hover { border-color: #6C63FF; }
+@media (hover: hover) { .aac-photo-item:hover { border-color: #6C63FF; } }
 .aac-photo-item img {
     width: 100%; height: 100%; object-fit: cover; display: block;
     border-radius: 8px;
@@ -5884,7 +5887,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     display: block; text-align: center; font-size: 0.68rem; color: #b0b8c4;
     padding: 5px 14px 6px; text-decoration: none; flex-shrink: 0;
 }
-.aac-pexels-credit:hover { color: #6C63FF; }
+@media (hover: hover) { .aac-pexels-credit:hover { color: #6C63FF; } }
 .aac-pexels-badge {
     position: absolute; bottom: 2px; right: 3px;
     font-size: 9px; font-weight: 700; color: #fff;
@@ -5918,7 +5921,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     background: none; cursor: pointer; text-align: center;
     transition: background 0.12s, border-color 0.12s;
 }
-.aac-emoji-btn:hover { background: #f0f0ff; border-color: #6C63FF; }
+@media (hover: hover) { .aac-emoji-btn:hover { background: #f0f0ff; border-color: #6C63FF; } }
 
 /* Seçilen emoji + isim satırı */
 .aac-emoji-label-row {
@@ -5937,7 +5940,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     background: #6C63FF; color: white; font-size: 0.9rem;
     font-weight: 700; cursor: pointer; flex-shrink: 0; transition: opacity 0.15s;
 }
-.aac-emoji-add-btn:hover { opacity: 0.88; }
+@media (hover: hover) { .aac-emoji-add-btn:hover { opacity: 0.88; } }
 
 /* =============================================
    DİL TOGGLE BUTONU
@@ -5957,7 +5960,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     touch-action: manipulation;
     flex-shrink: 0;
 }
-.lang-toggle-btn:hover { background: #f0eeff; transform: scale(1.05); }
+@media (hover: hover) { .lang-toggle-btn:hover { background: #f0eeff; transform: scale(1.05); } }
 
 
 /* =============================================
@@ -6121,10 +6124,10 @@ button:active, .menu-tile:active {
     margin: 4px;
 }
 
-.bottom-nav-item:hover {
+@media (hover: hover) { .bottom-nav-item:hover {
     color: #4f46e5;
     background: rgba(79, 70, 229, 0.05);
-}
+} }
 
 .bottom-nav-item.active {
     color: #4f46e5;
@@ -6308,18 +6311,18 @@ body.has-bottom-nav #object-screen {
     background: #f1f5f9;
     color: #475569;
 }
-.confirm-btn-cancel:hover {
+@media (hover: hover) { .confirm-btn-cancel:hover {
     background: #e2e8f0;
-}
+} }
 .confirm-btn-ok {
     background: linear-gradient(135deg, #ef4444, #dc2626);
     color: white;
     box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
 }
-.confirm-btn-ok:hover {
+@media (hover: hover) { .confirm-btn-ok:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
-}
+} }
 .confirm-btn-ok:active {
     transform: translateY(0);
 }
@@ -6400,10 +6403,10 @@ body.has-bottom-nav #object-screen {
     min-height: 60px;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.auth-guest-btn:hover {
+@media (hover: hover) { .auth-guest-btn:hover {
     box-shadow: 0 8px 20px rgba(15, 157, 143, 0.18);
     transform: translateY(-1px);
-}
+} }
 .auth-guest-icon {
     width: 40px;
     height: 40px;
@@ -6696,7 +6699,7 @@ body.has-bottom-nav #object-screen {
     box-shadow: var(--shadow-sm);
     font-family: inherit;
 }
-.map-level-chip:hover { background: var(--color-primary-soft); }
+@media (hover: hover) { .map-level-chip:hover { background: var(--color-primary-soft); } }
 
 .map-trail {
     position: relative;

@@ -6747,7 +6747,7 @@ function hideSplash() {
             Capacitor.Plugins.SplashScreen.hide().catch(() => {});
         }
     } catch (_) {}
-    const wait = Math.max(0, 2500 - (Date.now() - _splashShownAt));
+    const wait = Math.max(0, 1200 - (Date.now() - _splashShownAt));
     setTimeout(() => {
         splash.classList.add('splash-hide');
         setTimeout(() => { splash.style.display = 'none'; }, 380);

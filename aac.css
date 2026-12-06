@@ -109,7 +109,7 @@
   gap: var(--space-1);
 }
 .aac-word-chip .ui-icon { font-size: 0.9em; }
-.aac-word-chip:hover { border-color: var(--aac-danger); color: var(--aac-danger); }
+@media (hover: hover) { .aac-word-chip:hover { border-color: var(--aac-danger); color: var(--aac-danger); } }
 
 .aac-sentence-actions {
   display: flex;
