@@ -2530,6 +2530,8 @@ async function showOnly(id, options = {}) {
     if (target) {
         target.style.display = 'flex';
         if (isNewScreen) {
+            // Yeni ekran en üstten başlar, önceki ekranın kaydırma yerinde kalmaz
+            window.scrollTo(0, 0);
             const dir = _navDirection(prevScreen, id);
             const animClass = dir === 'back' ? 'screen-enter-back' : dir === 'forward' ? 'screen-enter-fwd' : 'screen-enter';
             target.classList.remove('screen-enter', 'screen-enter-fwd', 'screen-enter-back');

@@ -6593,6 +6593,18 @@ body.has-bottom-nav #object-screen {
     left: 18px;
 }
 
+/* Telefonda "← Menü" ekranın köşesinde sabit durur; uzun ekranı kaydırınca kaybolmaz */
+@media (max-width: 768px) {
+    .btn-back,
+    .btn-back.map-back-btn {
+        position: fixed;
+        top: calc(env(safe-area-inset-top) + 10px);
+        left: calc(env(safe-area-inset-left) + 12px);
+        z-index: 50;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+}
+
 .map-avatar-chip {
     background: rgba(255, 255, 255, 0.92);
     border: none;
@@ -6996,17 +7008,18 @@ body.has-bottom-nav #object-screen {
 }
 
 /* ========== EKRAN GEÇİŞ ANİMASYONU ========== */
-.screen-enter { animation: screen-enter 0.22s ease both; }
+/* Dolgu 'backwards': animasyon bitince transform kalmaz, yoksa içindeki sabit (fixed) düğmeler sayfayla kayar */
+.screen-enter { animation: screen-enter 0.22s ease backwards; }
 @keyframes screen-enter {
     from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: none; }
 }
-.screen-enter-fwd { animation: screen-enter-fwd 0.26s cubic-bezier(.22,.61,.36,1) both; }
+.screen-enter-fwd { animation: screen-enter-fwd 0.26s cubic-bezier(.22,.61,.36,1) backwards; }
 @keyframes screen-enter-fwd {
     from { opacity: 0; transform: translateX(36px); }
     to   { opacity: 1; transform: none; }
 }
-.screen-enter-back { animation: screen-enter-back 0.26s cubic-bezier(.22,.61,.36,1) both; }
+.screen-enter-back { animation: screen-enter-back 0.26s cubic-bezier(.22,.61,.36,1) backwards; }
 @keyframes screen-enter-back {
     from { opacity: 0; transform: translateX(-36px); }
     to   { opacity: 1; transform: none; }
