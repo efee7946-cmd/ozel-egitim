@@ -31,15 +31,28 @@ Kayıt şablonu:
 - 1.6.2 incelemeye gönderildi; durumu "Waiting for Review". Onaylanınca otomatik olarak herkese aynı anda yayınlanacak.
 - 42fab25: Bu günlük dosyası (NOTLAR.md) oluşturuldu.
 - 44b0b85: Gizlilik metni. `privacy.html`'deki "açık rıza zorunludur" cümlesi yerine "veli girer, hizmetin sunulması için işlenir (KVKK md. 5/2-c)" yazıldı. `gizlilik.html`'deki çocuk verileri listesinden "eğitim düzeyi" çıkarıldı. İngilizce metinler zaten doğruydu. Push edildi.
+- Instagram hesabı @yildizcan.app kuruldu:
+  - Ad "YıldızCan | Özel Eğitim, AAC", ayı profil fotoğrafı, bio.
+  - İşletme hesabı, kategori "Uygulama Sayfası".
+  - App Store bağlantısını Efe telefondan ekledi.
+- İki kaydırmalı tanıtım gönderisi hazırlandı (5'er kart, 1080×1350). Kartlar Playwright ile uygulamanın atlas ekran görüntülerinden üretildi; dosyalar bilgisayarda `Belgeler/yildizcan-instagram/tanitim-gonderileri/`, repoda değil.
+  - "YıldızCan nedir?" 6 Aralık 23.2x'te yayınlandı. İlk hâli silindi, sesli kartlar başlığı değiştirilip yeniden yayınlandı.
+  - "Sık sorulanlar" Meta Business Suite'te 6 Aralık 23.45'e planlandı.
 
 **Kararlar**
 - Almanca yapılmayacak. Kod gizli kalıyor (yalnızca `lms_lang='de'` ile açılır).
 - Destek düzeyi ve tanı sorulmayacak; bu bilgi uygulamanın işleyişini değiştirmiyordu.
 - Mağaza sayfası yalnızca Türkçe ve İngilizce konuşulan ülkeler için açıldı. Başka diller, uygulama çevrildikten sonra açılacak.
 - Çin anakarasında satış yok (ICP kaydı yok).
+- Pazarlama Instagram ile başlıyor: önce tanıtım videosu ve iki sabit gönderi, sonra haftada 3 kısa kullanım videosu.
+- Gönderilerde çocuk yüzü yok, tedavi vaadi yok. "Konuşamayan çocuğa ses" gibi eksikliği öne çıkaran ifadeler kullanılmıyor; sesli kartlar başlığı "İstediğini kartlarla söylesin".
+- Hesap İşletme türünde. Reels'e yalnızca Instagram'ın ticari müzik kütüphanesinden müzik eklenebiliyor.
 
 **Yarım kalan işler**
 - [ ] 1.6.2 yayına çıkınca telefonda açıp dene. TestFlight'ta denenmeden gönderildi.
 - [ ] Yayından 2-3 hafta sonra arama sıralamalarını yeniden ölç (TR, ABD, İngiltere).
 - [x] `privacy.html`'deki eski açık rıza cümlesi düzeltildi; `gizlilik.html`'den "eğitim düzeyi" çıkarıldı.
 - [ ] Android için yeni mağaza derlemesi (durum çubuğu eklentisi `@capacitor/status-bar` için).
+- [ ] "YıldızCan nedir?" ve "Sık sorulanlar"ı telefondan profile sabitle. Web'de sabitleme yok; "Nedir?" en son sabitlenirse en başta durur.
+- [ ] Ana tanıtım videosunu çek (35-40 sn, uygulamanın kendi sesleriyle). Sonra kullanım videoları.
+- [ ] Rapor kartı için örnek verili bir rapor ekran görüntüsü (şu an "0 seans" görünüyor).
