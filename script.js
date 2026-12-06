@@ -2552,6 +2552,10 @@ async function showOnly(id, options = {}) {
         requestAnimationFrame(() => renderSpeechMap());
         maybeShowOnboarding();
     }
+    // Etkinlik ekranından çıkınca (kutlama bitti, yetişkin haritaya ya da menüye döndü)
+    if ((prevScreen === 'game-container' || prevScreen === 'object-screen') && id !== prevScreen) {
+        maybeRequestStoreReview();
+    }
     _updateBottomNav(id);
     if (_objStopRender) (id === 'object-screen' ? _objStartRender : _objStopRender)();
     _maybeToggleSoundHint(id);
@@ -4727,9 +4731,11 @@ function _inAppReviewPlugin() {
     return null;
 }
 
-// Puan isteği: çocuk başarılı bir etkinlik bitirdiğinde yalnızca sayılır
-// (puanı çocuk değil yetişkin verir). İstek, veli kapısından geçilip
-// analiz ekranı açıldığında, yani yetişkin ekrandayken gösterilir.
+// Puan isteği: başarılı bir etkinlik (en az 2 yıldız) sayılır. İstek, etkinlik
+// ekranından çıkılırken (kutlama bitmiş, cihaz yetişkinin elinde) ya da veli
+// kapısından geçilip analiz açılınca gösterilir. Misafire de gösterilir: indirenlerin
+// çoğu misafir olarak dener. Pencereyi işletim sistemi açar ve sınırlar (iOS'ta
+// yılda en fazla 3 kez); biz de 30 günde bir isteriz.
 function _reviewState() {
     try { return JSON.parse(localStorage.getItem('lms_review_ask') || '{}') || {}; } catch (_) { return {}; }
 }
@@ -4743,14 +4749,14 @@ function noteReviewMoment() {
 }
 function maybeRequestStoreReview() {
     const plugin = _inAppReviewPlugin();
-    if (!plugin || isGuestUser()) return;
+    if (!plugin || _mobileFirstLaunchActive) return;
     const state = _reviewState();
     const cooledDown = !state.askedAt || (Date.now() - state.askedAt) > 30 * 24 * 60 * 60 * 1000;
-    if ((state.count || 0) >= 3 && cooledDown) {
+    if ((state.count || 0) >= 1 && cooledDown) {
         state.askedAt = Date.now();
         state.count = 0;
         _saveReviewState(state);
-        setTimeout(function() { plugin.requestReview().catch(function() {}); }, 1500);
+        setTimeout(function() { plugin.requestReview().catch(function() {}); }, 2500);
     }
 }
 
