@@ -116,7 +116,7 @@ const STRINGS = {
     menu_section_earn: 'Yıldız Kazan, Harca',
     menu_section_parent: 'Ebeveyn Alanı',
     menu_store: 'Giyim Mağazası',
-    menu_store_desc: 'Yıldızlarını harca, giydir',
+    menu_store_desc: 'Yıldızlarını harca, aksesuar al',
     menu_parent_report: 'Veli Raporu',
     help_title: '❓ Yardım',
     help_sections_title: 'Bölümler Ne İşe Yarar?',
@@ -125,7 +125,7 @@ const STRINGS = {
     help_aac_desc: 'Sözel iletişimde zorlanan çocuklar için görsel kartlarla ihtiyaç ve duygularını ifade etme.',
     help_schedule_desc: 'Her gün otomatik belirlenen küçük görevler tamamlandıkça yıldız kazandırır.',
     help_analysis_desc: 'Çocuğun gelişimini zaman içinde takip eder, veli ve uzmanlar için özet rapor oluşturur.',
-    help_store_desc: 'Kazanılan yıldızlarla karakteri giydirmeyi sağlayan bir ödül/motivasyon sistemi.',
+    help_store_desc: 'Kazanılan yıldızlarla aksesuar satın alınan bir ödül sistemi.',
     help_faq_title: 'Sık Sorulan Sorular',
     help_faq_q1: '⭐ Yıldızları nasıl kazanırım?',
     help_faq_a1: 'Konuşma pratiği, nesne tanıma ve günlük görevleri tamamlayarak yıldız kazanılır. Yıldızlar Giyim Mağazası\'nda harcanabilir.',
@@ -149,10 +149,7 @@ const STRINGS = {
     store_cat_face: 'Yüz',
     store_cat_neck: 'Boyun',
     store_buy_btn: 'Satın Al',
-    store_equip_btn: 'Giydir',
-    store_unequip_btn: 'Çıkar',
     store_owned_label: 'Sahipsin',
-    store_equipped_label: 'Kullanılıyor ✓',
     store_need_more: '{n} yıldız daha lazım',
     store_bought_toast: '🎉 {item} satın alındı!',
     store_not_enough_toast: 'Yeterli yıldızın yok — {n} yıldız daha topla!',
@@ -1102,7 +1099,7 @@ const STRINGS = {
     menu_section_earn: 'Earn & Spend Stars',
     menu_section_parent: 'Parent Area',
     menu_store: 'Clothing Store',
-    menu_store_desc: 'Spend your stars, dress up',
+    menu_store_desc: 'Spend your stars on accessories',
     menu_parent_report: 'Parent Report',
     help_title: '❓ Help',
     help_sections_title: 'What Do The Sections Do?',
@@ -1111,7 +1108,7 @@ const STRINGS = {
     help_aac_desc: 'Picture cards that help children who struggle with verbal communication express their needs and feelings.',
     help_schedule_desc: 'A different set of small tasks appears each day; completing them earns stars.',
     help_analysis_desc: 'Tracks the child\'s progress over time and generates a summary report for parents and specialists.',
-    help_store_desc: 'A reward/motivation system where earned stars are spent to dress up the character.',
+    help_store_desc: 'A reward system where earned stars are spent on accessories.',
     help_faq_title: 'Frequently Asked Questions',
     help_faq_q1: '⭐ How do I earn stars?',
     help_faq_a1: 'Stars are earned by completing speech practice, object recognition, and daily tasks. They can be spent in the Clothing Store.',
@@ -1135,10 +1132,7 @@ const STRINGS = {
     store_cat_face: 'Face',
     store_cat_neck: 'Neck',
     store_buy_btn: 'Buy',
-    store_equip_btn: 'Wear',
-    store_unequip_btn: 'Remove',
     store_owned_label: 'Owned',
-    store_equipped_label: 'Wearing ✓',
     store_need_more: '{n} more stars needed',
     store_bought_toast: '🎉 Bought {item}!',
     store_not_enough_toast: 'Not enough stars — collect {n} more!',
@@ -5825,11 +5819,6 @@ function updateStarBadge() {
     if (badge) { badge.style.display = ''; badge.textContent = '⭐ ' + storeBalance(s); }
     const wrap = document.getElementById('welcomeAvatarWrap');
     if (wrap) wrap.setAttribute('aria-label', t('stars_aria').replace('{n}', storeBalance(s)));
-    const acc = document.getElementById('welcomeAccessory');
-    if (acc) {
-        const a = CLOTHING_ITEMS.find(x => x.id === s.equipped);
-        acc.textContent = a ? a.emoji : '';
-    }
 }
 
 function openStarInfo() {
@@ -5867,11 +5856,6 @@ function _renderStoreMannequin() {
     const s = getStarState();
     const balEl = document.getElementById('storeBalance');
     if (balEl) balEl.textContent = '⭐ ' + storeBalance(s);
-    const itemEl = document.getElementById('storeMannequinItem');
-    if (itemEl) {
-        const a = CLOTHING_ITEMS.find(x => x.id === s.equipped);
-        itemEl.textContent = a ? a.emoji : '';
-    }
 }
 
 function _renderStoreGrid() {
@@ -5881,23 +5865,20 @@ function _renderStoreGrid() {
     const balance = storeBalance(s);
     const items = CLOTHING_ITEMS.filter(i => i.cat === _storeCat);
     grid.innerHTML = items.map(item => {
+        // Aksesuar yalnızca satın alınır; ayıya takılmaz, ekranda gösterilmez
         const owned = s.owned.includes(item.id);
-        const equipped = s.equipped === item.id;
         const affordable = balance >= item.cost;
         let statusHtml, actionHtml;
-        if (equipped) {
-            statusHtml = `<span class="store-item-status equipped">${t('store_equipped_label')}</span>`;
-            actionHtml = `<button type="button" class="store-item-btn secondary" onclick="unequipStoreItem()">${t('store_unequip_btn')}</button>`;
-        } else if (owned) {
+        if (owned) {
             statusHtml = `<span class="store-item-status">${t('store_owned_label')}</span>`;
-            actionHtml = `<button type="button" class="store-item-btn primary" onclick="equipStoreItem('${item.id}')">${t('store_equip_btn')}</button>`;
+            actionHtml = '';
         } else {
             statusHtml = `<span class="store-item-status price">⭐ ${item.cost}</span>`;
             actionHtml = affordable
                 ? `<button type="button" class="store-item-btn primary" onclick="buyStoreItem('${item.id}')">${t('store_buy_btn')}</button>`
                 : `<span class="store-item-need">${t('store_need_more').replace('{n}', item.cost - balance)}</span>`;
         }
-        return `<div class="store-item-card${equipped ? ' equipped' : ''}${!owned && !affordable ? ' locked' : ''}">
+        return `<div class="store-item-card${!owned && !affordable ? ' locked' : ''}">
             <span class="store-item-emoji">${item.emoji}</span>
             <span class="store-item-label">${item.label}</span>
             ${statusHtml}
@@ -5906,7 +5887,10 @@ function _renderStoreGrid() {
     }).join('');
 }
 
-function buyStoreItem(id) {
+// Kayıt buluta bakarken bitmeden ikinci dokunuş aynı aksesuarı iki kez ödetmesin
+let _storeBuying = false;
+async function buyStoreItem(id) {
+    if (_storeBuying) return;
     const item = CLOTHING_ITEMS.find(i => i.id === id);
     if (!item) return;
     const s = getStarState();
@@ -5917,30 +5901,11 @@ function buyStoreItem(id) {
     }
     s.spent += item.cost;
     s.owned.push(id);
-    s.equipped = id;
-    DB.update(_starsKey(), () => s);
+    _storeBuying = true;
+    try { await DB.update(_starsKey(), () => s); } finally { _storeBuying = false; }
     showToast(t('store_bought_toast').replace('{item}', item.emoji + ' ' + item.label));
     hapticSuccess();
     if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 75 });
-    _renderStoreMannequin();
-    _renderStoreGrid();
-    updateStarBadge();
-}
-
-function equipStoreItem(id) {
-    const s = getStarState();
-    if (!s.owned.includes(id)) return;
-    s.equipped = id;
-    DB.update(_starsKey(), () => s);
-    _renderStoreMannequin();
-    _renderStoreGrid();
-    updateStarBadge();
-}
-
-function unequipStoreItem() {
-    const s = getStarState();
-    s.equipped = null;
-    DB.update(_starsKey(), () => s);
     _renderStoreMannequin();
     _renderStoreGrid();
     updateStarBadge();

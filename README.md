@@ -29,7 +29,7 @@
 - **Nesne Tanıma** — Blender'da üretilen 3D modeller (Three.js ile render), döndürülebilir nesneyi mikrofonla söyleyerek veya yazarak tanımlama; yapay zeka geri bildirimi yok, deterministik doğruluk kontrolü
 - **AAC (Destekleyici İletişim)** — Kategorilere ayrılmış sabit sembol kartlarıyla cümle oluşturma ve sesli çıktı; salt iletişim panosu (kart ekleme/düzenleme yoktur)
 - **Günlük Görevler** — Her gün tohum tabanlı (seeded random) rastgele belirlenen 2 görev (konuşma pratiği + nesne tanıma), tamamlanınca yıldız ödülü
-- **Giyim Mağazası** — Yıldız ekonomisi ile ayı karakterine şapka/yüz/boyun aksesuarı satın alma ve giydirme
+- **Giyim Mağazası** — Yıldız ekonomisi ile şapka/yüz/boyun aksesuarı satın alma (aksesuar ayıya takılmaz)
 - **Analiz & Rapor** — "BEP Analizi" (kayıt sırasında alınan destek düzeyi/durum profili + metrikler + trend grafiği) ve "Veli Özeti" (haftalık kullanım özeti + veriden üretilen değerlendirme) sekmeleri
 - **Yardım Paneli** — Bölümlerin ne işe yaradığını anlatan kısa açıklamalar ve sık sorulan sorular
 - **Erişilebilirlik Paneli** — Büyük metin, yüksek kontrast, büyük dokunma hedefi, animasyon azaltma, sesli etiket; hesap yönetimi (e-posta ekleme, veri indirme, hesap silme)
@@ -105,7 +105,7 @@ Panolar iki dilde ayrı ayrı tanımlıdır (`ALL_BOARDS_TR` / `ALL_BOARDS_EN`, 
 ### Giyim Mağazası
 
 - Kategoriler: Şapkalar, Yüz, Boyun (varsayılan olarak ilk kategori açılır, "Tümü" listesi yoktur)
-- Yıldızlarla aksesuar satın alınır ve ayı karakterine giydirilir
+- Yıldızlarla aksesuar satın alınır
 - Yıldızlar Konuşma Pratiği, Nesne Tanıma ve Günlük Görevler'den kazanılır
 
 ### Analiz & Rapor
