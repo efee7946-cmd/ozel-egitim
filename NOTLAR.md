@@ -39,5 +39,5 @@ Kayıt şablonu:
 **Yarım kalan işler**
 - [ ] 1.6.2 yayına çıkınca telefonda açıp dene. TestFlight'ta denenmeden gönderildi.
 - [ ] Yayından 2-3 hafta sonra arama sıralamalarını yeniden ölç (TR, ABD, İngiltere).
-- [ ] `privacy.html`'deki "öğrenci verisi için açık rıza zorunludur" cümlesi eski, düzeltilmedi.
+- [x] `privacy.html`'deki eski açık rıza cümlesi düzeltildi; `gizlilik.html`'den "eğitim düzeyi" çıkarıldı.
 - [ ] Android için yeni mağaza derlemesi (durum çubuğu eklentisi `@capacitor/status-bar` için).
