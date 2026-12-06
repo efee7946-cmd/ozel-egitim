@@ -1972,13 +1972,1020 @@ const STRINGS = {
     map_dream_qgoal5: 'Telling a plan',
     map_dream_q6: 'What is your biggest dream? Can you tell me?',
     map_dream_qgoal6: 'Describing a dream',
+  },
+  de: {
+    back_menu: '← Menü',
+    back_menu_plain: 'Menü',
+    back: '← Zurück',
+    save: 'Speichern',
+    cancel: 'Abbrechen',
+    delete: 'Löschen',
+    yes: 'Ja',
+    no: 'Nein',
+    close: 'Schließen',
+    ok: 'OK',
+    loading: 'Wird geladen...',
+    error: 'Fehler',
+    login_title: 'Sternenklasse',
+    login_subtitle: 'Digitale Unterstützung für die Förderpädagogik',
+    login_username: 'Benutzername',
+    login_password: 'Passwort',
+    login_btn: 'Anmelden',
+    register_btn: 'Registrieren',
+    guest_btn: 'Als Gast weiter',
+    login_tab: 'Anmelden',
+    register_tab: 'Registrieren',
+    auth_tagline: 'Plattform für Förderpädagogik',
+    auth_username_label: 'Benutzername',
+    auth_password_label: 'Passwort',
+    auth_password_hint: '(mindestens 8 Zeichen)',
+    auth_password_repeat: 'Passwort bestätigen',
+    auth_student_name: 'Name des Kindes',
+    auth_student_emoji: 'Emoji des Kindes',
+    auth_edu_level: 'Förderbedarf',
+    auth_level_mild: 'Leicht',
+    auth_level_moderate: 'Mittel',
+    auth_level_severe: 'Hoch',
+    auth_diagnosis: 'Diagnose / Begleiterkrankungen',
+    auth_cond_osb: 'Autismus (ASS)',
+    auth_cond_dehb: 'ADHS',
+    auth_cond_dil: 'Sprache / Sprechen',
+    auth_cond_down: 'Down-Syndrom',
+    auth_cond_cp: 'Zerebralparese',
+    auth_cond_oog: 'Lernstörung',
+    auth_cond_ekolali: 'Echolalie',
+    auth_cond_stereotipik: 'Stereotype Bewegungen',
+    wiz_name_title: 'Wie heißt das Kind?',
+    wiz_name_sub: 'Yıldız Can spricht das Kind mit diesem Namen an.',
+    wiz_emoji_title: 'Wähle ein Bild',
+    wiz_emoji_sub: 'Dieses Symbol erscheint im Profil des Kindes.',
+    wiz_level_title: 'Förderbedarf (optional)',
+    wiz_level_sub: 'Förderbedarf und Diagnose sind Gesundheitsdaten. Die Angabe ist freiwillig; die App funktioniert auch ohne.',
+    health_consent_text: 'Ich willige ausdrücklich ein, dass Förderbedarf und Diagnose (Gesundheitsdaten) verarbeitet werden, um die Inhalte anzupassen. Ich kann die Einwilligung jederzeit widerrufen; dann werden diese Angaben gelöscht.',
+    health_consent_title: 'Ausdrückliche Einwilligung (optional)',
+    health_notice_pre: 'Wie diese Angaben verarbeitet werden, steht in der ',
+    wiz_health_skipped: 'Es werden keine Gesundheitsdaten gespeichert',
+    wiz_cond_title: 'Diagnose / Begleiterkrankungen',
+    wiz_cond_sub: 'Wählen Sie beliebig viele aus. Sie können diesen Schritt überspringen.',
+    wiz_cond_none: 'Nichts ausgewählt',
+    wiz_consent_title: 'Bereit zum Speichern',
+    wiz_consent_sub: 'Prüfen Sie die Angaben und speichern Sie.',
+    wiz_back: '← Zurück',
+    wiz_next: 'Weiter →',
+    wiz_login_link: 'Ich habe schon ein Konto, anmelden',
+    wiz_tour_object_toast: 'Jetzt probieren wir die Objekterkennung! 🧸',
+    wiz_tour_done_toast: 'Super! Alles ist bereit 🎉',
+    reg_username_placeholder: 'z. B.: anna_lehrerin (Buchstaben, Zahlen, _)',
+    reg_student_placeholder: 'z. B.: Mia',
+    auth_kvkk_link1: 'Datenschutzhinweis',
+    auth_kvkk_sep: ' und',
+    auth_kvkk_link2: 'Datenschutzerklärung',
+    auth_kvkk_agree: ' – Ich habe sie gelesen und verstanden.',
+    auth_fill_all: 'Bitte füllen Sie alle Felder aus',
+    auth_passwords_mismatch: 'Die Passwörter stimmen nicht überein',
+    auth_password_short: 'Das Passwort muss mindestens 8 Zeichen haben',
+    auth_email_invalid: 'Geben Sie eine gültige E-Mail-Adresse ein',
+    reg_step_email_title: 'Ihre E-Mail-Adresse',
+    reg_step_email_sub: 'Hierhin senden wir den Bestätigungscode und Codes zum Zurücksetzen des Passworts.',
+    auth_email_required: 'Geben Sie Ihre E-Mail-Adresse ein',
+    auth_username_required: 'Geben Sie einen Benutzernamen ein',
+    AUTH_USERNAME_TOO_LONG: 'Der Benutzername darf höchstens 30 Zeichen haben',
+    reg_step_pw_title: 'Wählen Sie ein Passwort',
+    reg_step_pw_sub: 'Mit diesem Passwort melden Sie sich an.',
+    reg_step_user_title: 'Wählen Sie einen Benutzernamen',
+    reg_step_user_sub: 'Mit diesem Namen melden Sie sich an.',
+    auth_kvkk_required: 'Bestätigen Sie zum Fortfahren, dass Sie den Datenschutzhinweis gelesen haben',
+    auth_connection_error: 'Der Server ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',
+    AUTH_FIELDS_REQUIRED: 'Benutzername und Passwort sind erforderlich',
+    AUTH_USERNAME_TOO_SHORT: 'Der Benutzername muss mindestens 3 Zeichen haben',
+    AUTH_PASSWORD_TOO_SHORT: 'Das Passwort muss mindestens 8 Zeichen haben',
+    AUTH_USERNAME_INVALID_CHARS: 'Nur Buchstaben, Zahlen und Unterstriche sind erlaubt; am Anfang darf kein Unterstrich stehen',
+    AUTH_USERNAME_TAKEN: 'Dieser Benutzername ist schon vergeben',
+    AUTH_INVALID_CREDENTIALS: 'Benutzername oder Passwort ist falsch',
+    AUTH_TOO_MANY_ATTEMPTS: 'Zu viele Fehlversuche. Versuchen Sie es in 15 Minuten erneut oder setzen Sie Ihr Passwort zurück',
+    AUTH_RATE_LIMITED: 'Zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.',
+    SERVER_ERROR: 'Serverfehler, bitte versuchen Sie es erneut',
+    setup_title: 'Angaben zum Kind',
+    setup_name: 'Name des Kindes',
+    setup_age: 'Alter',
+    setup_level: 'Förderbedarf',
+    setup_btn: 'Starten',
+    menu_greeting_default: 'Hallo!',
+    menu_therapy: 'Sprechübung',
+    menu_therapy_desc: 'Fragen laut beantworten',
+    menu_schedule: 'Tagesaufgaben',
+    menu_schedule_desc: 'Die Aufgaben von heute erledigen',
+    menu_report: 'Bericht',
+    menu_aac: 'UK',
+    menu_aac_desc: 'Mit Bildern sprechen',
+    menu_sequence: 'Objekterkennung',
+    menu_sequence_desc: '3D-Objekte erkennen und benennen',
+    menu_analysis_report: 'Auswertung & Bericht',
+    menu_analysis_report_desc: 'Fortschritt verfolgen',
+    menu_section_learn: 'Lernen & Sprechen',
+    menu_section_earn: 'Sterne sammeln & ausgeben',
+    menu_section_parent: 'Elternbereich',
+    menu_store: 'Kleiderladen',
+    menu_store_desc: 'Tausche deine Sterne gegen Zubehör',
+    menu_parent_report: 'Elternbericht',
+    help_title: '❓ Hilfe',
+    help_sections_title: 'Was machen die Bereiche?',
+    help_therapy_desc: 'Yıldız Can stellt dem Kind Fragen, das Kind antwortet laut; der Sprechfortschritt wird über die Zeit verfolgt.',
+    help_object_desc: 'Das Kind betrachtet und dreht ein 3D-Objekt und sagt oder schreibt, was es ist; bei einer richtigen Antwort kommt das nächste Objekt.',
+    help_aac_desc: 'Bildkarten, mit denen Kinder, denen das Sprechen schwerfällt, ihre Wünsche und Gefühle ausdrücken können.',
+    help_schedule_desc: 'Jeden Tag gibt es andere kleine Aufgaben; wer sie erledigt, bekommt Sterne.',
+    help_analysis_desc: 'Verfolgt den Fortschritt des Kindes und erstellt einen zusammenfassenden Bericht für Eltern und Fachleute.',
+    help_store_desc: 'Ein Belohnungssystem: Gesammelte Sterne werden gegen Zubehör getauscht.',
+    help_faq_title: 'Häufige Fragen',
+    help_faq_q1: '⭐ Wie bekommt man Sterne?',
+    help_faq_a1: 'Sterne gibt es für Sprechübungen, Objekterkennung und Tagesaufgaben. Ausgeben kann man sie im Kleiderladen.',
+    help_faq_q2: '👥 Kann ich mehr als ein Kind anlegen?',
+    help_faq_a2: 'Ja. Über „Neues Kind hinzufügen“ in der Kinderauswahl legen Sie beliebig viele Kinder an und wechseln zwischen ihnen.',
+    help_faq_q3: '🔑 Ich habe mein Passwort vergessen. Was nun?',
+    help_faq_a3: 'Tippen Sie auf der Anmeldeseite auf „Passwort vergessen“ und legen Sie mit dem Code aus Ihrer E-Mail ein neues Passwort fest.',
+    help_faq_q4: '🔒 Sind meine Daten sicher?',
+    help_faq_a4: 'Ihre Daten werden auf Ihrem Gerät gespeichert. Wenn Sie in den Einstellungen die „Cloud-Sicherung“ einschalten, werden sie zusätzlich verschlüsselt auf dem Server Ihres Kontos gesichert. Im Bereich Barrierefreiheit können Sie Ihre Daten exportieren oder endgültig löschen.',
+    stars_earned: 'Du hast +{n} ⭐ bekommen!',
+    stars_aria: 'Deine Sterne: {n}',
+    student_pill_aria: 'Kind wechseln: {name}',
+    star_info_title: '⭐ Wie bekommt man Sterne?',
+    star_info_therapy: 'In der Sprechübung ohne Hilfe ins Mikrofon sprechen',
+    star_info_object: 'Die Objekterkennung ohne oder mit wenigen Fehlern schaffen',
+    star_info_schedule: 'Tagesaufgaben erledigen',
+    star_info_purpose: 'Tausche deine Sterne im Kleiderladen gegen Hüte, Brillen und mehr Zubehör für den Bären!',
+    star_info_goto_store: 'Zum Kleiderladen',
+    store_title: 'Kleiderladen',
+    store_cat_hat: 'Hüte',
+    store_cat_face: 'Gesicht',
+    store_cat_neck: 'Hals',
+    store_buy_btn: 'Kaufen',
+    store_owned_label: 'Gekauft',
+    store_need_more: 'Noch {n} Sterne nötig',
+    store_bought_toast: '🎉 {item} gekauft!',
+    store_not_enough_toast: 'Nicht genug Sterne. Sammle noch {n}!',
+    acc_cap: 'Kappe', acc_bowtie: 'Fliege', acc_glasses: 'Brille', acc_sunhat: 'Sonnenhut',
+    acc_scarf: 'Schal', acc_sunglasses: 'Sonnenbrille', acc_gradcap: 'Doktorhut',
+    acc_necklace: 'Halskette', acc_tophat: 'Zylinder', acc_medal: 'Medaille',
+    acc_mask: 'Maske', acc_helmet: 'Helm', acc_crown: 'Krone',
+    greet_child: 'Hallo {name}! Was spielen wir heute?',
+    nudge_therapy_gap: 'Seit {d} Tagen keine Sprechübung. Eine kurze Runde?',
+    nudge_sort_again: '{game}: zuletzt {acc} % richtig. Versuch es noch einmal!',
+    nudge_first: 'Los geht’s! Mach deine erste Sprechübung',
+    menu_analysis: 'Auswertung',
+    therapy_title: 'Sprechübung',
+    therapy_hint: 'Wird vorbereitet...',
+    report_title: 'Bericht',
+    report_generate: 'Bericht erstellen',
+    bep_title: 'Förderplan-Entwurf',
+    bep_generate: 'Förderplan-Entwurf erstellen',
+    bep_disclaimer: '⚠️ Dieser Entwurf dient nur zur Orientierung. Er muss von einer qualifizierten Fachkraft geprüft werden.',
+    aac_title: 'UK-Tafel',
+    a11y_title: '⚙️ Einstellungen',
+    a11y_large_text: 'Große Schrift',
+    a11y_large_text_desc: 'Vergrößert die Schrift',
+    a11y_high_contrast: 'Hoher Kontrast',
+    a11y_high_contrast_desc: 'Verstärkt die Farbkontraste',
+    a11y_reduce_motion: 'Weniger Bewegung',
+    a11y_reduce_motion_desc: 'Schaltet Animationen aus',
+    a11y_large_touch: 'Große Tasten',
+    a11y_large_touch_desc: 'Vergrößert die Schaltflächen',
+    a11y_export: '📥 Meine Daten exportieren',
+    a11y_logout: '🚪 Abmelden',
+    sound_hint: '🔔 Wenn Sie nichts hören, prüfen Sie den Stummschalter Ihres Telefons.',
+    offline_banner: '📡 Keine Internetverbindung. Zum Anmelden brauchen Sie Internet.',
+    offline_toast: 'Sie sind offline. Online-Funktionen sind ausgeschaltet; Ihr Fortschritt wird synchronisiert, sobald Sie wieder online sind.',
+    offline_toast_local: 'Sie sind offline. Online-Funktionen sind ausgeschaltet; Ihre Daten bleiben auf diesem Gerät.',
+    offline_action: 'Für diese Aktivität braucht man Internet 📡',
+    press_back_again_exit: 'Zum Beenden noch einmal zurück drücken',
+    a11y_delete: '🗑️ Konto löschen',
+    a11y_privacy: 'Datenschutz',
+    lang_toggle: 'DE',
+    score_label: 'Pkt.',
+    choose_student: 'Kind auswählen oder hinzufügen',
+    add_new_student: '+ Neues Kind hinzufügen',
+    student_placeholder: 'Name des Kindes',
+    age_label: 'Alter',
+    level_label: 'Förderbedarf',
+    level1: 'Leicht',
+    level2: 'Mittel',
+    level3: 'Hoch',
+    start_btn: 'Starten',
+    change_student: 'Kind wechseln',
+    thinking: 'Einen Moment...',
+    tts_wait: 'Die Stimme wird vorbereitet',
+    tts_warm: 'Hallo',
+    mic_start: 'Mikrofon',
+    send_btn: 'Senden',
+    session_end: 'Sitzung beenden',
+    back_to_menu: '← Zurück zum Menü',
+    report_no_data: 'Noch keine Daten.',
+    report_session: 'Sitzung',
+    report_duration: 'Dauer',
+    report_messages: 'Nachrichten',
+    generating: 'Wird erstellt...',
+    bep_generate_btn: 'Förderplan-Entwurf erstellen',
+    bep_copy: 'Kopieren',
+    bep_copied: 'Kopiert!',
+    confirm_delete: 'Wirklich löschen?',
+    data_saved: 'Gespeichert',
+    copy_success: 'Kopiert',
+    no_student: 'Kein Kind ausgewählt',
+    // BEP screen
+    bep_preparing: '⏳ Entwurf wird vorbereitet...',
+    bep_draft_failed: 'Der Entwurf konnte nicht erstellt werden.',
+    bep_error_prefix: 'Fehler: ',
+    bep_copied_btn: '✓ Kopiert!',
+    bep_copy_btn: 'Text kopieren',
+    bep_generate_ai_btn: 'Förderplan-Entwurf erstellen',
+    bep_periodic_title: 'Förderplan-Entwurf für den Zeitraum',
+    bep_periodic_sub: 'Erstellt aus den Sitzungsdaten einen Textentwurf, den Sie in den Förderplan übernehmen können. Er muss vom zuständigen Team geprüft werden.',
+    bep_disclaimer_short: 'Dieser Text ist ein Entwurf. Für den offiziellen Förderplan muss ihn das zuständige Team (Lehrkraft, Fachkraft, Eltern) prüfen und freigeben.',
+    bep_disclaimer_full: '⚠️ ENTWURF. Dieser Text wurde automatisch aus Nutzungsdaten erstellt. Bevor er als offizieller Förderplan verwendet werden kann, muss ihn das zuständige Team (Lehrkraft, Fachkraft, Schulleitung, Eltern) prüfen.',
+    // Report screen
+    report_generated_at: 'Bericht erstellt am: {date}',
+    report_minutes: '{minutes} Min.',
+    report_no_usage_days: 'Noch keine Nutzungstage erfasst.',
+    report_no_city_sessions: 'Noch keine Sitzung in der Stadt.',
+    report_general_area: 'Allgemeiner Bereich',
+    report_top_area: 'Aktivster Bereich',
+    report_top_area_summary: 'Mit {count} Fragen war dies der meistgeübte Gesprächsbereich.',
+    report_location_count: '{count} verschiedene Orte',
+    report_general_speech: 'Allgemeines Gespräch',
+    report_question_prefix: 'Frage: ',
+    report_no_records: 'Keine Einträge',
+    report_no_session_for_day: 'Für diesen Tag gibt es keine Sitzung.',
+    report_session_summary: '{count} Sitzungen • {minutes} Min. insgesamt • {turns} Antworten • {mic}-mal Mikrofon',
+    report_speech_practice: 'Sprechübung',
+    report_story_speech_practice: '{story} + Sprechübung',
+    report_session_detail: '{minutes} Min. • {turns} Antworten • {mic}-mal Mikrofon',
+    report_stat_stars: 'Sterne gesamt',
+    report_completed: 'Erledigt',
+    report_records_count: '{count} Einträge',
+    report_title_full: 'Fortschrittsbericht für Eltern',
+    report_history_section_title: 'Nutzungskalender',
+    report_history_section_sub: 'Hier sehen Sie, an welchen Tagen die App genutzt wurde, und die Sitzungen jedes Tages.',
+    report_learning_area_plan: 'Lernbereiche',
+    report_city_summary: '🏙️ Stadt-Übersicht',
+    weekday_mon: 'Mo', weekday_tue: 'Di', weekday_wed: 'Mi', weekday_thu: 'Do',
+    weekday_fri: 'Fr', weekday_sat: 'Sa', weekday_sun: 'So',
+    // AAC screen
+    aac_sentence_placeholder: 'Wähle eine Karte und bilde einen Satz...',
+    aac_aria_back: 'Zurück zum Menü',
+    aac_aria_speak: 'Satz vorlesen',
+    aac_aria_undo: 'Letztes Wort löschen',
+    aac_aria_clear: 'Satz leeren',
+    aac_aria_send: 'Antwort senden',
+    aac_aria_remove: '{word} entfernen',
+    aac_edit_btn: 'Bearbeiten',
+    aac_edit_done: 'Fertig',
+    aac_hold_to_edit: 'Zum Bearbeiten 2 Sekunden gedrückt halten',
+    aac_add_symbol: '+ Symbol',
+    aac_add_category: '+ Kategorie',
+    aac_edit_category: '✏️ Kategorie',
+    aac_new_board_name: 'Name der neuen Kategorie:',
+    aac_card_edit_title: '✏️ Karte bearbeiten',
+    aac_board_edit_title: '✏️ Kategorie bearbeiten',
+    aac_card_label: 'Kartenname',
+    aac_card_spoken: 'Gesprochener Text',
+    aac_board_label: 'Kategoriename',
+    aac_save: 'Speichern',
+    aac_delete: '🗑️ Löschen',
+    aac_move: '↔️ Verschieben',
+    aac_move_hint: 'Tippe auf ein leeres Feld, um die Karte zu verschieben',
+    aac_move_other_board: 'Wechsle zuerst in die Kategorie dieser Karte, um sie zu verschieben',
+    aac_delete_confirm: 'Diese Karte löschen?',
+    aac_board_delete_confirm: 'Diese Kategorie mit allen Karten löschen?',
+    aac_last_board: 'Die letzte Kategorie kann nicht gelöscht werden',
+    aac_settings_title: '⚙️ UK-Einstellungen',
+    aac_grid_size: 'Rastergröße (Zeilen × Spalten)',
+    aac_core_strip: 'Kernleiste (Schnellkarten oben)',
+    aac_tts_rate: 'Sprechtempo',
+    aac_shrink_warn: 'Beim Verkleinern werden einige Karten ausgeblendet (nicht gelöscht; sie kommen zurück, wenn das Raster wieder größer wird). Fortfahren?',
+    therapy_card_answer_btn: 'Mit Karten antworten',
+    therapy_wait_turn: 'Lass Yıldız Can erst zu Ende sprechen',
+    analysis_card_label: 'Kartenantworten',
+    analysis_card_hint: 'Mit UK-Karten geantwortet',
+    analysis_summary_card: 'Hat {pct} % der Antworten mit Kommunikationskarten gegeben.',
+    aac_searching: 'Suche läuft...',
+    aac_no_results: 'Nichts gefunden. Versuche ein anderes Wort.',
+    aac_connection_error: 'Verbindungsfehler. Bitte prüfen Sie Ihre Internetverbindung.',
+    aac_search_ph: '🔍 Karten suchen...',
+    aac_cat_feelings: 'Gefühle',
+    aac_cat_foods: 'Essen',
+    aac_cat_activities: 'Aktivitäten',
+    aac_cat_people: 'Menschen',
+    aac_cat_animals: 'Tiere',
+    aac_cat_places: 'Orte',
+    aac_cat_symbols: 'Symbole',
+    // Teacher panel / Student setup
+    setup_select_student: 'Kind auswählen',
+    setup_name_label: 'Name',
+    setup_birth_year_label: 'Geburtsjahr',
+    setup_note_label: 'Notiz',
+    setup_create_btn: 'Anlegen',
+    setup_add_new_divider: 'Neues Kind hinzufügen',
+    veli_consent_link: 'Datenschutzhinweis',
+    veli_notice_pre: 'Der Name des Kindes und die Übungsdaten werden verarbeitet, um den gewünschten Dienst zu erbringen. Details: ',
+    guest_name_hint: 'Ein Spitzname geht auch.',
+    guest_notice_pre: 'Der Name wird nur auf diesem Gerät gespeichert. Details: ',
+    guest_start_btn: 'Starten',
+    // Accessibility panel
+    a11y_export_label: '📥 Meine Daten exportieren',
+    a11y_delete_label: '🗑️ Konto löschen',
+    a11y_privacy_label: 'Datenschutz',
+    a11y_large_text_label: 'Große Schrift',
+    a11y_large_text_hint: 'Vergrößert die Schrift',
+    a11y_high_contrast_label: 'Hoher Kontrast',
+    a11y_high_contrast_hint: 'Macht Farben deutlicher',
+    a11y_large_touch_label: 'Große Tippflächen',
+    a11y_large_touch_hint: 'Macht Schaltflächen leichter antippbar',
+    a11y_reduce_motion_label: 'Weniger Bewegung',
+    a11y_reduce_motion_hint: 'Schaltet Animationen und Übergänge aus',
+    a11y_voice_label_label: 'Sprachausgabe für Tasten',
+    a11y_voice_label_hint: 'Liest jede gedrückte Taste laut vor',
+    // General / misc strings
+    menu_greeting_named: 'Hallo, {name}! 🌟',
+    profile_not_entered: 'Kein Profil angegeben',
+    health_delete_btn: 'Gesundheitsdaten löschen',
+    health_delete_confirm: 'Förderbedarf und Diagnose löschen? Damit widerrufen Sie auch Ihre Einwilligung für Gesundheitsdaten.',
+    health_deleted: 'Gesundheitsdaten gelöscht',
+    update_info_btn: 'Angaben aktualisieren',
+    // Alert/Confirm/Status messages
+    confirm_delete_account_1: 'Ihr Konto und alle Daten werden endgültig gelöscht. Das lässt sich nicht rückgängig machen. Sind Sie sicher?',
+    confirm_delete_account_2: 'Letzte Bestätigung: Alle Kinderdaten, Förderplan-Einträge und Fortschrittsdaten werden gelöscht.',
+    account_deleted_msg: 'Ihr Konto wurde gelöscht. Alles Gute.',
+    student_name_required: 'Der Name des Kindes fehlt.',
+    creating_student: 'Kind wird angelegt...',
+    update_name_required: 'Zum Aktualisieren wird der Name des Kindes gebraucht.',
+    updating_student: 'Angaben werden aktualisiert...',
+    student_updated: 'Angaben aktualisiert.',
+    no_students_yet: 'Noch kein Kind angelegt. Legen Sie Ihr erstes Kind an, um fortzufahren.',
+    select_or_add_student: 'Wählen Sie ein Kind aus oder fügen Sie ein neues hinzu.',
+
+    therapy_daily_life_label: 'Alltag',
+    therapy_daily_life_summary: 'Kurze Gespräche über Abläufe, Bedürfnisse und das Leben zu Hause und in der Schule.',
+    therapy_daily_life_q1: 'Was machst du als Erstes, wenn du aufwachst?',
+    therapy_daily_life_goal1: 'einen Tagesablauf beschreiben',
+    therapy_daily_life_q2: 'Was nimmst du mit, wenn du in die Schule gehst?',
+    therapy_daily_life_goal2: 'Dinge und Abläufe benennen',
+    therapy_daily_life_q3: 'Was sagst du zu Hause, wenn du Hunger hast?',
+    therapy_daily_life_goal3: 'ein Bedürfnis äußern',
+    therapy_daily_life_q4: 'Was möchtest du im Laden am liebsten kaufen?',
+    therapy_daily_life_goal4: 'eine Vorliebe nennen',
+    therapy_daily_life_q5: 'Was machst du abends zu Hause am liebsten?',
+    therapy_daily_life_goal5: 'den Alltag beschreiben',
+    therapy_daily_life_q6: 'Was machst du fertig, bevor du nach draußen gehst?',
+    therapy_daily_life_goal6: 'Schritte ordnen',
+    therapy_daily_life_q7: 'Was benutzt du in deinem Zimmer am meisten?',
+    therapy_daily_life_goal7: 'Gegenstände beschreiben',
+    therapy_daily_life_q8: 'Was machst du mit deinen Händen vor dem Essen?',
+    therapy_daily_life_goal8: 'eine Pflegeroutine beschreiben',
+    therapy_daily_life_q9: 'Was sagst du, wenn Gäste zu dir nach Hause kommen?',
+    therapy_daily_life_goal9: 'soziale Alltagssprache',
+    therapy_daily_life_q10: 'Wer hat dir heute zu Hause am meisten geholfen?',
+    therapy_daily_life_goal10: 'ein Erlebnis erzählen',
+
+    therapy_emotions_label: 'Gefühle',
+    therapy_emotions_summary: 'Gefühle wie fröhlich, traurig und aufgeregt bemerken und ausdrücken.',
+    therapy_emotions_q1: 'Wie fühlst du dich heute?',
+    therapy_emotions_goal1: 'ein Gefühl ausdrücken',
+    therapy_emotions_q2: 'Was macht dich am schnellsten froh?',
+    therapy_emotions_goal2: 'einen Grund nennen',
+    therapy_emotions_q3: 'Was möchtest du bei dir haben, wenn du traurig bist?',
+    therapy_emotions_goal3: 'ein Gefühlsbedürfnis benennen',
+    therapy_emotions_q4: 'Was passiert in deinem Körper, wenn du aufgeregt bist?',
+    therapy_emotions_goal4: 'Körperwahrnehmung',
+    therapy_emotions_q5: 'Wem sagst du es, wenn du Angst hast?',
+    therapy_emotions_goal5: 'um Hilfe bitten',
+    therapy_emotions_q6: 'Wie fühlst du dich, wenn ein Freund dich froh macht?',
+    therapy_emotions_goal6: 'ein Gefühl mit einem Grund verbinden',
+    therapy_emotions_q7: 'Was machst du, um dich zu beruhigen, wenn dir langweilig ist?',
+    therapy_emotions_goal7: 'eine Beruhigungsstrategie nutzen',
+    therapy_emotions_q8: 'Hat dich heute etwas überrascht?',
+    therapy_emotions_goal8: 'Gefühl und Ereignis beschreiben',
+    therapy_emotions_q9: 'Wie kannst du deine Stimme gut benutzen, wenn du wütend bist?',
+    therapy_emotions_goal9: 'Gefühle regulieren',
+    therapy_emotions_q10: 'Woran sehen wir an deinem Gesicht, dass du froh bist?',
+    therapy_emotions_goal10: 'Gefühle erkennen',
+
+    therapy_social_communication_label: 'Soziale Kommunikation',
+    therapy_social_communication_summary: 'Begrüßen, um Hilfe bitten und mit Freunden sprechen.',
+    therapy_social_communication_q1: 'Wie begrüßt du einen Freund, wenn ihr anfangt zu spielen?',
+    therapy_social_communication_goal1: 'begrüßen',
+    therapy_social_communication_q2: 'Was sagst du deiner Lehrerin, wenn du etwas nicht verstehst?',
+    therapy_social_communication_goal2: 'um Hilfe bitten',
+    therapy_social_communication_q3: 'Wie fragst du einen Freund, ob du mitspielen darfst?',
+    therapy_social_communication_goal3: 'Sprache zum Mitspielen',
+    therapy_social_communication_q4: 'Was sagst du zu einem Freund, der traurig aussieht?',
+    therapy_social_communication_goal4: 'Mitgefühl zeigen',
+    therapy_social_communication_q5: 'Wie verhältst du dich, wenn du warten musst, bis du dran bist?',
+    therapy_social_communication_goal5: 'eine soziale Regel erklären',
+    therapy_social_communication_q6: 'Was sagst du, wenn du aus Versehen jemanden anrempelst?',
+    therapy_social_communication_goal6: 'sich entschuldigen',
+    therapy_social_communication_q7: 'Was sagst du, wenn du ein Spielzeug teilen möchtest?',
+    therapy_social_communication_goal7: 'Sprache zum Teilen',
+    therapy_social_communication_q8: 'Wie antwortest du, wenn dich ein Freund etwas fragt?',
+    therapy_social_communication_goal8: 'wechselseitiges Gespräch',
+    therapy_social_communication_q9: 'Wie stellst du dich jemandem vor, den du nicht kennst?',
+    therapy_social_communication_goal9: 'sich vorstellen',
+    therapy_social_communication_q10: 'Was kannst du Nettes sagen, nachdem du jemandem geholfen hast?',
+    therapy_social_communication_goal10: 'ein Gespräch freundlich beenden',
+
+    therapy_play_sports_label: 'Spiel & Sport',
+    therapy_play_sports_summary: 'Nach Interessen wählen, vergleichen und beschreiben.',
+    therapy_play_sports_q1: 'Was spielst du am liebsten auf dem Spielplatz?',
+    therapy_play_sports_goal1: 'eine Vorliebe nennen',
+    therapy_play_sports_q2: 'Findest du Fußball oder Basketball lustiger?',
+    therapy_play_sports_goal2: 'vergleichen',
+    therapy_play_sports_q3: 'Welche Rolle möchtest du in einem Mannschaftsspiel haben?',
+    therapy_play_sports_goal3: 'eine Rolle wählen',
+    therapy_play_sports_q4: 'Was spielst du zu Hause am liebsten?',
+    therapy_play_sports_goal4: 'ein Spiel beschreiben',
+    therapy_play_sports_q5: 'Worauf achtest du am meisten, wenn du mit einem Freund spielst?',
+    therapy_play_sports_goal5: 'Spielregeln erklären',
+    therapy_play_sports_q6: 'Bewegst du dich beim Radfahren oder beim Ballspielen mehr?',
+    therapy_play_sports_goal6: 'vergleichend ausdrücken',
+    therapy_play_sports_q7: 'Wie fühlt sich dein Körper nach dem Sport an?',
+    therapy_play_sports_goal7: 'ein Körpergefühl beschreiben',
+    therapy_play_sports_q8: 'Was machst du zuerst, wenn du ein neues Spiel lernst?',
+    therapy_play_sports_goal8: 'Schritte beschreiben',
+    therapy_play_sports_q9: 'Wie bittest du einen Freund beim Spielen, dir den Ball zuzuspielen?',
+    therapy_play_sports_goal9: 'Kommunikation im Spiel',
+    therapy_play_sports_q10: 'Wenn du heute rausgehst, welchen Sport möchtest du ausprobieren?',
+    therapy_play_sports_goal10: 'sich etwas vorstellen und eine Vorliebe nennen',
+
+    city_home_label: 'Zuhause',
+    city_home_summary: 'Gespräche über Abläufe, Bedürfnisse und den Alltag zu Hause.',
+    city_home_description: 'Übt Abläufe im Haus, das Sprechen mit der Familie und einfache Sätze für Bedürfnisse.',
+    city_home_goal1: 'einen Ablauf beschreiben',
+    city_home_goal2: 'um Hilfe bitten',
+    city_home_goal3: 'Sprache zur Selbstversorgung',
+    city_home_q1: 'Mit wem sprichst du morgens zu Hause als Erstes?',
+    city_home_qgoal1: 'Gespräche zu Hause beschreiben',
+    city_home_q2: 'Was sagst du zu Hause, wenn dein Bauch Hunger hat?',
+    city_home_qgoal2: 'ein Bedürfnis äußern',
+    city_home_q3: 'Wie bittest du Mama oder Papa um Hilfe, wenn du dein Spielzeug nicht findest?',
+    city_home_qgoal3: 'eine Bitte um Hilfe formulieren',
+    city_home_q4: 'Was machst du abends zu Hause am liebsten?',
+    city_home_qgoal4: 'eine Alltagsvorliebe beschreiben',
+    city_home_q5: 'Was machst du fertig, bevor du ins Bett gehst?',
+    city_home_qgoal5: 'Schritte ordnen',
+    city_home_q6: 'Was sagst du an der Tür, wenn Besuch kommt?',
+    city_home_qgoal6: 'höflich begrüßen',
+    city_home_q7: 'Worum bittest du zu Hause, wenn dir kalt ist?',
+    city_home_qgoal7: 'ein körperliches Bedürfnis nennen',
+    city_home_q8: 'Was sagst du, wenn dich beim Abendessen jemand bittet, ihm etwas zu geben?',
+    city_home_qgoal8: 'wechselseitiges Gespräch',
+    city_home_q9: 'Welches Spielzeug hast du beim Aufräumen weggeräumt?',
+    city_home_qgoal9: 'eine Handlung beschreiben',
+    city_home_q10: 'Erzählst du mir von einem schönen Moment zu Hause?',
+    city_home_qgoal10: 'ein Erlebnis erzählen',
+
+    city_school_label: 'Schule',
+    city_school_summary: 'Fragen zur Lehrerin, zu Freunden und zum Sprechen im Unterricht.',
+    city_school_description: 'Übt, sich im Unterricht auszudrücken, der Lehrerin zu antworten und mit Freunden zu sprechen.',
+    city_school_goal1: 'der Lehrerin antworten',
+    city_school_goal2: 'mit einem Freund sprechen',
+    city_school_goal3: 'um Hilfe bitten',
+    city_school_q1: 'Wie sagst du deiner Lehrerin Guten Morgen, wenn du in die Klasse kommst?',
+    city_school_qgoal1: 'begrüßen',
+    city_school_q2: 'Was machst du, wenn die Lehrerin sagt, du sollst dein Heft aufmachen?',
+    city_school_qgoal2: 'Anweisungen befolgen',
+    city_school_q3: 'Wie bittest du deine Lehrerin um Hilfe, wenn du etwas nicht verstehst?',
+    city_school_qgoal3: 'um Hilfe bitten',
+    city_school_q4: 'Was sagst du in der Pause, um bei einem Spiel mitzumachen?',
+    city_school_qgoal4: 'Sprache zum Mitspielen',
+    city_school_q5: 'Was kannst du Nettes zu einem Freund sagen, dem der Stift heruntergefallen ist?',
+    city_school_qgoal5: 'unterstützend sprechen',
+    city_school_q6: 'Wie verhältst du dich, wenn du im Unterricht etwas sagen möchtest?',
+    city_school_qgoal6: 'eine soziale Regel erklären',
+    city_school_q7: 'Was würdest du sagen, wenn die Lehrerin nach deinem Lieblingsfach fragt?',
+    city_school_qgoal7: 'eine Vorliebe nennen',
+    city_school_q8: 'Wie stellst du dich vor, wenn du einen neuen Freund kennenlernst?',
+    city_school_qgoal8: 'sich vorstellen',
+    city_school_q9: 'Was sagst du, wenn sich ein Freund in der Schlange vordrängelt?',
+    city_school_qgoal9: 'höflich eine Grenze setzen',
+    city_school_q10: 'Wie verabschiedest du dich von deiner Lehrerin, wenn du nach Hause gehst?',
+    city_school_qgoal10: 'ein Gespräch richtig beenden',
+
+    city_market_label: 'Supermarkt',
+    city_market_summary: 'Bedürfnisse benennen, auswählen und höflich bitten.',
+    city_market_description: 'Übt, im Laden nach Dingen zu fragen, auszuwählen und kurz und höflich zu bitten.',
+    city_market_goal1: 'nach etwas fragen',
+    city_market_goal2: 'eine Vorliebe nennen',
+    city_market_goal3: 'kurze höfliche Bitte',
+    city_market_q1: 'Wie sagst du, was du als Erstes kaufen möchtest, wenn du in den Laden kommst?',
+    city_market_qgoal1: 'nach etwas fragen',
+    city_market_q2: 'Wie sagst du beim Obst, ob du einen Apfel oder eine Banane möchtest?',
+    city_market_qgoal2: 'eine Vorliebe nennen',
+    city_market_q3: 'Wie bittest du Mama, dir etwas für den Einkaufswagen zu geben?',
+    city_market_qgoal3: 'eine Bitte äußern',
+    city_market_q4: 'Wie bleibst du an deinem Platz, während du an der Kasse wartest?',
+    city_market_qgoal4: 'eine soziale Regel erklären',
+    city_market_q5: 'Was sagst du zu einer Verkäuferin, wenn etwas zu weit oben steht?',
+    city_market_qgoal5: 'um Hilfe bitten',
+    city_market_q6: 'Wie sagst du, dass du einen Snack möchtest?',
+    city_market_qgoal6: 'ein Bedürfnis äußern',
+    city_market_q7: 'Was sagst du, wenn du zwischen Milch und Saft wählst?',
+    city_market_qgoal7: 'vergleichen',
+    city_market_q8: 'Was sagst du, wenn du dich für den Einkauf bedanken möchtest?',
+    city_market_qgoal8: 'höflich abschließen',
+    city_market_q9: 'Wie bittest du um Hilfe, wenn die Tasche zu schwer ist?',
+    city_market_qgoal9: 'um Hilfe bitten',
+    city_market_q10: 'Kannst du drei Dinge nennen, die du aus dem Laden mitnehmen möchtest?',
+    city_market_qgoal10: 'aufzählen',
+
+    city_park_label: 'Park',
+    city_park_summary: 'Gespräche über Spiel, Sport, Teamarbeit und Freundschaft.',
+    city_park_description: 'Übt Sätze, um im Park ein Spiel zu beginnen, einen Sport zu wählen und mit Freunden zu sprechen.',
+    city_park_goal1: 'ein Spiel beginnen',
+    city_park_goal2: 'Lieblingssport',
+    city_park_goal3: 'mit einem Freund sprechen',
+    city_park_q1: 'Was möchtest du als Erstes spielen, wenn du in den Park kommst?',
+    city_park_qgoal1: 'eine Vorliebe nennen',
+    city_park_q2: 'Was sagst du, um einen Freund zur Schaukel einzuladen?',
+    city_park_qgoal2: 'zum Spielen einladen',
+    city_park_q3: 'Wie bittest du einen Freund, dir den Ball zuzuspielen?',
+    city_park_qgoal3: 'Kommunikation im Spiel',
+    city_park_q4: 'Wie verhältst du dich im Park, wenn du warten musst, bis du dran bist?',
+    city_park_qgoal4: 'abwarten können',
+    city_park_q5: 'Wie fühlt sich dein Körper an, wenn du rennst oder springst?',
+    city_park_qgoal5: 'Körperwahrnehmung',
+    city_park_q6: 'Was sagst du zu einem Freund, der aufhören möchte zu spielen?',
+    city_park_qgoal6: 'wechselseitiges Gespräch',
+    city_park_q7: 'Findest du Fußball oder Verstecken lustiger?',
+    city_park_qgoal7: 'vergleichen',
+    city_park_q8: 'Was sagst du zuerst, wenn du einem Freund ein neues Spiel beibringen möchtest?',
+    city_park_qgoal8: 'Anweisungen geben',
+    city_park_q9: 'Was machst du, wenn ein Freund im Park hinfällt?',
+    city_park_qgoal9: 'Mitgefühl zeigen',
+    city_park_q10: 'Wie verabschiedest du dich von deinen Freunden, wenn du den Park verlässt?',
+    city_park_qgoal10: 'passender Abschlusssatz',
+
+    city_hospital_label: 'Krankenhaus',
+    city_hospital_summary: 'Gespräche über Gefühle, Körperwahrnehmung und um Hilfe bitten.',
+    city_hospital_description: 'Übt, Gefühle zu benennen, Beschwerden im Körper zu beschreiben und Bedürfnisse zu sagen, wenn es einem nicht gut geht.',
+    city_hospital_goal1: 'ein Gefühl benennen',
+    city_hospital_goal2: 'Körperwahrnehmung',
+    city_hospital_goal3: 'um Hilfe bitten',
+    city_hospital_q1: 'Wie fühlst du dich, wenn du ins Krankenhaus kommst?',
+    city_hospital_qgoal1: 'ein Gefühl ausdrücken',
+    city_hospital_q2: 'Wie sagst du der Ärztin, dass dir der Bauch wehtut?',
+    city_hospital_qgoal2: 'einen Körperzustand beschreiben',
+    city_hospital_q3: 'Was möchtest du bei dir haben, wenn du Angst vor einer Spritze hast?',
+    city_hospital_qgoal3: 'ein Gefühlsbedürfnis nennen',
+    city_hospital_q4: 'Wie antwortest du, wenn die Ärztin dich etwas fragt?',
+    city_hospital_qgoal4: 'passend auf eine Frage antworten',
+    city_hospital_q5: 'Wie bittest du die Krankenschwester um Hilfe, wenn dir etwas wehtut?',
+    city_hospital_qgoal5: 'um Hilfe bitten',
+    city_hospital_q6: 'Was sagst du, wenn du nach der Untersuchung erleichtert bist?',
+    city_hospital_qgoal6: 'ein Gefühl neu benennen',
+    city_hospital_q7: 'Was sagst du zu Mama oder Papa, wenn dir beim Warten langweilig ist?',
+    city_hospital_qgoal7: 'ein Bedürfnis äußern',
+    city_hospital_q8: 'Was sagst du, um eine Decke zu bekommen, wenn dir kalt ist?',
+    city_hospital_qgoal8: 'eine kurze Bitte formulieren',
+    city_hospital_q9: 'Was sagst du, wenn die Ärztin fragt, ob es dir gut geht?',
+    city_hospital_qgoal9: 'den eigenen Zustand einschätzen',
+    city_hospital_q10: 'Wie bedankst du dich bei der Ärztin, wenn du gehst?',
+    city_hospital_qgoal10: 'höflich abschließen',
+
+    bep_cat_ogreti: 'Leichter Förderbedarf',
+    bep_cat_egit: 'Mittlerer Förderbedarf',
+    bep_cat_destekli: 'Hoher Förderbedarf',
+
+    bep_cond_osb: 'Autismus (ASS)',
+    bep_cond_dehb: 'ADHS',
+    bep_cond_dil: 'Sprache / Sprechen',
+    bep_cond_down: 'Down-Syndrom',
+    bep_cond_cp: 'Zerebralparese',
+    bep_cond_oog: 'Umschriebene Lernstörung',
+    bep_cond_ekolali: 'Echolalie',
+    bep_cond_stereotipik: 'Stereotype Bewegungen',
+
+    object_title: 'Objekterkennung',
+    object_rotate_hint: 'Zum Drehen ziehen',
+    object_prompt: 'Was ist das? Sag es oder schreib es',
+    object_type_ph: 'Schreib deine Antwort...',
+    object_submit_btn: 'Senden',
+    object_skip_btn: 'Weiß ich nicht, weiter →',
+    object_skip_answer: 'Die Antwort war: {label}',
+    object_no_input: 'Das habe ich nicht verstanden. Noch einmal?',
+    object_correct: 'Richtig! Super gemacht!',
+    object_try_again: 'Versuch es noch einmal!',
+    object_wrong: 'Nicht ganz, versuch es noch einmal!',
+    object_progress: '{a} / {t}',
+    object_complete_title: 'Du hast alle erkannt!',
+    object_complete_sub: 'Toll, wie du die Dinge erkannt hast!',
+    object_play_again: 'Noch einmal spielen',
+    object_back_to_menu: '← Zurück zum Menü',
+    report_no_obj: 'Noch keine Objekterkennung gespielt.',
+    obj_summary_line: '{plays}-mal gespielt • {acc} % richtig • {perfect}-mal fehlerfrei',
+    obj_ball: 'Ball',
+    obj_star: 'Stern',
+    obj_apple: 'Apfel',
+    obj_balloon: 'Luftballon',
+    obj_tree: 'Baum',
+    obj_fish: 'Fisch',
+    obj_cup: 'Tasse',
+    obj_strawberry: 'Erdbeere',
+    obj_icecream: 'Eis',
+    obj_sun: 'Sonne',
+    obj_banana: 'Banane',
+    obj_train: 'Zug',
+    obj_plane: 'Flugzeug',
+
+    therapy_topic_title: 'Worüber wollen wir sprechen?',
+    therapy_topic_sub: 'Schreib ein Thema und Yıldız Can stellt Fragen dazu.',
+    therapy_topic_placeholder: 'z. B. Einkaufen, Sport, Schule...',
+    therapy_level_title: 'Wie möchtest du anfangen?',
+    therapy_level_word: 'Ein Wort',
+    therapy_level_word_example: 'z. B. Wasser, Mama, Ball',
+    therapy_level_sentence: 'Kurzer Satz',
+    therapy_level_sentence_example: 'z. B. Ich gehe mit Mama',
+    therapy_level_tell: 'Erzähl mehr',
+    therapy_level_tell_example: 'z. B. Erzähl, was du heute gemacht hast',
+    therapy_start_btn: 'Los →',
+    therapy_error_no_topic: 'Schreib oder wähle ein Thema, um anzufangen ✏️',
+    therapy_error_no_level: 'Wähle eine Stufe, um anzufangen 👆',
+    therapy_loading: 'Fragen werden vorbereitet...',
+    therapy_progress: 'Frage {a} / {t}',
+    therapy_fallback_q: 'Was denkst du über {topic}?',
+    therapy_complete_title: 'Super gemacht!',
+    therapy_complete_msg: 'Du hast dieses Thema geschafft! Wähle ein neues Thema oder geh zurück zum Menü.',
+    therapy_complete_new_topic: 'Neues Thema',
+    therapy_complete_menu: 'Zurück zum Menü',
+    video_loading: 'Video wird geladen...',
+    topic_shopping: 'Einkaufen',
+    topic_school: 'Schule',
+    topic_football: 'Fußball',
+    topic_friendship: 'Freundschaft',
+    topic_food: 'Essen',
+    topic_emotions: 'Gefühle',
+    app_name: 'YıldızCan',
+    bottom_nav_home: 'Start',
+    bottom_nav_therapy: 'Sprechen',
+    bottom_nav_aac: 'UK',
+    bottom_nav_schedule: 'Aufgaben',
+    bottom_nav_analysis: 'Auswertung',
+    mic_prompt: 'Drück aufs Mikrofon und sprich!',
+    welcome_sub: 'Was möchtest du heute machen?',
+    logout: 'Abmelden',
+    simplify_btn: 'Einfacher',
+    tab_analysis: 'Förderplan-Auswertung',
+    tab_parent: 'Zusammenfassung für Eltern',
+    analysis_title: 'Auswertung der Sprechübungen',
+    analysis_date_label: 'Datum der Auswertung:',
+    analysis_lang_title: 'Sprachliche und soziale Merkmale',
+    analysis_ind_comm: 'Selbstständige Kommunikation',
+    analysis_ind_comm_hint: 'Hat ohne Hilfe direkt ins Mikrofon gesprochen',
+    analysis_repeat_label: 'Bedarf an Wiederholung',
+    analysis_repeat_hint: 'Hat die Frage mit der Lautsprecher-Taste noch einmal angehört',
+    analysis_simplify_label: 'Bedarf an einfacherer Sprache',
+    analysis_simplify_hint: 'Hat mit der Taste „Einfacher“ eine einfachere Frage gewünscht',
+    analysis_no_data: 'Noch keine Sitzungen. Nach der ersten Sprechübung erscheinen hier die Daten.',
+    analysis_collecting: '{n} Sitzung(en) erfasst. Daten zum selbstständigen Sprechen werden gesammelt.',
+    analysis_summary: '{name} hat in den letzten {n} Sitzung(en) zu {ind} % ganz selbstständig gesprochen{rep}{sim}.',
+    analysis_summary_rep: ', zu {pct} % die Frage noch einmal angehört',
+    analysis_summary_sim: ' und zu {pct} % eine einfachere Frage gewünscht',
+    analysis_summary_need: '',
+    report_eval_fallback: '{name} hat in dieser Sitzung aktiv mitgemacht. Regelmäßige Sitzungen stärken das Selbstvertrauen beim Sprechen und den sprachlichen Ausdruck. Es lohnt sich, mit Yıldız Can weiterzuüben.',
+    info_next_question: 'Weiter zur nächsten Frage! ➡️',
+    info_no_speech_support: 'Dein Browser unterstützt keine Spracherkennung. Probiere Chrome oder Edge.',
+    info_no_speech_native: 'Spracherkennung ist auf diesem Gerät nicht verfügbar. Versuch es noch einmal oder nimm ein anderes Gerät.',
+    info_press_next: 'Du kannst jetzt auf Weiter drücken! ➡️',
+    info_no_sound: 'Ich habe dich nicht gehört. Versuch es noch einmal!',
+    mic_hint_wait: 'Hör dir zuerst die Frage an, dann drück aufs Mikrofon.',
+    mic_hint_speaking: 'Ich spreche gerade, danach bist du dran.',
+    mic_hint_listening: 'Ich höre zu. Drück aufs Mikrofon, wenn du fertig bist.',
+    info_repeat_please: 'Das habe ich nicht gehört. Sagst du es noch einmal?',
+    therapy_session_end: 'Es war toll, mit dir zu sprechen! Jetzt schauen wir ein neues Video!',
+    city_open_area: 'Bereich {label} öffnen',
+    city_go_therapy: 'Zur Sprechübung',
+    city_in_focus: 'Im Fokus: {label}',
+    star_title_5: 'Du bist großartig! 🎉',
+    star_sub_5: 'Du hast in dieser Sitzung wunderbar allein gesprochen!',
+    star_title_3: 'Super gemacht! ⭐',
+    star_sub_3: 'Das war eine tolle Sitzung, du wirst jeden Tag besser!',
+    star_title_1: 'Toll gekämpft! 💪',
+    star_sub_1: 'Du hast heute fleißig sprechen geübt, und das ist so wertvoll!',
+    star_close_btn: 'Super! ✨',
+    menu_panel_mode: 'Panel-Modus',
+    menu_panel_parent: 'YıldızCan-Panel',
+    menu_panel_copy_parent: 'Passende Aktivität für das ausgewählte Kind wählen und den Fortschritt an einer Stelle verfolgen.',
+    menu_student_summary: 'Übersicht zum Kind',
+    menu_not_selected: 'Noch nicht ausgewählt',
+    menu_student_summary_hint: 'Wählen Sie ein Kind aus, um hier Notizen und Grunddaten zu sehen.',
+    menu_total_students: 'Kinder insgesamt',
+    menu_count_copy_parent: 'Aktive Kinder in diesem Konto.',
+    sd_selected_student: 'Ausgewähltes Kind',
+    sd_none_selected: 'Kein Kind ausgewählt',
+    sd_pick_hint: 'Wenn Sie ein Kind auswählen, erscheinen hier Stärken, Fördernotizen und eine Sitzungsübersicht.',
+    sd_manage_btn: 'Kinder verwalten',
+    sd_support_note: 'Fördernotiz',
+    sd_note_empty: 'Noch keine Fördernotiz.',
+    sd_focus_label: 'Lernschwerpunkt',
+    sd_focus_empty: 'Hier wird der Schwerpunkt anhand der Fördernotizen zusammengefasst.',
+    sd_last_session: 'Letzte Sitzung',
+    sd_no_session: 'Noch keine Sitzungen.',
+    sd_total_sessions: 'Sitzungen gesamt',
+    sd_total_minutes: 'Minuten gesamt',
+    sd_last_summary: 'Letzter Eintrag',
+    sd_session_line: '{date}: {min} Min., {turns} Antworten',
+    sd_turns_line: '{n} Antworten',
+    sd_subtitle_default: 'Fördernotizen und Sitzungsübersicht für das ausgewählte Kind.',
+    sd_subtitle_with_year: 'Geboren {year}. Fördernotizen und Sitzungsübersicht für das ausgewählte Kind.',
+    sd_birth_year: 'Geburtsjahr: {y}',
+    sd_birth_missing: 'Kein Geburtsjahr angegeben',
+    sd_unnamed: 'Kind ohne Namen',
+    min_unit: 'Min.',
+    la_age_48: '4–8 Jahre',
+    la_age_47: '4–7 Jahre',
+    la_speech_title: 'Sprechen und Ausdruck',
+    la_speech_sum: 'Kurze Sätze bilden, Fragen verstehen und Bedürfnisse ausdrücken.',
+    la_speech_o1: 'Antwortet passend auf einfache Fragen',
+    la_speech_o2: 'Benutzt kurze Sätze statt einzelner Wörter',
+    la_speech_o3: 'Drückt Bedürfnisse sprachlich aus',
+    la_speech_plan: 'Übt in der Sprechübung mit kurzen Fragen, Antworten und Rückmeldungen.',
+    la_visual_title: 'Visuelle Aufmerksamkeit',
+    la_visual_sum: 'Visuelle Grundlagen für Zuordnen, Reihenfolgen und das Befolgen von Anweisungen.',
+    la_visual_o1: 'Ordnet visuell zu',
+    la_visual_o2: 'Befolgt Anweisungen in Schritten',
+    la_visual_o3: 'Erkennt Unterschiede',
+    la_visual_plan: 'Kurze Aufgaben mit Karten, Zuordnen und Schritt-für-Schritt-Übungen.',
+    la_daily_title: 'Lebenspraktische Fähigkeiten',
+    la_daily_sum: 'Abläufe, Warten, um Hilfe bitten und einfache Selbstversorgung.',
+    la_daily_o1: 'Erkennt tägliche Abläufe',
+    la_daily_o2: 'Bittet zunehmend um Hilfe',
+    la_daily_o3: 'Übt Warten und Abwechseln',
+    la_daily_plan: 'Geübt mit Alltagsszenen und kurzen Entscheidungskarten.',
+    report_first_focus: 'Empfohlener erster Schwerpunkt',
+    report_answer_prefix: 'Antwort: ',
+    report_other: 'Sonstiges',
+    report_new_questions: 'In diesem Bereich wurden neue Fragen geübt.',
+    report_story_full: '✅ Vollständig',
+    report_preparing: 'Wird vorbereitet...',
+    report_stat_sessions: 'Sitzungen diese Woche',
+    report_stat_duration: 'Zeit diese Woche',
+    report_stat_story: 'Fortschritt in der Geschichte',
+    report_stat_turns: 'Antworten diese Woche',
+    report_stat_intervention: 'Schwierige / positive Entscheidungen',
+    report_choice_analysis: '🔍 Auswertung der Entscheidungen',
+    report_speech_summary: 'Übersicht Sprechübungen',
+    report_ai_eval: 'Einschätzung von Yıldız Can',
+    report_no_story: 'Noch keine Geschichte gespielt.',
+    report_no_session: 'Noch keine Sitzung.',
+    report_print: 'Drucken',
+    login_pick_who: 'Wer bist du?',
+    login_add_student: '+ Neues Kind hinzufügen',
+    login_no_students: 'Noch kein Kind angelegt.',
+    login_add_first: 'Legen Sie unten Ihr erstes Kind an!',
+    student_fallback: 'Kind',
+    student_notes_ph: 'Fördernotiz, Interessen...',
+    btn_create: 'Anlegen',
+    auth_waiting: 'Bitte warten...',
+    schedule_screen_title: '🎯 Tagesaufgaben',
+    schedule_sub: 'Jeden Tag warten neue Aufgaben auf dich. Erledige sie und sammle Sterne!',
+    task_therapy: '{n} Sprechübung(en) machen',
+    task_object: '{n} Frage(n) in der Objekterkennung beantworten',
+    task_completed: '✓ Aufgabe geschafft: {label} — +5 ⭐',
+    task_all_done_toast: '🏆 Du hast alle Aufgaben von heute geschafft! +10 ⭐ Bonus',
+    task_all_done_title: 'Heute alles geschafft!',
+    task_all_done_sub: 'Morgen warten neue Aufgaben. Du bist großartig!',
+    aac_add_card: '➕ Karte hinzufügen',
+    aac_mode_emoji: '😊 Emoji',
+    aac_mode_photo: '📷 Foto',
+    aac_photo_search_ph: 'Wort suchen... (Apfel, Hund, spielen)',
+    aac_photo_hint: 'Geben Sie ein Wort ein, um Fotos zu finden.',
+    aac_card_name_ph: 'Kartenname eingeben...',
+    a11y_account: 'Konto',
+    search_btn: 'Suchen',
+    add_btn: 'Hinzufügen',
+    student_pill: 'Kind auswählen',
+    info_mic_permission: 'Die Mikrofonberechtigung wird benötigt.',
+    auth_login_success: 'Erfolgreich angemeldet! 👋',
+    auth_register_success: 'Registrierung abgeschlossen, willkommen! 🎉',
+    bottom_nav_games: 'Objekte',
+    auth_forgot_link: 'Passwort vergessen',
+    auth_identifier_label: 'Benutzername oder E-Mail',
+    auth_identifier_ph: 'Benutzername oder beispiel@gmail.com',
+    auth_new_password_label: 'Neues Passwort',
+    auth_reset_btn: 'Passwort zurücksetzen',
+    auth_back_to_login: '← Zurück zur Anmeldung',
+    auth_reset_success: 'Ihr Passwort wurde zurückgesetzt!',
+    verify_modal_title: 'E-Mail bestätigen',
+    verify_modal_sub: 'Wir haben einen 6-stelligen Code an {email} gesendet. 📁 Nicht im Posteingang? Schauen Sie im Spam-Ordner nach!',
+    verify_modal_nudge: 'Ihre E-Mail ist noch nicht bestätigt. Tippen Sie auf „Code erneut senden“ und geben Sie den 6-stelligen Code aus der E-Mail ein. 📁 Der Code kann im Spam-Ordner landen!',
+    verify_btn: 'Bestätigen ✓',
+    verify_resend: 'Code erneut senden',
+    verify_later: 'Später',
+    set_email_modal_title: 'E-Mail hinzufügen',
+    set_email_modal_sub: 'Um fortzufahren, fügen Sie Ihrem Konto eine gültige E-Mail-Adresse hinzu.',
+    set_email_modal_btn: 'E-Mail speichern',
+    verify_success: 'Ihre E-Mail ist bestätigt! ✓',
+    email_verified_label: 'Bestätigt',
+    email_unverified_label: 'Nicht bestätigt',
+    email_missing_label: 'Keine E-Mail hinterlegt',
+    AUTH_VERIFY_CODE_INVALID: 'Der Code ist falsch oder abgelaufen',
+    AUTH_EMAIL_TAKEN: 'Diese E-Mail gehört schon zu einem anderen Konto',
+    sync_last: 'Zuletzt synchronisiert: {time}',
+    sync_never: 'Noch nicht synchronisiert',
+    sync_device_only: 'Daten bleiben auf diesem Gerät',
+    sync_toggle_label: 'Cloud-Sicherung',
+    privacy_section: 'Datenschutz',
+    analytics_toggle_label: 'Nutzungsstatistik',
+    analytics_toggle_hint: 'Speichert unter einer zufälligen Geräte-ID, welche Bildschirme und Schritte genutzt werden, damit wir die App verbessern können. Es werden keine Namen, Antworten oder E-Mails gesendet.',
+    sync_toggle_hint: 'Aus: Die Daten bleiben nur auf diesem Gerät. An: Sie werden verschlüsselt auf Servern von Vercel und Aiven gesichert und mit Ihren anderen Geräten abgeglichen.',
+    sync_on_title: 'Cloud-Sicherung einschalten?',
+    sync_on_confirm: 'Wenn Sie das einschalten, werden Name, Fortschritt und (falls angegeben) Gesundheitsdaten Ihres Kindes verschlüsselt auf Servern von Vercel und Aiven gesichert, damit beim Handywechsel nichts verloren geht. Sie können es jederzeit ausschalten; dann wird die Cloud-Kopie gelöscht.',
+    sync_on_btn: 'Einschalten',
+    sync_on_done: 'Cloud-Sicherung ist an',
+    sync_off_confirm: 'Die Cloud-Kopie wird gelöscht und die Daten bleiben nur auf diesem Gerät. Wenn Sie das Handy wechseln oder die App löschen, gehen die Daten verloren. Sichern Sie vorher am besten mit „Meine Daten exportieren“.',
+    sync_off_done: 'Cloud-Sicherung ist aus, die Cloud-Kopie wurde gelöscht',
+    sync_off_failed: 'Cloud-Sicherung ist aus. Die Cloud-Kopie konnte gerade nicht gelöscht werden; schalten Sie sie online noch einmal an und aus.',
+    sync_legacy_title: 'Wo sollen Ihre Daten liegen?',
+    sync_legacy_msg: 'Bisher wurden Ihre Daten verschlüsselt auf Servern von Vercel und Aiven gesichert. Jetzt entscheiden Sie. Bei „Nur auf diesem Gerät“ wird die Cloud-Kopie gelöscht; beim Handywechsel gehen die Daten verloren.',
+    sync_keep_btn: 'In der Cloud lassen',
+    sync_local_btn: 'Nur auf diesem Gerät',
+    a11y_import: '📤 Aus Sicherung wiederherstellen',
+    import_invalid: 'Diese Datei ist keine YıldızCan-Sicherung',
+    import_other_account: 'Diese Sicherung gehört zu einem anderen Konto',
+    import_confirm: 'Die Daten aus der Sicherung überschreiben die Daten auf diesem Gerät. Fortfahren?',
+    import_done: 'Sicherung wiederhergestellt ({n} Einträge)',
+    analysis_trend_title: 'Fortschritt beim selbstständigen Sprechen',
+    analysis_trend_sub: 'Anteil ohne Hilfe pro Sitzung. Eine steigende Linie heißt: mehr Selbstständigkeit.',
+    analysis_trend_table: 'Tabellenansicht',
+    analysis_trend_col_date: 'Datum',
+    analysis_trend_col_pct: 'Selbstständig %',
+    auth_email_label: 'E-Mail',
+    AUTH_EMAIL_REQUIRED: 'Die E-Mail-Adresse fehlt',
+    auth_reset_email_info: 'Geben Sie Ihren Benutzernamen oder Ihre E-Mail ein; wir senden einen Code an Ihre hinterlegte E-Mail.',
+    auth_send_code_btn: 'Code per E-Mail senden',
+    auth_email_code_label: '6-stelliger Code aus der E-Mail',
+    auth_code_sent_info: 'Code an {email} gesendet. 📁 Nicht im Posteingang? Schauen Sie im Spam-Ordner nach!',
+    auth_code_sent_generic: 'Wenn Ihre Angaben registriert sind, wurde ein Code an Ihre E-Mail gesendet. 📁 Schauen Sie auch im Spam-Ordner nach!',
+    auth_code_sent_toast: 'Code gesendet! 📧',
+    auth_reset_requested_generic: 'Wenn Ihre Angaben registriert sind, wurde ein Code an Ihre E-Mail gesendet.',
+    auth_email_not_verified_register: 'Die E-Mail dieses Kontos ist noch nicht bestätigt. Wenn kein Code kommt, versuchen Sie es im Tab „Registrieren“ erneut.',
+    auth_use_recovery_code: 'Ich habe einen Wiederherstellungscode',
+    auth_use_email_code: 'Per E-Mail zurücksetzen',
+    AUTH_NO_EMAIL: 'Für dieses Konto ist keine E-Mail hinterlegt. Sie können es mit Ihrem Wiederherstellungscode zurücksetzen.',
+    AUTH_EMAIL_INVALID: 'Geben Sie eine gültige E-Mail-Adresse ein',
+    AUTH_RESET_CODE_INVALID: 'Der Code ist falsch oder abgelaufen',
+    AUTH_RESET_TOO_SOON: 'Gerade wurde ein Code gesendet, bitte schauen Sie in Ihre E-Mails',
+    AUTH_MAIL_FAILED: 'Der Code konnte nicht gesendet werden. Bitte versuchen Sie es später erneut',
+    pw_show: 'Passwort anzeigen',
+    pw_hide: 'Passwort verbergen',
+    a11y_set_email: '📧 E-Mail hinzufügen/ändern',
+    a11y_email_label: 'E-Mail',
+    a11y_email_edit: 'Ändern',
+    set_email_prompt: 'Ihre E-Mail-Adresse zum Zurücksetzen des Passworts:',
+    set_email_success: 'E-Mail gespeichert: {email}',
+    parent_gate_title: 'Elternbereich',
+    parent_gate_sub: 'Dieser Bereich ist für Erwachsene. Geben Sie das Ergebnis ein, um fortzufahren:',
+    parent_gate_wrong: 'Nicht ganz, bitte noch einmal.',
+    parent_gate_ok: 'Weiter',
+    weekly_title: 'Wochenübersicht',
+    weekly_loading: 'Die Wochenübersicht wird vorbereitet...',
+    weekly_refresh: '↻ Aktualisieren',
+    weekly_empty: 'Diese Woche noch keine Übung. Eine kurze Sitzung ist immer ein guter Anfang.',
+    weekly_empty_btn: 'Übung starten',
+    weekly_tip_label: '🏠 Zu Hause ausprobieren',
+    routine_title: '⏰ Tägliche Erinnerung',
+    routine_sub: 'Wählen Sie die beste Übungszeit; zu dieser Zeit kommt eine sanfte Erinnerung. Ausgelassene Tage sind kein Problem.',
+    routine_enable: 'Erinnerung setzen',
+    routine_disable: 'Ausschalten',
+    routine_active: 'Jeden Tag um {time} ✓',
+    routine_off: 'Erinnerung ist aus',
+    routine_native_only: 'Erinnerungen funktionieren in der mobilen App.',
+    routine_notif_title: 'YıldızCan',
+    routine_notif_body: 'Sternzeit für {name} 🌟 Wie wäre es mit einer kurzen Übung?',
+    routine_notif_denied: 'Die Erinnerung konnte nicht gesetzt werden, weil Mitteilungen nicht erlaubt sind.',
+    routine_saved_toast: 'Erinnerung gesetzt: jeden Tag um {time} ⏰',
+    routine_removed_toast: 'Erinnerung ausgeschaltet',
+    auth_guest_try: 'App ausprobieren',
+    auth_guest_hint: 'Ohne Registrierung ausprobieren',
+    guest_banner_title: 'Gastmodus: Du hast 1 Sprechübung und 1 Objekterkennung',
+    guest_banner_sub: 'Die Registrierung ist kostenlos. Danach ist beides unbegrenzt.',
+    guest_banner_title_therapy: 'Gastmodus: Du hast noch 1 Sprechübung',
+    guest_banner_title_obj: 'Gastmodus: Du hast noch 1 Objekterkennung',
+    guest_banner_title_done: 'Die Probe ist vorbei',
+    guest_banner_sub_more: 'Die Registrierung ist kostenlos. Danach sind Sprechübung und Objekterkennung unbegrenzt.',
+    guest_banner_btn: 'Kostenlos registrieren',
+    guest_limit_title: 'Die Probe ist vorbei',
+    guest_limit_sub: 'Mit einem kostenlosen Konto sind Sprechübung und Objekterkennung unbegrenzt, und Sie können auf der Karte zu den nächsten Themen weitergehen.',
+    guest_limit_btn: 'Kostenlos registrieren',
+    guest_limit_later: 'Zurück zum Menü',
+    guest_cta_title: 'Gefällt es Ihnen? Machen Sie weiter',
+    guest_next_locked: 'Nächstes Thema: {label}. Wird mit der Registrierung freigeschaltet.',
+    therapy_complete_stat: '{name} hat heute {n} Fragen beantwortet! 👏',
+    therapy_complete_show: 'Zeig diesen Bildschirm deiner Familie 🌟',
+    first_run_toast: 'Super, alles ist bereit! Wähle ein Thema für die erste Übung 🎤',
+    first_run_auto_toast: 'Los geht’s! Deine erste Übung beginnt 🎤',
+    welcome_title: 'Willkommen bei YıldızCan 👋',
+    welcome_text: 'Ihr Kind übt Sprechen und kommuniziert mit Bildkarten. Zum Ausprobieren brauchen Sie kein Konto.',
+    welcome_try: 'Jetzt ausprobieren',
+    welcome_login: 'Ich habe ein Konto, anmelden',
+    map_hint_text: 'Tippe auf der Karte auf ein Thema, um ein neues zu wählen.',
+    map_hint_ok: 'OK',
+
+    map_title: 'Themenkarte',
+    map_greeting: 'Hallo!',
+    map_greeting_sub: 'Bevor wir sprechen üben, gehen wir die Themenreise zusammen.',
+    map_star_points: 'Deine Sternpunkte',
+    map_progress_label: 'Dein Fortschritt',
+    map_bubble: 'Schaff alle Themen, dann warten neue Abenteuer!',
+    map_completed: 'Geschafft!',
+    map_locked_toast: 'Schaff zuerst „{label}“ 🔒',
+    map_level_chip: 'Stufe: {level}',
+    map_level_modal_title: 'Auf welcher Stufe üben wir?',
+    map_level_modal_sub: 'Du kannst sie jederzeit auf der Karte ändern.',
+    map_finished_title: 'Stadtentdecker! 🏆',
+    map_finished_sub: 'Du hast alle Themen geschafft! Du kannst jedes Thema noch einmal üben.',
+    map_complete_next: '🎉 Neues Thema freigeschaltet: {label}',
+    map_back_to_map: '🗺️ Zurück zur Karte',
+
+    map_topic_greetings: 'Begrüßen',
+    map_topic_introduce: 'Sich vorstellen',
+    map_topic_emotions: 'Gefühle ausdrücken',
+    map_topic_daily: 'Alltag',
+    map_topic_school: 'Schule und Freunde',
+    map_topic_food: 'Essen und Trinken',
+    map_topic_hobbies: 'Hobbys und Interessen',
+    map_topic_places: 'Orte und Wege',
+    map_topic_problem: 'Probleme lösen',
+    map_topic_dreams: 'Träume und Zukunft',
+
+    map_greet_q1: 'Was sagst du zu deiner Familie, wenn du morgens aufwachst?',
+    map_greet_qgoal1: 'Guten Morgen sagen',
+    map_intro_q1: 'Wie heißt du? Sagst du es mir?',
+    map_intro_qgoal1: 'den eigenen Namen sagen',
+    map_intro_q2: 'Wie alt bist du?',
+    map_intro_qgoal2: 'das eigene Alter sagen',
+    map_intro_q3: 'Mit wem wohnst du zu Hause?',
+    map_intro_qgoal3: 'Familienmitglieder nennen',
+    map_intro_q4: 'Was ist dein Lieblingsspielzeug? Erzählst du mir davon?',
+    map_intro_qgoal4: 'etwas Liebstes beschreiben',
+    map_food_q1: 'Was isst du am liebsten?',
+    map_food_qgoal1: 'ein Lieblingsessen nennen',
+    map_hobby_q1: 'Was machst du gern in deiner Freizeit?',
+    map_hobby_qgoal1: 'über ein Hobby sprechen',
+    map_hobby_q2: 'Was ist dein Lieblingszeichentrickfilm?',
+    map_hobby_qgoal2: 'eine Vorliebe nennen',
+    map_hobby_q3: 'Welche Spiele spielst du gern?',
+    map_hobby_qgoal3: 'Lieblingsspiele nennen',
+    map_places_q1: 'Wie kommst du zur Schule? Zu Fuß oder mit dem Auto?',
+    map_places_qgoal1: 'den Weg beschreiben',
+    map_places_q2: 'In welchem Zimmer bist du zu Hause am liebsten?',
+    map_places_qgoal2: 'einen Ort nennen',
+    map_places_q3: 'Wenn du in den Park möchtest, wen fragst du und was sagst du?',
+    map_places_qgoal3: 'eine Bitte äußern',
+    map_places_q4: 'Wohin machst du gern einen Ausflug? In den Park oder ans Meer?',
+    map_places_qgoal4: 'einen Lieblingsort nennen',
+    map_problem_q1: 'Wenn du etwas oben nicht erreichst, was machst du und wen bittest du um Hilfe?',
+    map_problem_qgoal1: 'um Hilfe bitten',
+    map_problem_q2: 'Was machst du, wenn dein Spielzeug kaputtgeht?',
+    map_problem_qgoal2: 'eine Lösung vorschlagen',
+    map_dream_q1: 'Was möchtest du werden, wenn du groß bist?',
+    map_dream_qgoal1: 'einen Traum erzählen',
+    map_dream_q2: 'Wenn du eine Superkraft hättest, was würdest du tun?',
+    map_dream_qgoal2: 'sich etwas vorstellen und erzählen',
+    map_dream_q3: 'Wohin möchtest du einmal reisen?',
+    map_dream_qgoal3: 'einen Lieblingsort nennen',
+    map_dream_q4: 'Was wünschst du dir zum Geburtstag?',
+    map_dream_qgoal4: 'einen Wunsch äußern',
+    map_dream_q5: 'Was möchtest du morgen machen?',
+    map_dream_qgoal5: 'einen Plan erzählen',
+    map_dream_q6: 'Was ist dein größter Traum? Erzählst du ihn mir?',
+    map_dream_qgoal6: 'einen Traum beschreiben',
   }
 };
 
-let _lang = localStorage.getItem('lms_lang') || (navigator.language && navigator.language.startsWith('tr') ? 'tr' : 'en');
+const SUPPORTED_LANGS = ['tr', 'en', 'de'];
+function _initialLang() {
+  const saved = localStorage.getItem('lms_lang');
+  if (SUPPORTED_LANGS.indexOf(saved) !== -1) return saved;
+  // Almanca, hazır cevaplar ve raporlar da çevrilene kadar cihaz dilinden kendiliğinden seçilmez.
+  return (navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+}
+let _lang = _initialLang();
+
+function langLocale() {
+  return { tr: 'tr-TR', en: 'en-US', de: 'de-DE' }[_lang] || 'tr-TR';
+}
+
+function pickLang(tr, en, de) {
+  if (_lang === 'tr') return tr;
+  if (_lang === 'de' && de !== undefined) return de;
+  return en;
+}
+
+// Henüz Almancası olmayan içerik (hazır cevaplar, rapor metinleri) Türkçe yerine İngilizce gelir.
+function contentLang() {
+  return _lang === 'tr' ? 'tr' : 'en';
+}
 
 function t(key) {
-  return (STRINGS[_lang] && STRINGS[_lang][key]) || (STRINGS.tr[key]) || key;
+  return (STRINGS[_lang] && STRINGS[_lang][key]) || (_lang !== 'tr' && STRINGS.en[key]) || STRINGS.tr[key] || key;
 }
 
 function setLang(lang) {
@@ -2459,7 +3466,7 @@ function showCustomConfirm(message, opts = {}) {
             resolve(confirm(message));
             return;
         }
-        titleEl.textContent = opts.title || (_lang === 'en' ? 'Are you sure?' : 'Emin misiniz?');
+        titleEl.textContent = opts.title || pickLang('Emin misiniz?', 'Are you sure?', 'Sind Sie sicher?');
         textEl.textContent = message;
         cancelBtn.textContent = opts.cancelText || t('cancel');
         okBtn.textContent = opts.okText || t('yes');
@@ -2490,9 +3497,10 @@ function _navDirection(fromId, toId) {
 
 async function showOnly(id, options = {}) {
     if (!options.skipTherapyConfirm && isTherapyInProgress() && id !== 'game-container') {
-        const msg = _lang === 'en'
-            ? "Are you sure you want to leave the speech practice session? Your progress will be lost."
-            : "Konuşma pratiği seansını yarıda bırakmak istediğine emin misin? İlerlemen kaybolacak.";
+        const msg = pickLang(
+            "Konuşma pratiği seansını yarıda bırakmak istediğine emin misin? İlerlemen kaybolacak.",
+            "Are you sure you want to leave the speech practice session? Your progress will be lost.",
+            "Möchtest du die Sprechübung wirklich verlassen? Dein Fortschritt geht verloren.");
         const confirmed = await showCustomConfirm(msg);
         if (!confirmed) {
             _updateBottomNav('game-container');
@@ -2701,6 +3709,7 @@ function guestTryConsume(kind) {
 const GUEST_PRAISE = {
     tr: ['Harika söyledin! 👏', 'Çok güzel! Devam edelim 🌟', 'Bravo, seni duydum!', 'Süpersin! Sıradaki soruya geçelim ⭐', 'Ne güzel anlattın! 👏', 'Aferin sana! 🌟'],
     en: ['Great job! 👏', 'Wonderful! Let\'s keep going 🌟', 'Bravo, I heard you!', 'Awesome! On to the next one ⭐', 'You said that so nicely! 👏', 'Well done! 🌟'],
+    de: ['Super gemacht! 👏', 'Wunderbar! Weiter geht’s 🌟', 'Bravo, ich habe dich gehört!', 'Klasse! Weiter zur nächsten Frage ⭐', 'Das hast du schön gesagt! 👏', 'Gut gemacht! 🌟'],
 };
 let _guestPraiseIdx = -1;
 
@@ -2863,7 +3872,7 @@ async function renderWeeklySummaryCard(force = false) {
             return;
         }
         const weekNo = parseInt(String(_weekKey()).replace(/\D/g, ''), 10) || 0;
-        const w = window.ReportText.weekly(d, _lang, (activeStudentName || '').trim().split(/\s+/)[0], weekNo);
+        const w = window.ReportText.weekly(d, contentLang(), (activeStudentName || '').trim().split(/\s+/)[0], weekNo);
         _paintWeekly(w.summary, w.tip);
     } finally {
         _weeklyBusy = false;
@@ -3171,9 +4180,10 @@ document.addEventListener('DOMContentLoaded', function() {
 async function goToMenu() {
     const _leavingScreen = currentScreenId;
     if (isTherapyInProgress()) {
-        const msg = _lang === 'en'
-            ? "Are you sure you want to leave the speech practice session? Your progress will be lost."
-            : "Konuşma pratiği seansını yarıda bırakmak istediğine emin misin? İlerlemen kaybolacak.";
+        const msg = pickLang(
+            "Konuşma pratiği seansını yarıda bırakmak istediğine emin misin? İlerlemen kaybolacak.",
+            "Are you sure you want to leave the speech practice session? Your progress will be lost.",
+            "Möchtest du die Sprechübung wirklich verlassen? Dein Fortschritt geht verloren.");
         const confirmed = await showCustomConfirm(msg);
         if (!confirmed) {
             return;
@@ -3221,7 +4231,7 @@ function getMonthKey(date) {
 
 function formatHistoryDate(dateKey) {
     const date = new Date(`${dateKey}T12:00:00`);
-    return date.toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+    return date.toLocaleDateString(langLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function createSessionHistoryId() {
@@ -3489,7 +4499,7 @@ async function renderStudentDetailPanel() {
     }
 
     if (metrics.latestSession) {
-        const sessionDate = new Date(getHistoryTimestamp(metrics.latestSession)).toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR');
+        const sessionDate = new Date(getHistoryTimestamp(metrics.latestSession)).toLocaleDateString(langLocale());
         sessionEl.textContent = t('sd_session_line')
             .replace('{date}', sessionDate)
             .replace('{min}', metrics.latestSession.duration_min || 0)
@@ -3940,9 +4950,9 @@ async function _populateReportTab() {
     // Temel bilgiler
     const now = new Date();
     document.getElementById('reportSubtitle').textContent =
-        `${childName} • ${now.toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR', { day:'numeric', month:'long', year:'numeric' })}`;
+        `${childName} • ${now.toLocaleDateString(langLocale(), { day:'numeric', month:'long', year:'numeric' })}`;
     document.getElementById('reportDate').textContent =
-        t('report_generated_at').replace('{date}', now.toLocaleString(_lang === 'en' ? 'en-US' : 'tr-TR'));
+        t('report_generated_at').replace('{date}', now.toLocaleString(langLocale()));
 
     const history = await persistSessionSnapshot();
     renderReportHistory(history);
@@ -4020,7 +5030,7 @@ async function generateAIEvaluation(weekSessions, weekMinutes, weekMic, weekTurn
     const objResults = (DB.getSync('obj_results_' + (activeStudentId || 'default')) || []).slice(0, 6);
     const text = window.ReportText.evaluation({
         weekSessions, weekMinutes, weekMic, weekTurns, objResults, categories: _adaptiveCategories()
-    }, _lang, _firstName());
+    }, contentLang(), _firstName());
     document.getElementById('aiEvalLoading').style.display = 'none';
     const evalEl = document.getElementById('aiEvalText');
     evalEl.textContent = text || t('report_eval_fallback').replace('{name}', childName);
@@ -4401,7 +5411,7 @@ async function askAIMode(mode) {
         sessionData.simplifyUsed++;
         const _sCat = getCurrentTherapyCategory().label;
         sessionData.simplifyByCategory[_sCat] = (sessionData.simplifyByCategory[_sCat] || 0) + 1;
-        const res = (window.ReplyEngine && window.ReplyEngine.simplify(window.ReplyData, currentQuestionId(), _lang)) || currentObj.q;
+        const res = (window.ReplyEngine && window.ReplyEngine.simplify(window.ReplyData, currentQuestionId(), contentLang())) || currentObj.q;
         addMessage(res, 'ai');
         speak(res, () => {});
     }
@@ -4555,6 +5565,7 @@ let _customQuestions = [];
 let _customOverrides = {};
 
 function customQuestionsForTopic(topicKey) {
+    if (_lang === 'de') return [];
     const useEn = _lang === 'en';
     return _customQuestions
         .filter(c => c && c.topic === topicKey && (useEn ? c.en : c.tr))
@@ -4566,7 +5577,7 @@ function customQuestionsForTopic(topicKey) {
 }
 
 function applyQuestionOverrides(topicKey, questions) {
-    if (!_customOverrides || !Object.keys(_customOverrides).length) return questions;
+    if (!_customOverrides || !Object.keys(_customOverrides).length || _lang === 'de') return questions;
     const useEn = _lang === 'en';
     const out = [];
     questions.forEach((orig, i) => {
@@ -4664,7 +5675,7 @@ function showTherapySessionComplete() {
     const answered = sessionTotalQuestions || turnCount || 0;
     track('session_end', 'completed', answered);
     const achName = escapeHtml(activeStudentName || childName || '');
-    const achDate = new Date().toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long' });
+    const achDate = new Date().toLocaleDateString(langLocale(), { day: 'numeric', month: 'long' });
     const unlockLine = firstCompletion && nextTopic
         ? (isGuestUser()
             ? `<p class="therapy-complete-unlock locked"><svg class="ui-icon" aria-hidden="true"><use href="#i-lock"/></svg> ${t('guest_next_locked').replace('{label}', nextTopic.label)}</p>`
@@ -4809,10 +5820,10 @@ function renderSpeechMap() {
         if (status === 'locked') btn.setAttribute('aria-disabled', 'true');
         // Ekran okuyucu düğümün durumunu da duysun: sıradaki / kilitli / tamamlandı
         const statusText = status === 'locked'
-            ? (_lang === 'en' ? 'locked' : 'kilitli')
+            ? pickLang('kilitli', 'locked', 'gesperrt')
             : status === 'done'
-                ? (_lang === 'en' ? `completed, ${stars} stars` : `tamamlandı, ${stars} yıldız`)
-                : (_lang === 'en' ? 'next topic' : 'sıradaki konu');
+                ? pickLang(`tamamlandı, ${stars} yıldız`, `completed, ${stars} stars`, `geschafft, ${stars} Sterne`)
+                : pickLang('sıradaki konu', 'next topic', 'nächstes Thema');
         btn.setAttribute('aria-label', `${i + 1}. ${topic.label}, ${statusText}`);
         btn.onclick = () => onMapNodeTap(topic.key);
         btn.innerHTML = `
@@ -5327,7 +6338,7 @@ function getLocalReply(text) {
             question: currentObj ? currentObj.q : '',
             text,
             level: currentTherapyLevelKey || 'sentence',
-            lang: _lang,
+            lang: contentLang(),
             turn: _replyTurn,
             name: activeStudentName || childName || '',
             avoid: _replyAvoid
@@ -5363,7 +6374,11 @@ const _ttsCache = new Map();
 let _ttsAudio = null;
 let _ttsSeq = 0;
 
+// Sunucu sesi olan diller. Diğerleri (şimdilik Almanca) doğrudan cihazın sesiyle konuşur.
+const SERVER_TTS_LANGS = ['tr', 'en'];
+
 function fetchTtsBlob(text) {
+    if (SERVER_TTS_LANGS.indexOf(_lang) === -1) return Promise.reject(new Error('TTS_LANG_UNSUPPORTED'));
     const key = _lang + '|' + text;
     if (_ttsCache.has(key)) return _ttsCache.get(key);
     const p = (async () => {
@@ -5469,7 +6484,7 @@ function speakDevice(t, callback, rate) {
         if (_ttsAudio) { try { _ttsAudio.pause(); } catch(_) {} _ttsAudio = null; }
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(t);
-        u.lang = _lang === 'en' ? 'en-US' : 'tr-TR'; u.pitch = 1.2; u.rate = rate || 0.7;
+        u.lang = langLocale(); u.pitch = 1.2; u.rate = rate || 0.7;
         var ended = false;
         var safeEnd = function() { if (ended) return; ended = true; if (callback) callback(); };
         u.onend = safeEnd;
@@ -5620,7 +6635,7 @@ function goToSchedule() {
     showOnly('schedule-screen');
     const today = new Date();
     document.getElementById('scheduleDate').textContent =
-        today.toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+        today.toLocaleDateString(langLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
     renderDailyTasks();
 }
 
@@ -6064,40 +7079,40 @@ function goToGames() { return goToObjectRecognition(); }
 // şeklinde bir satır ekle. type:'primitive' olanlar Blender gerektirmez.
 const OBJECT_RECOGNITION_ITEMS = [
     { id: 'ball', type: 'glb', model: 'models/objects/top.glb',
-        answers: { tr: ['top', 'küre'], en: ['ball', 'sphere'] },
+        answers: { tr: ['top', 'küre'], en: ['ball', 'sphere'], de: ['ball', 'kugel'] },
         get label() { return t('obj_ball'); } },
     { id: 'star', type: 'glb', model: 'models/objects/yildiz.glb',
-        answers: { tr: ['yıldız', 'yildiz'], en: ['star'] },
+        answers: { tr: ['yıldız', 'yildiz'], en: ['star'], de: ['stern'] },
         get label() { return t('obj_star'); } },
     { id: 'apple', type: 'glb', model: 'models/objects/elma.glb',
-        answers: { tr: ['elma'], en: ['apple'] },
+        answers: { tr: ['elma'], en: ['apple'], de: ['apfel'] },
         get label() { return t('obj_apple'); } },
     { id: 'balloon', type: 'glb', model: 'models/objects/balon.glb',
-        answers: { tr: ['balon'], en: ['balloon'] },
+        answers: { tr: ['balon'], en: ['balloon'], de: ['ballon'] },
         get label() { return t('obj_balloon'); } },
     { id: 'tree', type: 'glb', model: 'models/objects/agac.glb',
-        answers: { tr: ['ağaç', 'agac'], en: ['tree'] },
+        answers: { tr: ['ağaç', 'agac'], en: ['tree'], de: ['baum'] },
         get label() { return t('obj_tree'); } },
     { id: 'fish', type: 'glb', model: 'models/objects/balik.glb',
-        answers: { tr: ['balık', 'balik'], en: ['fish'] },
+        answers: { tr: ['balık', 'balik'], en: ['fish'], de: ['fisch'] },
         get label() { return t('obj_fish'); } },
     { id: 'cup', type: 'glb', model: 'models/objects/bardak.glb',
-        answers: { tr: ['bardak'], en: ['cup', 'glass'] },
+        answers: { tr: ['bardak'], en: ['cup', 'glass'], de: ['tasse', 'becher', 'glas'] },
         get label() { return t('obj_cup'); } },
     { id: 'strawberry', type: 'glb', model: 'models/objects/cilek.glb',
-        answers: { tr: ['çilek', 'cilek'], en: ['strawberry'] },
+        answers: { tr: ['çilek', 'cilek'], en: ['strawberry'], de: ['erdbeere'] },
         get label() { return t('obj_strawberry'); } },
     { id: 'icecream', type: 'glb', model: 'models/objects/dondurma.glb',
-        answers: { tr: ['dondurma'], en: ['ice cream', 'icecream'] },
+        answers: { tr: ['dondurma'], en: ['ice cream', 'icecream'], de: ['eis'] },
         get label() { return t('obj_icecream'); } },
     { id: 'sun', type: 'glb', model: 'models/objects/gunes.glb',
-        answers: { tr: ['güneş', 'gunes'], en: ['sun'] },
+        answers: { tr: ['güneş', 'gunes'], en: ['sun'], de: ['sonne'] },
         get label() { return t('obj_sun'); } },
     { id: 'train', type: 'glb', model: 'models/objects/tren.glb',
-        answers: { tr: ['tren'], en: ['train'] },
+        answers: { tr: ['tren'], en: ['train'], de: ['zug', 'eisenbahn'] },
         get label() { return t('obj_train'); } },
     { id: 'plane', type: 'glb', model: 'models/objects/ucak.glb',
-        answers: { tr: ['uçak', 'ucak'], en: ['plane', 'airplane'] },
+        answers: { tr: ['uçak', 'ucak'], en: ['plane', 'airplane'], de: ['flugzeug', 'flieger'] },
         get label() { return t('obj_plane'); } },
 ];
 
@@ -6319,7 +7334,7 @@ function _objFeedbackShow(correct, text) {
 }
 
 function _objNormalize(s) {
-    return String(s || '').toLocaleLowerCase(_lang === 'en' ? 'en' : 'tr').trim();
+    return String(s || '').toLocaleLowerCase(_lang).trim();
 }
 
 function _objCheckAnswer(raw) {
@@ -6441,7 +7456,7 @@ async function renderObjResultsSummary() {
     const acc = items + errors > 0 ? Math.round((items / (items + errors)) * 100) : 100;
     const perfect = list.filter(r => !r.errors).length;
     const last = new Date(list[0].date).toLocaleDateString(
-        _lang === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'short' });
+        langLocale(), { day: 'numeric', month: 'short' });
     const line = t('obj_summary_line')
         .replace('{plays}', plays).replace('{acc}', acc).replace('{perfect}', perfect);
     el.innerHTML = `<div class="report-summary-row">
@@ -6485,7 +7500,7 @@ function _recognizeSpeechOnceIos(native, timing) {
             });
         } catch (_) {}
         native.start({
-            language: _lang === 'en' ? 'en-US' : 'tr-TR',
+            language: langLocale(),
             partialResults: true, popup: false
         }).then((res) => {
             if (res && Array.isArray(res.matches) && res.matches[0]) {
@@ -6527,7 +7542,7 @@ async function _recognizeSpeechOnce(timing) {
             // Android: stop() dinlemeyi bitirir, start() o ana kadar duyulanla döner
             _speechStopper = () => { try { native.stop().catch(() => {}); } catch (_) {} };
             const res = await native.start({
-                language: _lang === 'en' ? 'en-US' : 'tr-TR',
+                language: langLocale(),
                 maxResults: 1, partialResults: false, popup: false
             });
             return (res && Array.isArray(res.matches) && res.matches[0]) ? res.matches[0].trim() : '';
@@ -6540,7 +7555,7 @@ async function _recognizeSpeechOnce(timing) {
 
     return new Promise((resolve) => {
         const recognition = new SpeechRecognition();
-        recognition.lang = _lang === 'en' ? 'en-US' : 'tr-TR';
+        recognition.lang = langLocale();
         recognition.maxAlternatives = 1;
         // Masaüstü Chrome: sürekli dinler, sessizliği biz sayarız. Safari'de ve Android
         // tarayıcısında sürekli mod güvenilir değil (sonuçları tekrarlıyor), orada tarayıcı karar verir.
@@ -6922,7 +7937,7 @@ async function continueAsGuest() {
         _authToken = 'demo_' + Date.now();
         track('guest_start', 'local');
     }
-    _authUser = { username: 'guest', displayName: _lang === 'en' ? 'Guest' : 'Misafir' };
+    _authUser = { username: 'guest', displayName: pickLang('Misafir', 'Guest', 'Gast') };
     await DB.initEncryption(_authToken).catch(() => {});
     await continueAuthenticatedEntry();
 }
@@ -7671,7 +8686,7 @@ async function authLogout() {
 
 function openKvkkModal(e) {
     if (e) e.preventDefault();
-    const isTr = _lang !== 'en';
+    const isTr = _lang === 'tr';
     document.getElementById('kvkkModalTitle').textContent = isTr
         ? 'Gizlilik ve KVKK Bilgilendirmesi'
         : 'Privacy & Data Protection';
@@ -7877,7 +8892,7 @@ function updateA11yAccountSection() {
         if (userEl) {
             const syncAt = DB.lastSyncAt ? DB.lastSyncAt() : null;
             const syncText = syncAt
-                ? t('sync_last').replace('{time}', new Date(syncAt).toLocaleTimeString(_lang === 'en' ? 'en-US' : 'tr-TR', { hour: '2-digit', minute: '2-digit' }))
+                ? t('sync_last').replace('{time}', new Date(syncAt).toLocaleTimeString(langLocale(), { hour: '2-digit', minute: '2-digit' }))
                 : t('sync_never');
             userEl.textContent = '@' + _authUser.username + ' • ' + syncText;
         }
@@ -7897,7 +8912,7 @@ updateA11yAccountSection = function updateA11yAccountSection() {
         if (userEl) {
             const syncAt = DB.lastSyncAt ? DB.lastSyncAt() : null;
             const syncText = syncAt
-                ? t('sync_last').replace('{time}', new Date(syncAt).toLocaleTimeString(_lang === 'en' ? 'en-US' : 'tr-TR', { hour: '2-digit', minute: '2-digit' }))
+                ? t('sync_last').replace('{time}', new Date(syncAt).toLocaleTimeString(langLocale(), { hour: '2-digit', minute: '2-digit' }))
                 : t('sync_never');
             const emailText = _authUser.email || t('email_missing_label');
             const verifyText = _authUser.email
@@ -8048,8 +9063,8 @@ async function renderLoginStudents(students) {
     }
 
     if (subtitleEl) subtitleEl.textContent = student
-        ? (_lang === 'en' ? 'Update your student information' : 'Öğrenci bilgilerini güncelle')
-        : (_lang === 'en' ? 'Create your student profile to continue' : 'Devam etmek için öğrenci profilini oluştur');
+        ? pickLang('Öğrenci bilgilerini güncelle', 'Update your student information', 'Angaben zum Kind aktualisieren')
+        : pickLang('Devam etmek için öğrenci profilini oluştur', 'Create your student profile to continue', 'Legen Sie das Profil des Kindes an, um fortzufahren');
     if (saveBtn) saveBtn.textContent = student ? t('save') : t('setup_create_btn');
     if (backBtn) backBtn.style.display = student ? '' : 'none';
     if (statusEl) statusEl.textContent = '';
@@ -8349,7 +9364,7 @@ function _renderAzTrend(history) {
     const x = i => PAD.left + (points.length === 1 ? iw / 2 : (i / (points.length - 1)) * iw);
     const y = pct => PAD.top + (1 - pct / 100) * ih;
 
-    const locale = _lang === 'en' ? 'en-US' : 'tr-TR';
+    const locale = langLocale();
     const fmtDate = dk => new Date(dk + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'short' });
 
     const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(p.pct).toFixed(1)}`).join(' ');
@@ -8448,7 +9463,7 @@ function _renderAzIdentityCard(profile) {
     }
 
     if (metaEl) {
-        const now = new Date().toLocaleDateString(_lang === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+        const now = new Date().toLocaleDateString(langLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
         metaEl.textContent = `${t('analysis_date_label')} ${now}`;
     }
 }
@@ -8490,8 +9505,8 @@ function _renderAzMetrics(history) {
         } else if (indPct === null) {
             insightEl.textContent = t('analysis_collecting').replace('{n}', history.length);
         } else {
-            const name = activeStudentName || (_lang === 'en' ? 'Student' : 'Öğrenci');
-            if (_lang === 'en') {
+            const name = activeStudentName || t('student_fallback');
+            if (_lang !== 'tr') {
                 insightEl.textContent = t('analysis_summary')
                     .replace('{name}', name).replace('{n}', history.length).replace('{ind}', indPct)
                     .replace('{rep}', repPct ? t('analysis_summary_rep').replace('{pct}', repPct) : '')
@@ -8533,7 +9548,7 @@ async function generateBepReport() {
         egit: t('bep_cat_egit'),
         destekli: t('bep_cat_destekli')
     };
-    const conditionBehaviors = _lang === 'en' ? {
+    const conditionBehaviors = _lang !== 'tr' ? {
         ekolali: 'verbal repetition patterns observed',
         stereotipik: 'repetitive movement patterns observed',
         dehb: 'difficulty with attention span and impulse control observed',
@@ -8559,7 +9574,7 @@ async function generateBepReport() {
         metrics: window._azMetrics || {},
         hardest: needs && needs.rows.length > 1 ? needs.hardest.label : '',
         easiest: needs && needs.rows.length > 1 ? needs.easiest.label : ''
-    }, _lang, _firstName());
+    }, contentLang(), _firstName());
     textEl.value = t('bep_disclaimer_full') + '\n\n' + rawText;
     output.style.display = 'flex';
     output.scrollIntoView({ behavior: 'smooth', block: 'start' });

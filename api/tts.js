@@ -42,6 +42,9 @@ export default async function handler(req, res) {
     const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
     // Türkçe: EMA Lightning (sunucuda, onnxruntime-web WASM). İngilizce: Piper.
+    if (lang && lang !== 'tr' && lang !== 'en') {
+        return res.status(400).json({ error: 'LANG_UNSUPPORTED' });
+    }
     if (lang !== 'en') {
         try {
             const speed = Math.min(1.5, Math.max(0.5, Number(req.body.speed) || config.ema.speed || 1));

@@ -357,6 +357,179 @@
     },
   ];
 
+  const ALL_BOARDS_DE = [
+    {
+      key: 'core', label: 'Kernwörter', visual: { type: 'emoji', value: '⭐' },
+      cards: [
+        { key: 'core_yes', label: 'Ja', spoken: 'Ja', visual: { type: 'emoji', value: '✅' }, isCore: true },
+        { key: 'core_no', label: 'Nein', spoken: 'Nein', visual: { type: 'emoji', value: '❌' }, isCore: true },
+        { key: 'core_want', label: 'Ich will', spoken: 'Ich möchte', visual: { type: 'emoji', value: '🤲' }, isCore: true },
+        { key: 'core_more', label: 'Mehr', spoken: 'Ich möchte mehr', visual: { type: 'emoji', value: '➕' }, isCore: true },
+        { key: 'core_stop', label: 'Stopp', spoken: 'Stopp', visual: { type: 'emoji', value: '✋' }, isCore: true },
+        { key: 'core_done', label: 'Fertig', spoken: 'Fertig', visual: { type: 'emoji', value: '🏁' }, isCore: true },
+        { key: 'core_help', label: 'Hilfe', spoken: 'Ich brauche Hilfe', visual: { type: 'emoji', value: '🆘' }, isCore: true },
+        { key: 'core_give', label: 'Geben', spoken: 'Gib mir das', visual: { type: 'emoji', value: '🤝' }, isCore: true },
+        { key: 'core_i', label: 'Ich', spoken: 'Ich', visual: { type: 'emoji', value: '🙋' }, isCore: true },
+        { key: 'core_you', label: 'Du', spoken: 'Du', visual: { type: 'emoji', value: '👉' }, isCore: true },
+        { key: 'core_love', label: 'Lieb haben', spoken: 'Ich hab dich lieb', visual: { type: 'emoji', value: '❤️' }, isCore: true },
+        { key: 'core_go', label: 'Gehen', spoken: 'Gehen', visual: { type: 'emoji', value: '🚶' }, isCore: true },
+      ],
+    },
+    {
+      key: 'emotions', label: 'Gefühle', visual: { type: 'emoji', value: '😊' },
+      cards: [
+        { key: 'emo_happy', label: 'Froh', spoken: 'Ich bin froh', visual: { type: 'emoji', value: '😊' } },
+        { key: 'emo_sad', label: 'Traurig', spoken: 'Ich bin traurig', visual: { type: 'emoji', value: '😢' } },
+        { key: 'emo_angry', label: 'Wütend', spoken: 'Ich bin wütend', visual: { type: 'emoji', value: '😡' } },
+        { key: 'emo_scared', label: 'Angst', spoken: 'Ich habe Angst', visual: { type: 'emoji', value: '😨' } },
+        { key: 'emo_tired', label: 'Müde', spoken: 'Ich bin müde', visual: { type: 'emoji', value: '😴' } },
+        { key: 'emo_sick', label: 'Krank', spoken: 'Ich bin krank', visual: { type: 'emoji', value: '🤒' } },
+        { key: 'emo_excited', label: 'Aufgeregt', spoken: 'Ich bin aufgeregt', visual: { type: 'emoji', value: '🤩' } },
+        { key: 'emo_surprised', label: 'Überrascht', spoken: 'Ich bin überrascht', visual: { type: 'emoji', value: '😲' } },
+        { key: 'emo_bored', label: 'Langweilig', spoken: 'Mir ist langweilig', visual: { type: 'emoji', value: '😑' } },
+        { key: 'emo_shy', label: 'Schüchtern', spoken: 'Ich bin schüchtern', visual: { type: 'emoji', value: '😳' } },
+        { key: 'emo_nauseous', label: 'Übel', spoken: 'Mir ist übel', visual: { type: 'emoji', value: '🤢' } },
+        { key: 'emo_whatever', label: 'Egal', spoken: 'Das ist mir egal', visual: { type: 'emoji', value: '😐' } },
+      ],
+    },
+    {
+      key: 'needs', label: 'Bedürfnisse', visual: { type: 'emoji', value: '🙋' },
+      cards: [
+        { key: 'need_water', label: 'Wasser', spoken: 'Ich möchte Wasser', visual: { type: 'emoji', value: '🚰' } },
+        { key: 'need_hungry', label: 'Hunger', spoken: 'Ich habe Hunger', visual: { type: 'emoji', value: '🍎' } },
+        { key: 'need_toilet', label: 'Toilette', spoken: 'Ich muss auf die Toilette', visual: { type: 'emoji', value: '🚽' } },
+        { key: 'need_sleep', label: 'Schlafen', spoken: 'Ich möchte schlafen', visual: { type: 'emoji', value: '😴' } },
+        { key: 'need_play', label: 'Spielen', spoken: 'Ich möchte spielen', visual: { type: 'emoji', value: '🎮' } },
+        { key: 'need_hug', label: 'Umarmen', spoken: 'Ich möchte eine Umarmung', visual: { type: 'emoji', value: '🤗' } },
+        { key: 'need_cold', label: 'Kalt', spoken: 'Mir ist kalt', visual: { type: 'emoji', value: '🥶' } },
+        { key: 'need_hot', label: 'Heiß', spoken: 'Mir ist zu warm', visual: { type: 'emoji', value: '🥵' } },
+        { key: 'need_pain', label: 'Weh', spoken: 'Mir tut etwas weh', visual: { type: 'emoji', value: '🤕' } },
+        { key: 'need_rest', label: 'Pause', spoken: 'Ich möchte eine Pause', visual: { type: 'emoji', value: '🛋️' } },
+        { key: 'need_music', label: 'Musik', spoken: 'Ich möchte Musik hören', visual: { type: 'emoji', value: '🎵' } },
+        { key: 'need_phone', label: 'Handy', spoken: 'Ich möchte das Handy', visual: { type: 'emoji', value: '📱' } },
+      ],
+    },
+    {
+      key: 'foods', label: 'Essen', visual: { type: 'emoji', value: '🍽️' },
+      cards: [
+        { key: 'food_bread', label: 'Brot', spoken: 'Ich möchte Brot', visual: { type: 'emoji', value: '🍞' } },
+        { key: 'food_fruit', label: 'Obst', spoken: 'Ich möchte Obst', visual: { type: 'emoji', value: '🍎' } },
+        { key: 'food_vegetable', label: 'Gemüse', spoken: 'Ich möchte Gemüse', visual: { type: 'emoji', value: '🥦' } },
+        { key: 'food_meat', label: 'Fleisch', spoken: 'Ich möchte Fleisch essen', visual: { type: 'emoji', value: '🍖' } },
+        { key: 'food_pasta', label: 'Nudeln', spoken: 'Ich möchte Nudeln', visual: { type: 'emoji', value: '🍝' } },
+        { key: 'food_rice', label: 'Reis', spoken: 'Ich möchte Reis', visual: { type: 'emoji', value: '🍚' } },
+        { key: 'food_soup', label: 'Suppe', spoken: 'Ich möchte Suppe', visual: { type: 'emoji', value: '🍲' } },
+        { key: 'food_milk', label: 'Milch', spoken: 'Ich möchte Milch trinken', visual: { type: 'emoji', value: '🥛' } },
+        { key: 'food_juice', label: 'Saft', spoken: 'Ich möchte Saft trinken', visual: { type: 'emoji', value: '🧃' } },
+        { key: 'food_biscuit', label: 'Keks', spoken: 'Ich möchte einen Keks', visual: { type: 'emoji', value: '🍪' } },
+        { key: 'food_chocolate', label: 'Schokolade', spoken: 'Ich möchte Schokolade', visual: { type: 'emoji', value: '🍫' } },
+        { key: 'food_icecream', label: 'Eis', spoken: 'Ich möchte ein Eis', visual: { type: 'emoji', value: '🍦' } },
+      ],
+    },
+    {
+      key: 'activities', label: 'Aktivitäten', visual: { type: 'emoji', value: '🎯' },
+      cards: [
+        { key: 'act_read', label: 'Lesen', spoken: 'Ich möchte lesen', visual: { type: 'emoji', value: '📚' } },
+        { key: 'act_draw', label: 'Malen', spoken: 'Ich möchte malen', visual: { type: 'emoji', value: '✏️' } },
+        { key: 'act_color', label: 'Ausmalen', spoken: 'Ich möchte ausmalen', visual: { type: 'emoji', value: '🎨' } },
+        { key: 'act_puzzle', label: 'Puzzle', spoken: 'Ich möchte puzzeln', visual: { type: 'emoji', value: '🧩' } },
+        { key: 'act_video', label: 'Video', spoken: 'Ich möchte ein Video schauen', visual: { type: 'emoji', value: '📺' } },
+        { key: 'act_run', label: 'Rennen', spoken: 'Ich möchte rennen', visual: { type: 'emoji', value: '🏃' } },
+        { key: 'act_dance', label: 'Tanzen', spoken: 'Ich möchte tanzen', visual: { type: 'emoji', value: '💃' } },
+        { key: 'act_sing', label: 'Singen', spoken: 'Ich möchte singen', visual: { type: 'emoji', value: '🎤' } },
+        { key: 'act_swim', label: 'Schwimmen', spoken: 'Ich möchte schwimmen', visual: { type: 'emoji', value: '🏊' } },
+        { key: 'act_bike', label: 'Fahrrad', spoken: 'Ich möchte Fahrrad fahren', visual: { type: 'emoji', value: '🚴' } },
+        { key: 'act_swing', label: 'Schaukeln', spoken: 'Ich möchte schaukeln', visual: { type: 'emoji', value: '🛝' } },
+        { key: 'act_ball', label: 'Ballspielen', spoken: 'Ich möchte Ball spielen', visual: { type: 'emoji', value: '⚽' } },
+      ],
+    },
+    {
+      key: 'places', label: 'Orte', visual: { type: 'emoji', value: '📍' },
+      cards: [
+        { key: 'place_home', label: 'Zuhause', spoken: 'Ich möchte nach Hause', visual: { type: 'emoji', value: '🏠' } },
+        { key: 'place_school', label: 'Schule', spoken: 'Ich möchte in die Schule', visual: { type: 'emoji', value: '🏫' } },
+        { key: 'place_garden', label: 'Garten', spoken: 'Ich möchte in den Garten', visual: { type: 'emoji', value: '🌳' } },
+        { key: 'place_park', label: 'Park', spoken: 'Ich möchte in den Park', visual: { type: 'emoji', value: '🏞️' } },
+        { key: 'place_market', label: 'Laden', spoken: 'Ich möchte in den Laden', visual: { type: 'emoji', value: '🏪' } },
+        { key: 'place_car', label: 'Auto', spoken: 'Ich möchte ins Auto', visual: { type: 'emoji', value: '🚗' } },
+        { key: 'place_doctor', label: 'Arzt', spoken: 'Ich möchte zum Arzt', visual: { type: 'emoji', value: '🏥' } },
+        { key: 'place_bathroom', label: 'Bad', spoken: 'Ich möchte ins Bad', visual: { type: 'emoji', value: '🛁' } },
+        { key: 'place_room', label: 'Mein Zimmer', spoken: 'Ich möchte in mein Zimmer', visual: { type: 'emoji', value: '🛏️' } },
+        { key: 'place_kitchen', label: 'Küche', spoken: 'Ich möchte in die Küche', visual: { type: 'emoji', value: '🍳' } },
+        { key: 'place_playground', label: 'Spielplatz', spoken: 'Komm, wir gehen auf den Spielplatz', visual: { type: 'emoji', value: '🎡' } },
+        { key: 'place_library', label: 'Bücherei', spoken: 'Ich möchte in die Bücherei', visual: { type: 'emoji', value: '📖' } },
+      ],
+    },
+    {
+      key: 'family', label: 'Menschen', visual: { type: 'emoji', value: '👨‍👩‍👧' },
+      cards: [
+        { key: 'fam_mother', label: 'Mama', spoken: 'Mama', visual: { type: 'emoji', value: '👩' } },
+        { key: 'fam_father', label: 'Papa', spoken: 'Papa', visual: { type: 'emoji', value: '👨' } },
+        { key: 'fam_sibling', label: 'Geschwister', spoken: 'Geschwister', visual: { type: 'emoji', value: '👶' } },
+        { key: 'fam_sister', label: 'Schwester', spoken: 'Schwester', visual: { type: 'emoji', value: '👧' } },
+        { key: 'fam_brother', label: 'Bruder', spoken: 'Bruder', visual: { type: 'emoji', value: '👦' } },
+        { key: 'fam_grandma', label: 'Oma', spoken: 'Oma', visual: { type: 'emoji', value: '👵' } },
+        { key: 'fam_grandpa', label: 'Opa', spoken: 'Opa', visual: { type: 'emoji', value: '👴' } },
+        { key: 'fam_teacher', label: 'Lehrerin', spoken: 'Meine Lehrerin', visual: { type: 'emoji', value: '👩‍🏫' } },
+        { key: 'fam_friend', label: 'Freund', spoken: 'Mein Freund', visual: { type: 'emoji', value: '👫' } },
+        { key: 'fam_doctor', label: 'Arzt', spoken: 'Arzt', visual: { type: 'emoji', value: '👨‍⚕️' } },
+        { key: 'fam_me', label: 'Ich', spoken: 'Ich', visual: { type: 'emoji', value: '🙋' } },
+        { key: 'fam_everyone', label: 'Alle', spoken: 'Wir alle', visual: { type: 'emoji', value: '👨‍👩‍👧‍👦' } },
+      ],
+    },
+    {
+      key: 'animals', label: 'Tiere', visual: { type: 'emoji', value: '🐾' },
+      cards: [
+        { key: 'ani_cat', label: 'Katze', spoken: 'Katze', visual: { type: 'emoji', value: '🐱' } },
+        { key: 'ani_dog', label: 'Hund', spoken: 'Hund', visual: { type: 'emoji', value: '🐶' } },
+        { key: 'ani_bird', label: 'Vogel', spoken: 'Vogel', visual: { type: 'emoji', value: '🐦' } },
+        { key: 'ani_fish', label: 'Fisch', spoken: 'Fisch', visual: { type: 'emoji', value: '🐟' } },
+        { key: 'ani_rabbit', label: 'Hase', spoken: 'Hase', visual: { type: 'emoji', value: '🐰' } },
+        { key: 'ani_horse', label: 'Pferd', spoken: 'Pferd', visual: { type: 'emoji', value: '🐴' } },
+        { key: 'ani_cow', label: 'Kuh', spoken: 'Kuh', visual: { type: 'emoji', value: '🐄' } },
+        { key: 'ani_sheep', label: 'Schaf', spoken: 'Schaf', visual: { type: 'emoji', value: '🐑' } },
+        { key: 'ani_lion', label: 'Löwe', spoken: 'Löwe', visual: { type: 'emoji', value: '🦁' } },
+        { key: 'ani_elephant', label: 'Elefant', spoken: 'Elefant', visual: { type: 'emoji', value: '🐘' } },
+        { key: 'ani_monkey', label: 'Affe', spoken: 'Affe', visual: { type: 'emoji', value: '🐵' } },
+        { key: 'ani_butterfly', label: 'Schmetterling', spoken: 'Schmetterling', visual: { type: 'emoji', value: '🦋' } },
+      ],
+    },
+    {
+      key: 'colors', label: 'Farben', visual: { type: 'emoji', value: '🌈' },
+      cards: [
+        { key: 'col_red', label: 'Rot', spoken: 'Rot', visual: { type: 'emoji', value: '🔴' } },
+        { key: 'col_blue', label: 'Blau', spoken: 'Blau', visual: { type: 'emoji', value: '🔵' } },
+        { key: 'col_green', label: 'Grün', spoken: 'Grün', visual: { type: 'emoji', value: '🟢' } },
+        { key: 'col_yellow', label: 'Gelb', spoken: 'Gelb', visual: { type: 'emoji', value: '🟡' } },
+        { key: 'col_orange', label: 'Orange', spoken: 'Orange', visual: { type: 'emoji', value: '🟠' } },
+        { key: 'col_purple', label: 'Lila', spoken: 'Lila', visual: { type: 'emoji', value: '🟣' } },
+        { key: 'col_pink', label: 'Rosa', spoken: 'Rosa', visual: { type: 'emoji', value: '🩷' } },
+        { key: 'col_black', label: 'Schwarz', spoken: 'Schwarz', visual: { type: 'emoji', value: '⬛' } },
+        { key: 'col_white', label: 'Weiß', spoken: 'Weiß', visual: { type: 'emoji', value: '⬜' } },
+        { key: 'col_brown', label: 'Braun', spoken: 'Braun', visual: { type: 'emoji', value: '🟫' } },
+        { key: 'col_gray', label: 'Grau', spoken: 'Grau', visual: { type: 'emoji', value: '🩶' } },
+        { key: 'col_rainbow', label: 'Regenbogen', spoken: 'Regenbogenfarben', visual: { type: 'emoji', value: '🌈' } },
+      ],
+    },
+    {
+      key: 'body', label: 'Körper', visual: { type: 'emoji', value: '🫀' },
+      cards: [
+        { key: 'body_head', label: 'Kopf', spoken: 'Mein Kopf tut weh', visual: { type: 'emoji', value: '🤯' } },
+        { key: 'body_eye', label: 'Augen', spoken: 'Meine Augen', visual: { type: 'emoji', value: '👀' } },
+        { key: 'body_ear', label: 'Ohr', spoken: 'Mein Ohr', visual: { type: 'emoji', value: '👂' } },
+        { key: 'body_nose', label: 'Nase', spoken: 'Meine Nase', visual: { type: 'emoji', value: '👃' } },
+        { key: 'body_mouth', label: 'Mund', spoken: 'Mein Mund', visual: { type: 'emoji', value: '👄' } },
+        { key: 'body_hand', label: 'Hände', spoken: 'Meine Hände', visual: { type: 'emoji', value: '🖐️' } },
+        { key: 'body_foot', label: 'Füße', spoken: 'Meine Füße', visual: { type: 'emoji', value: '🦶' } },
+        { key: 'body_stomach', label: 'Bauch', spoken: 'Mein Bauch tut weh', visual: { type: 'emoji', value: '🤰' } },
+        { key: 'body_back', label: 'Rücken', spoken: 'Mein Rücken tut weh', visual: { type: 'emoji', value: '🪬' } },
+        { key: 'body_knee', label: 'Knie', spoken: 'Mein Knie', visual: { type: 'emoji', value: '🦵' } },
+        { key: 'body_hair', label: 'Haare', spoken: 'Meine Haare', visual: { type: 'emoji', value: '💇' } },
+        { key: 'body_tooth', label: 'Zahn', spoken: 'Mein Zahn tut weh', visual: { type: 'emoji', value: '🦷' } },
+      ],
+    },
+  ];
+
   function _activeLang() {
     try {
       return (typeof localStorage !== 'undefined' && localStorage.getItem('lms_lang')) ||
@@ -367,7 +540,9 @@
   }
 
   function getActiveBoards() {
-    return _activeLang() === 'en' ? ALL_BOARDS_EN : ALL_BOARDS_TR;
+    const lang = _activeLang();
+    if (lang === 'de') return ALL_BOARDS_DE;
+    return lang === 'en' ? ALL_BOARDS_EN : ALL_BOARDS_TR;
   }
 
   const AACData = {
