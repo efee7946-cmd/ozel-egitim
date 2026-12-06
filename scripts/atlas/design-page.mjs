@@ -53,7 +53,13 @@ export function renderDesignPage(data) {
     .dz-grid { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-4); }
     .dz-screen { margin: 0; }
     .dz-phone { position: relative; overflow: hidden; border-radius: 22px; border: 5px solid var(--color-ink); background: var(--color-ink); box-shadow: var(--shadow-sm); }
-    .dz-phone iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; background: #fff; pointer-events: none; }
+    .dz-phone iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; background: #fff; }
+    .dz-phone.is-picked { border-color: var(--color-danger); }
+    .dz-pick { margin-top: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-primary-soft); font-size: var(--fs-xs); color: var(--color-ink); line-height: 1.45; }
+    .dz-pick p { margin: 0 0 var(--space-1); }
+    .dz-pick code { font-family: ui-monospace, Consolas, monospace; font-weight: var(--fw-bold); word-break: break-all; }
+    .dz-pick .dz-btn { margin-top: var(--space-2); }
+    .dz-pick.is-hint { background: transparent; padding: 0; color: var(--color-muted); }
     .dz-screen figcaption { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--color-ink); margin-top: var(--space-2); }
     .dz-screen figcaption span { display: block; font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--color-muted); }
 </style>
@@ -63,9 +69,11 @@ export function renderDesignPage(data) {
     <aside class="dz-panel" aria-label="Tasarım sistemi">
         <div class="dz-panel-head">
             <h1>Tasarım sistemi</h1>
-            <p class="dz-help">Bir değeri değiştirin, bütün ekranlar aynı anda değişsin. Kaydedene kadar dosyalara bir şey yazılmaz. Kaydet, <code>style.css</code> ve <code>aac.css</code> içindeki <code>:root</code> değerlerini günceller; canlıya gönderilmez.</p>
+            <p class="dz-help">Bir değeri değiştirin, bütün ekranlar aynı anda değişsin. Kaydedene kadar dosyalara bir şey yazılmaz. Kaydet, <code>style.css</code> ve <code>aac.css</code> içindeki <code>:root</code> değerlerini günceller; canlıya gönderilmez. Bir ekrandaki öğeye tıklayınca yalnızca onun değişkenleri görünür.</p>
             <div class="dz-actions">
                 <button type="button" class="dz-btn is-primary" id="dzSave" disabled>Kaydet</button>
+                <button type="button" class="dz-btn" id="dzUndo" disabled title="Ctrl+Z">Geri al</button>
+                <button type="button" class="dz-btn" id="dzRedo" disabled title="Ctrl+Y">Yinele</button>
                 <button type="button" class="dz-btn" id="dzReset" disabled>Sıfırla</button>
                 <button type="button" class="dz-btn" id="dzCopy" disabled>Değişiklikleri kopyala</button>
             </div>
@@ -110,6 +118,8 @@ function applyAll() {
     var text = cssText();
     document.querySelectorAll('.dz-phone iframe').forEach(function (f) { applyTo(f, text); });
     var n = changedNames().length;
+    document.getElementById('dzUndo').disabled = !undoStack.length;
+    document.getElementById('dzRedo').disabled = !redoStack.length;
     document.getElementById('dzSave').disabled = !n;
     document.getElementById('dzReset').disabled = !n;
     document.getElementById('dzCopy').disabled = !n;
@@ -153,10 +163,141 @@ function tokenHtml(t) {
         '<div class="dz-row">' + contrastHtml(v) + '</div></div>';
 }
 
+// Seçim: ekrandaki bir öğeye tıklanınca o öğeye uyan CSS kurallarındaki var(--...) adları toplanır,
+// bu değişkenlerin kendi değerlerinde geçen değişkenler de eklenir. Öğenin kendi değişkeni yoksa
+// (ör. düğmenin içindeki yazı) onu saran öğeye çıkılır.
+var pick = null;
+var PICK_CSS = '[data-atlas-hover]{outline:3px dashed #e11d48!important;outline-offset:-3px!important}' +
+    '[data-atlas-pick]{outline:4px solid #e11d48!important;outline-offset:-4px!important}*{cursor:pointer!important}' +
+    'html,body{overscroll-behavior:auto!important}';
+
+function varsIn(text, out) {
+    var re = /var\\(\\s*(--[\\w-]+)/g, m;
+    while ((m = re.exec(text || ''))) out[m[1]] = 1;
+}
+function splitSelectors(text) {
+    var parts = [], depth = 0, start = 0;
+    for (var i = 0; i < text.length; i++) {
+        var c = text[i];
+        if (c === '(') depth++;
+        else if (c === ')') depth--;
+        else if (c === ',' && !depth) { parts.push(text.slice(start, i)); start = i + 1; }
+    }
+    parts.push(text.slice(start));
+    return parts;
+}
+function selectorFits(el, part) {
+    // :hover, :focus gibi durumlar ve ::before gibi parçalar da öğenin görünümüne aittir, onları sayarak eşleştir
+    var s = part.replace(/::?(before|after|placeholder|selection|marker|-webkit-[\\w-]+|-moz-[\\w-]+)/g, '')
+        .replace(/:(hover|focus-visible|focus-within|focus|active|visited|checked|disabled)/g, '').trim();
+    var last = s.split(/[\\s>+~]+/).pop();
+    if (!s || !last || last === '*' || /^:root/.test(last) || /^html/.test(last)) return false;
+    try { return el.matches(s); } catch (e) { return false; }
+}
+function collectRules(el, rules, win, out) {
+    for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.media && r.cssRules) { if (win.matchMedia(r.media.mediaText).matches) collectRules(el, r.cssRules, win, out); continue; }
+        if (r.conditionText !== undefined && r.cssRules) { collectRules(el, r.cssRules, win, out); continue; }
+        if (!r.selectorText || !r.style) continue;
+        if (splitSelectors(r.selectorText).some(function (p) { return selectorFits(el, p); })) varsIn(r.style.cssText, out);
+    }
+}
+function ownVars(el) {
+    var doc = el.ownerDocument, out = {};
+    [].forEach.call(doc.styleSheets, function (sheet) {
+        try { collectRules(el, sheet.cssRules, doc.defaultView, out); } catch (e) {}
+    });
+    varsIn(el.getAttribute('style'), out);
+    return expandVars(Object.keys(out));
+}
+function expandVars(names) {
+    var seen = {}, queue = names.slice();
+    while (queue.length) {
+        var n = queue.shift();
+        if (seen[n] || !(n in current)) continue;
+        seen[n] = 1;
+        var inner = {};
+        varsIn(current[n], inner);
+        queue = queue.concat(Object.keys(inner));
+    }
+    return Object.keys(seen);
+}
+function describe(el) {
+    var tag = el.tagName.toLowerCase();
+    var cls = [].slice.call(el.classList).slice(0, 2).map(function (c) { return '.' + c; }).join('');
+    var text = (el.textContent || '').replace(/\\s+/g, ' ').trim();
+    return { code: tag + (el.id ? '#' + el.id : '') + cls, text: text.length > 40 ? text.slice(0, 40) + '…' : text };
+}
+function clearMarks(attr) {
+    document.querySelectorAll('.dz-phone iframe').forEach(function (f) {
+        try { [].forEach.call(f.contentDocument.querySelectorAll('[' + attr + ']'), function (x) { x.removeAttribute(attr); }); } catch (e) {}
+    });
+}
+function choose(el, frame) {
+    // Yalnızca satır içi parçalardan (düğmedeki yazı, simge) yukarı çıkılır; kutu öğede durulur,
+    // yoksa sabit renkli bir yazıya tıklanınca bütün sayfanın değişkenleri gelirdi.
+    var target = el, names = ownVars(el), steps = 0;
+    var win = el.ownerDocument.defaultView;
+    var inline = function (x) { return x instanceof win.SVGElement || /^inline/.test(win.getComputedStyle(x).display) && !/^(BUTTON|INPUT|SELECT|TEXTAREA|IMG)$/.test(x.tagName); };
+    while (!names.length && steps < 3 && inline(target) && target.parentElement && target.parentElement !== el.ownerDocument.body) {
+        target = target.parentElement;
+        names = ownVars(target);
+        steps++;
+    }
+    if (!names.length) target = el;
+    var cs = win.getComputedStyle(target);
+    var fixed = [cs.color, cs.backgroundColor].filter(function (c) { return c && c !== 'rgba(0, 0, 0, 0)'; });
+    clearMarks('data-atlas-pick');
+    document.querySelectorAll('.dz-phone.is-picked').forEach(function (p) { p.classList.remove('is-picked'); });
+    target.setAttribute('data-atlas-pick', '');
+    frame.parentNode.classList.add('is-picked');
+    var d = describe(target);
+    pick = { names: names, code: d.code, text: d.text, screen: frame.title, fixed: fixed };
+    renderTokens();
+    document.getElementById('dzTokens').scrollTop = 0;
+}
+function clearPick() {
+    pick = null;
+    clearMarks('data-atlas-pick');
+    document.querySelectorAll('.dz-phone.is-picked').forEach(function (p) { p.classList.remove('is-picked'); });
+    renderTokens();
+}
+function bindFrame(frame) {
+    var doc;
+    try { doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.body || doc.__atlasBound) return;
+    doc.__atlasBound = true;
+    var style = doc.createElement('style');
+    style.textContent = PICK_CSS;
+    doc.head.appendChild(style);
+    doc.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.target.nodeType === 1) choose(e.target, frame);
+    }, true);
+    doc.addEventListener('mouseover', function (e) {
+        [].forEach.call(doc.querySelectorAll('[data-atlas-hover]'), function (x) { x.removeAttribute('data-atlas-hover'); });
+        if (e.target.nodeType === 1 && e.target !== doc.body && e.target !== doc.documentElement) e.target.setAttribute('data-atlas-hover', '');
+    });
+    doc.addEventListener('mouseleave', function () {
+        [].forEach.call(doc.querySelectorAll('[data-atlas-hover]'), function (x) { x.removeAttribute('data-atlas-hover'); });
+    });
+    doc.addEventListener('keydown', onKey);
+}
+
+function pickHtml() {
+    if (!pick) return '<div class="dz-pick is-hint">Bir ekrandaki öğeye tıklayın, burada yalnızca onun değişkenleri görünsün.</div>';
+    return '<div class="dz-pick"><p><b>Seçili:</b> <code>' + esc(pick.code) + '</code>' + (pick.text ? ' “' + esc(pick.text) + '”' : '') + ' · ' + esc(pick.screen) + '</p>' +
+        '<p>' + (pick.names.length ? pick.names.length + ' değişken kullanıyor.' : 'Bu öğe tasarım değişkeni kullanmıyor; renkleri CSS\\'te sabit yazılmış (' + esc(pick.fixed.join(', ')) + '). Panelden değiştirmek için önce değişkene bağlanması gerekir.') + '</p>' +
+        '<button type="button" class="dz-btn" id="dzShowAll">Tümünü göster</button></div>';
+}
+
 function renderTokens() {
     var host = document.getElementById('dzTokens');
     var sections = [];
     tokens.forEach(function (t) {
+        if (pick && pick.names.indexOf(t.name) < 0) return;
         var key = t.section || (t.file === 'aac.css' ? 'AAC panosu' : 'Diğer');
         var s = sections.filter(function (x) { return x.key === key; })[0];
         if (!s) { s = { key: key, items: [] }; sections.push(s); }
@@ -164,9 +305,11 @@ function renderTokens() {
     });
     var rank = function (s) { return /^Renk/.test(s.key) ? 0 : /^Eski/.test(s.key) ? 2 : 1; };
     sections = sections.map(function (s, i) { s.i = i; return s; }).sort(function (a, b) { return rank(a) - rank(b) || a.i - b.i; });
-    host.innerHTML = sections.map(function (s) {
+    host.innerHTML = pickHtml() + sections.map(function (s) {
         return '<section class="dz-section"><h2>' + esc(s.key) + '</h2>' + s.items.map(tokenHtml).join('') + '</section>';
     }).join('');
+    var all = document.getElementById('dzShowAll');
+    if (all) all.addEventListener('click', clearPick);
 }
 
 function refreshToken(name) {
@@ -199,21 +342,68 @@ document.addEventListener('input', function (e) {
     var t = e.target;
     var name = t.getAttribute && t.getAttribute('data-name');
     if (!name) return;
+    var before = current[name];
     if (t.classList.contains('dz-color')) {
         var i = +t.getAttribute('data-stop'), n = -1;
         current[name] = current[name].replace(HEX, function (m) { n++; return n === i ? t.value : m; });
     } else {
         current[name] = t.value.trim();
     }
+    if (current[name] === before) return;
+    var vals = {};
+    vals[name] = { b: before, a: current[name] };
+    pushStep(vals, name);
     refreshToken(name);
     applyAll();
 });
 
-document.getElementById('dzReset').addEventListener('click', function () {
-    tokens.forEach(function (t) { current[t.name] = original[t.name]; });
+// Geçmiş: her adım {değişken: {b: önceki, a: sonraki}}. Aynı değişkende art arda gelen değişiklikler
+// (renk seçicide sürükleme, yazarken her harf) tek adım sayılır; başka değişkene geçince ya da
+// 1,5 saniye ara verince yeni adım başlar.
+var undoStack = [], redoStack = [];
+function pushStep(vals, merge) {
+    var now = Date.now(), last = undoStack[undoStack.length - 1];
+    if (merge && last && last.merge === merge && now - last.t < 1500) {
+        last.vals[merge].a = vals[merge].a;
+        last.t = now;
+        if (last.vals[merge].a === last.vals[merge].b) undoStack.pop();
+    } else {
+        undoStack.push({ vals: vals, merge: merge, t: now });
+    }
+    redoStack = [];
+}
+function stepHistory(back) {
+    var from = back ? undoStack : redoStack, to = back ? redoStack : undoStack;
+    var step = from.pop();
+    if (!step) return;
+    step.merge = null;
+    var names = Object.keys(step.vals);
+    names.forEach(function (n) { current[n] = back ? step.vals[n].b : step.vals[n].a; });
+    to.push(step);
     renderTokens();
     applyAll();
-    setStatus('Değerler kayıtlı hallerine döndü', '');
+    setStatus((back ? 'Geri alındı: ' : 'Yinelendi: ') + (names.length > 3 ? names.length + ' değişken' : names.join(', ')), '');
+}
+document.getElementById('dzUndo').addEventListener('click', function () { stepHistory(true); });
+document.getElementById('dzRedo').addEventListener('click', function () { stepHistory(false); });
+function onKey(e) {
+    var k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'y')) {
+        e.preventDefault();
+        stepHistory(k === 'z' && !e.shiftKey);
+    } else if (k === 'escape' && pick) {
+        clearPick();
+    }
+}
+document.addEventListener('keydown', onKey);
+
+document.getElementById('dzReset').addEventListener('click', function () {
+    var vals = {};
+    changedNames().forEach(function (n) { vals[n] = { b: current[n], a: original[n] }; current[n] = original[n]; });
+    pushStep(vals, null);
+    renderTokens();
+    applyAll();
+    setStatus('Değerler kayıtlı hallerine döndü. Geri almak için Geri al.', '');
 });
 
 document.getElementById('dzCopy').addEventListener('click', function () {
@@ -285,8 +475,9 @@ function renderScreens() {
     host.innerHTML = html;
     var text = cssText();
     host.querySelectorAll('iframe').forEach(function (f) {
-        f.addEventListener('load', function () { applyTo(f, cssText()); });
+        f.addEventListener('load', function () { applyTo(f, cssText()); bindFrame(f); });
         applyTo(f, text);
+        bindFrame(f);
     });
 }
 
