@@ -200,16 +200,61 @@ function collectRules(el, rules, win, out) {
         if (r.media && r.cssRules) { if (win.matchMedia(r.media.mediaText).matches) collectRules(el, r.cssRules, win, out); continue; }
         if (r.conditionText !== undefined && r.cssRules) { collectRules(el, r.cssRules, win, out); continue; }
         if (!r.selectorText || !r.style) continue;
-        if (splitSelectors(r.selectorText).some(function (p) { return selectorFits(el, p); })) varsIn(r.style.cssText, out);
+        if (splitSelectors(r.selectorText).some(function (p) { return selectorFits(el, p); })) out.push(r.style.cssText);
     }
 }
-function ownVars(el) {
-    var doc = el.ownerDocument, out = {};
+function splitDecls(text) {
+    var out = [], depth = 0, quote = '', start = 0;
+    for (var i = 0; i <= text.length; i++) {
+        var c = text[i];
+        if (quote) { if (c === quote) quote = ''; continue; }
+        if (c === '"' || c === "'") quote = c;
+        else if (c === '(') depth++;
+        else if (c === ')') depth--;
+        else if ((c === ';' && !depth) || i === text.length) {
+            var part = text.slice(start, i), k = part.indexOf(':');
+            start = i + 1;
+            if (k > 0) out.push({ prop: part.slice(0, k).trim(), value: part.slice(k + 1).replace('!important', '').trim() });
+        }
+    }
+    return out;
+}
+function declsOf(el) {
+    var doc = el.ownerDocument, texts = [], list = [];
     [].forEach.call(doc.styleSheets, function (sheet) {
-        try { collectRules(el, sheet.cssRules, doc.defaultView, out); } catch (e) {}
+        try { collectRules(el, sheet.cssRules, doc.defaultView, texts); } catch (e) {}
     });
-    varsIn(el.getAttribute('style'), out);
-    return expandVars(Object.keys(out));
+    texts.push(el.getAttribute('style') || '');
+    texts.forEach(function (t) { list = list.concat(splitDecls(t)); });
+    return list;
+}
+function varsOf(decls) {
+    var out = {};
+    decls.forEach(function (d) { varsIn(d.value, out); });
+    return Object.keys(out);
+}
+function lastWins(decls, test) {
+    var vals = {}, order = [];
+    decls.forEach(function (d) { if (!test(d.prop)) return; if (!(d.prop in vals)) order.push(d.prop); vals[d.prop] = d.value; });
+    return order.map(function (p) { return { prop: p, value: vals[p] }; });
+}
+// Yazı rengi ve arka plan çoğu zaman öğenin kendisinden değil, dışındaki bir öğeden gelir; kaynağı bulunur
+function colorSource(el) {
+    for (var x = el; x && x.nodeType === 1; x = x.parentElement) {
+        var d = lastWins(declsOf(x), function (p) { return p === 'color'; });
+        if (d.length && !/^(inherit|currentcolor)$/i.test(d[0].value)) return { el: x, decls: d };
+    }
+    return null;
+}
+function bgSource(el) {
+    var win = el.ownerDocument.defaultView;
+    for (var x = el; x && x.nodeType === 1; x = x.parentElement) {
+        var cs = win.getComputedStyle(x);
+        if (cs.backgroundImage !== 'none' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+            return { el: x, decls: lastWins(declsOf(x), function (p) { return /^background/.test(p); }) };
+        }
+    }
+    return null;
 }
 function expandVars(names) {
     var seen = {}, queue = names.slice();
@@ -235,25 +280,30 @@ function clearMarks(attr) {
     });
 }
 function choose(el, frame) {
-    // Yalnızca satır içi parçalardan (düğmedeki yazı, simge) yukarı çıkılır; kutu öğede durulur,
-    // yoksa sabit renkli bir yazıya tıklanınca bütün sayfanın değişkenleri gelirdi.
-    var target = el, names = ownVars(el), steps = 0;
+    // Kendi değişkeni olmayan satır içi parçadan (düğmedeki yazı, simge) onu saran öğeye çıkılır
     var win = el.ownerDocument.defaultView;
     var inline = function (x) { return x instanceof win.SVGElement || /^inline/.test(win.getComputedStyle(x).display) && !/^(BUTTON|INPUT|SELECT|TEXTAREA|IMG)$/.test(x.tagName); };
-    while (!names.length && steps < 3 && inline(target) && target.parentElement && target.parentElement !== el.ownerDocument.body) {
+    var target = el, own = varsOf(declsOf(el)), steps = 0;
+    while (!own.length && steps < 3 && inline(target) && target.parentElement && target.parentElement !== el.ownerDocument.body) {
         target = target.parentElement;
-        names = ownVars(target);
+        own = varsOf(declsOf(target));
         steps++;
     }
-    if (!names.length) target = el;
-    var cs = win.getComputedStyle(target);
-    var fixed = [cs.color, cs.backgroundColor].filter(function (c) { return c && c !== 'rgba(0, 0, 0, 0)'; });
+    if (!own.length) target = el;
+    var sources = [], all = own.slice();
+    [['Yazı rengi', colorSource(target)], ['Arka plan', bgSource(target)]].forEach(function (x) {
+        if (!x[1]) return;
+        var vars = varsOf(x[1].decls);
+        all = all.concat(vars);
+        sources.push({ label: x[0], from: x[1].el === target ? '' : describe(x[1].el).code, vars: vars,
+            fixed: x[1].decls.map(function (d) { return d.value; }).join(' ') });
+    });
     clearMarks('data-atlas-pick');
     document.querySelectorAll('.dz-phone.is-picked').forEach(function (p) { p.classList.remove('is-picked'); });
     target.setAttribute('data-atlas-pick', '');
     frame.parentNode.classList.add('is-picked');
     var d = describe(target);
-    pick = { names: names, code: d.code, text: d.text, screen: frame.title, fixed: fixed };
+    pick = { names: expandVars(all), code: d.code, text: d.text, screen: frame.title, sources: sources };
     renderTokens();
     document.getElementById('dzTokens').scrollTop = 0;
 }
@@ -288,8 +338,14 @@ function bindFrame(frame) {
 
 function pickHtml() {
     if (!pick) return '<div class="dz-pick is-hint">Bir ekrandaki öğeye tıklayın, burada yalnızca onun değişkenleri görünsün.</div>';
-    return '<div class="dz-pick"><p><b>Seçili:</b> <code>' + esc(pick.code) + '</code>' + (pick.text ? ' “' + esc(pick.text) + '”' : '') + ' · ' + esc(pick.screen) + '</p>' +
-        '<p>' + (pick.names.length ? pick.names.length + ' değişken kullanıyor.' : 'Bu öğe tasarım değişkeni kullanmıyor; renkleri CSS\\'te sabit yazılmış (' + esc(pick.fixed.join(', ')) + '). Panelden değiştirmek için önce değişkene bağlanması gerekir.') + '</p>' +
+    var cut = function (v) { return v.length > 70 ? v.slice(0, 70) + '…' : v; };
+    var lines = pick.sources.map(function (s) {
+        return '<p><b>' + s.label + ':</b> ' + (s.from ? '<code>' + esc(s.from) + '</code> öğesinden, ' : '') +
+            (s.vars.length ? s.vars.map(function (v) { return '<code>' + esc(v) + '</code>'; }).join(', ') : 'sabit yazılmış <code>' + esc(cut(s.fixed || 'tarayıcı varsayılanı')) + '</code>') + '</p>';
+    }).join('');
+    return '<div class="dz-pick"><p><b>Seçili:</b> <code>' + esc(pick.code) + '</code>' + (pick.text ? ' “' + esc(pick.text) + '”' : '') + ' · ' + esc(pick.screen) + '</p>' + lines +
+        '<p>' + (pick.names.length ? pick.names.length + ' değişken aşağıda.' : 'Tasarım değişkeni yok.') +
+        (pick.sources.some(function (s) { return !s.vars.length; }) ? ' Sabit yazılmış renkler panelden değişmez; önce değişkene bağlanmaları gerekir.' : '') + '</p>' +
         '<button type="button" class="dz-btn" id="dzShowAll">Tümünü göster</button></div>';
 }
 
