@@ -6101,11 +6101,10 @@ button:active, .menu-tile:active {
     z-index: 1000;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), 0 1px 8px rgba(15, 23, 42, 0.04);
     transition: all 0.3s ease;
-    padding-bottom: 0;
+    padding: 0 4px;
 }
 
 .bottom-nav-item {
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -6114,14 +6113,17 @@ button:active, .menu-tile:active {
     border: none;
     background: none;
     cursor: pointer;
-    padding: 6px 4px;
+    /* Sekmeler eşit genişlikte; yazı tek satır kalır, sekmeler aynı boyda */
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 0;
     border-radius: 14px;
     color: #94a3b8;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     min-height: 48px;
-    margin: 4px;
+    margin: 4px 0;
 }
 
 @media (hover: hover) { .bottom-nav-item:hover {
@@ -6150,6 +6152,10 @@ button:active, .menu-tile:active {
     font-weight: 700;
     letter-spacing: 0.2px;
     line-height: 1;
+    white-space: nowrap;
+}
+@media (max-width: 359px) {
+    .bottom-nav-label { font-size: 0.58rem; letter-spacing: 0; }
 }
 
 .bottom-nav-item:active .bottom-nav-icon {
