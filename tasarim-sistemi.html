@@ -70,12 +70,12 @@
     <p>İlk adımda giriş, kayıt, öğrenci sihirbazı ve ana ekran, sonraki adımlarda konuşma ekranı, AAC panosu, konu haritası, nesne tanıma, mağaza ve analiz bu sisteme taşındı; bütün ekranlar artık bu değişkenleri kullanıyor. Giriş ekranı, ana ekranla aynı gökyüzü ve orman sahnesini kullanır.</p>
 
     <h2>Renk</h2>
-    <p>Ana renk mor. Beyaz yazıyla en az 4.5:1 kontrast verir. Ana düğmeler ve bağlantılar bu renktedir; aynı ekranda ikinci bir "ana" renk kullanılmaz.</p>
+    <p>Ana renk kırmızı. Beyaz yazıyla en az 4.5:1 kontrast verir. Ana düğmeler ve bağlantılar bu renktedir; aynı ekranda ikinci bir "ana" renk kullanılmaz.</p>
     <div class="ds-grid">
-        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary)">Aa</div><div class="ds-swatch-body"><b>--color-primary</b><br>#5548d9 · beyaz yazıyla 6.3:1<br>Ana düğme, bağlantı, seçili öğe</div></div>
-        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary-strong)">Aa</div><div class="ds-swatch-body"><b>--color-primary-strong</b><br>#4337b8<br>Üzerine gelme, basılı durum</div></div>
-        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary-soft);color:var(--color-ink)">Aa</div><div class="ds-swatch-body"><b>--color-primary-soft</b><br>#efedff<br>Seçili kart zemini, vurgu kutusu</div></div>
-        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--grad-primary)">Aa</div><div class="ds-swatch-body"><b>--grad-primary</b><br>--color-primary → --color-primary-end (#7048c8)<br>Ana düğme, giriş ekranı zemini. Ana renk değişince geçiş de değişir.</div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary)">Aa</div><div class="ds-swatch-body"><b>--color-primary</b><br>#d3091d · beyaz yazıyla 5.5:1<br>Ana düğme, bağlantı, seçili öğe</div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary-strong)">Aa</div><div class="ds-swatch-body"><b>--color-primary-strong</b><br>#a30716<br>Üzerine gelme, basılı durum</div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary-soft);color:var(--color-ink)">Aa</div><div class="ds-swatch-body"><b>--color-primary-soft</b><br>#fdecee<br>Seçili kart zemini, vurgu kutusu</div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--grad-primary)">Aa</div><div class="ds-swatch-body"><b>--grad-primary</b><br>--color-primary → --color-primary-end (#bb112b)<br>Ana düğme, giriş ekranı zemini. Ana renk değişince geçiş de değişir.</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-ink)">Aa</div><div class="ds-swatch-body"><b>--color-ink</b><br>#1d2746 · beyaz üzerinde 14.6:1<br>Başlık ve gövde metni</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-muted)">Aa</div><div class="ds-swatch-body"><b>--color-muted</b><br>#56657d · beyaz üzerinde 5.9:1<br>Yardımcı metin, alt başlık</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-surface-2);color:var(--color-ink)">Aa</div><div class="ds-swatch-body"><b>--color-surface-2</b><br>#f2f4fa<br>Sekme zemini, pasif alan</div></div>
@@ -188,7 +188,7 @@
     </div>
 
     <h3 style="margin-top:var(--space-6)">Konuşma ekranı</h3>
-    <p>Soru koyu yazıyla, açık mor çerçevede durur. Mikrofon ekranın en büyük düğmesidir: boşta konuşma mavisi (<code>--tile-speech</code>), dinlerken kırmızı (<code>--color-danger</code>) ve nabız atar, soru okunurken gri ve soluktur. Cevaptan sonra "sonraki" düğmesi sarı nabızla (<code>.pulse-anim</code>) hatırlatır. Simgeli düğmelerin hepsinde <code>aria-label</code> vardır. Soruyu yeniden dinletmenin tek yolu soru çubuğunun yanındaki hoparlördür; aynı işi yapan ikinci bir düğme eklenmez.</p>
+    <p>Soru koyu yazıyla, açık ana renk çerçevede durur. Mikrofon ekranın en büyük düğmesidir: boşta konuşma mavisi (<code>--tile-speech</code>), dinlerken kırmızı (<code>--color-danger</code>) ve nabız atar, soru okunurken gri ve soluktur. Cevaptan sonra "sonraki" düğmesi sarı nabızla (<code>.pulse-anim</code>) hatırlatır. Simgeli düğmelerin hepsinde <code>aria-label</code> vardır. Soruyu yeniden dinletmenin tek yolu soru çubuğunun yanındaki hoparlördür; aynı işi yapan ikinci bir düğme eklenmez.</p>
     <div class="ds-flex">
         <div class="ds-box ds-demo" style="flex:1 1 340px">
             <p><b>Soru çubuğu</b> · <code>.question-bar-wrap</code>, <code>.question-bar</code>, <code>.btn-reread</code></p>

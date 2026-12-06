@@ -38,11 +38,11 @@
     --lh-tight: 1.25;
     --lh-body: 1.5;
 
-    /* ---- Renk: marka (mor). Beyaz yazıyla en az 4.5:1 ---- */
-    --color-primary: #5548d9;        /* 6.3:1 beyaz üzerinde */
-    --color-primary-strong: #4337b8; /* üzerine gelince, basılıyken */
-    --color-primary-soft: #efedff;   /* seçili zemin, vurgu kutusu */
-    --color-primary-end: #7048c8;    /* geçişin ikinci ucu */
+    /* ---- Renk: marka (kırmızı). Beyaz yazıyla en az 4.5:1 ---- */
+    --color-primary: #d3091d;        /* 5.5:1 beyaz üzerinde */
+    --color-primary-strong: #a30716; /* üzerine gelince, basılıyken, 8.1:1 */
+    --color-primary-soft: #fdecee;   /* seçili zemin, vurgu kutusu; ana renk bu zeminde 4.8:1 */
+    --color-primary-end: #bb112b;    /* geçişin ikinci ucu, 6.5:1 */
     --grad-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-end) 100%);
 
     /* ---- Renk: metin ve yüzey ---- */
@@ -57,7 +57,7 @@
     --color-danger: #c0392b;         /* hata, 5.4:1 */
     --color-success: #1d7a43;        /* başarı metni, 5.6:1 */
     --color-warning: #f7b520;        /* yıldız ve uyarı vurgusu (zemin olarak, yazı değil) */
-    --color-link: #5548d9;
+    --color-link: var(--color-primary);
 
     /* ---- Renk: etkinlik kutuları (beyaz yazıyla iki uçta da en az 4.5:1) ---- */
     --tile-speech:   linear-gradient(140deg, #2f5fe0 0%, #3a6cf0 100%);
@@ -1753,7 +1753,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     display: none;
 }
 
-/* Soru: çocuğun okuduğu ana metin; koyu yazı, açık mor çerçeve */
+/* Soru: çocuğun okuduğu ana metin; koyu yazı, açık ana renk çerçeve */
 .question-bar {
     margin: var(--space-3) 0; padding: var(--space-4) var(--space-5);
     background: var(--color-surface);
@@ -1773,7 +1773,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     border-radius: var(--radius-lg);
 }
 
-/* Konuşma balonları: YıldızCan solda açık mor, çocuk sağda beyaz */
+/* Konuşma balonları: YıldızCan solda açık ana renk, çocuk sağda beyaz */
 .bubble {
     padding: var(--space-3) var(--space-4);
     max-width: 85%; font-size: var(--fs-md); line-height: var(--lh-body);
@@ -3487,7 +3487,7 @@ video { width: 100%; height: 100%; object-fit: cover; }
     font-weight: var(--fw-heavy);
     color: var(--color-ink);
 }
-/* Kaçıncı nesne: açık zeminde koyu mor yazı */
+/* Kaçıncı nesne: açık zeminde koyu ana renk yazı */
 .object-progress-badge {
     background: var(--color-primary-soft);
     color: var(--color-primary);
@@ -7103,7 +7103,7 @@ body.has-bottom-nav #object-screen {
 
 /* ===================== KAYIT DAVETİ (misafir, yetişkine) ===================== */
 /* Seans sonu ekranında çocuğun kutlamasının altında durur; yetişkin içeriği:
-   ana mor vurgu, emoji yok. Katalog: tasarim-sistemi.html > Kayıt daveti */
+   ana renk vurgu, emoji yok. Katalog: tasarim-sistemi.html > Kayıt daveti */
 .guest-cta {
     position: relative;
     z-index: 1;
