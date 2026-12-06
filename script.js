@@ -5782,19 +5782,19 @@ function clearAacSentence() {
 // YILDIZ KOLEKSİYONU VE GİYİM MAĞAZASI (token ekonomisi)
 // =============================================
 const CLOTHING_ITEMS = [
-    { id: 'cap',        cat: 'hat',  emoji: '🧢',   cost: 10,  pos: 'top',    get label() { return t('acc_cap'); } },
-    { id: 'bowtie',     cat: 'neck', emoji: '🎀',   cost: 15,  pos: 'bottom', get label() { return t('acc_bowtie'); } },
-    { id: 'glasses',    cat: 'face', emoji: '👓',   cost: 20,  pos: 'mid',    get label() { return t('acc_glasses'); } },
-    { id: 'sunhat',     cat: 'hat',  emoji: '👒',   cost: 25,  pos: 'top',    get label() { return t('acc_sunhat'); } },
-    { id: 'scarf',      cat: 'neck', emoji: '🧣',   cost: 30,  pos: 'bottom', get label() { return t('acc_scarf'); } },
-    { id: 'sunglasses', cat: 'face', emoji: '🕶️',  cost: 35,  pos: 'mid',    get label() { return t('acc_sunglasses'); } },
-    { id: 'gradcap',    cat: 'hat',  emoji: '🎓',   cost: 45,  pos: 'top',    get label() { return t('acc_gradcap'); } },
-    { id: 'necklace',   cat: 'neck', emoji: '📿',   cost: 55,  pos: 'bottom', get label() { return t('acc_necklace'); } },
-    { id: 'tophat',     cat: 'hat',  emoji: '🎩',   cost: 70,  pos: 'top',    get label() { return t('acc_tophat'); } },
-    { id: 'medal',      cat: 'neck', emoji: '🏅',   cost: 90,  pos: 'bottom', get label() { return t('acc_medal'); } },
-    { id: 'mask',       cat: 'face', emoji: '🎭',   cost: 110, pos: 'mid',    get label() { return t('acc_mask'); } },
-    { id: 'helmet',     cat: 'hat',  emoji: '⛑️',  cost: 130, pos: 'top',    get label() { return t('acc_helmet'); } },
-    { id: 'crown',      cat: 'hat',  emoji: '👑',   cost: 200, pos: 'top',    get label() { return t('acc_crown'); } },
+    { id: 'cap',        cat: 'hat',  emoji: '🧢',   cost: 10,  get label() { return t('acc_cap'); } },
+    { id: 'bowtie',     cat: 'neck', emoji: '🎀',   cost: 15,  get label() { return t('acc_bowtie'); } },
+    { id: 'glasses',    cat: 'face', emoji: '👓',   cost: 20,  get label() { return t('acc_glasses'); } },
+    { id: 'sunhat',     cat: 'hat',  emoji: '👒',   cost: 25,  get label() { return t('acc_sunhat'); } },
+    { id: 'scarf',      cat: 'neck', emoji: '🧣',   cost: 30,  get label() { return t('acc_scarf'); } },
+    { id: 'sunglasses', cat: 'face', emoji: '🕶️',  cost: 35,  get label() { return t('acc_sunglasses'); } },
+    { id: 'gradcap',    cat: 'hat',  emoji: '🎓',   cost: 45,  get label() { return t('acc_gradcap'); } },
+    { id: 'necklace',   cat: 'neck', emoji: '📿',   cost: 55,  get label() { return t('acc_necklace'); } },
+    { id: 'tophat',     cat: 'hat',  emoji: '🎩',   cost: 70,  get label() { return t('acc_tophat'); } },
+    { id: 'medal',      cat: 'neck', emoji: '🏅',   cost: 90,  get label() { return t('acc_medal'); } },
+    { id: 'mask',       cat: 'face', emoji: '🎭',   cost: 110, get label() { return t('acc_mask'); } },
+    { id: 'helmet',     cat: 'hat',  emoji: '⛑️',  cost: 130, get label() { return t('acc_helmet'); } },
+    { id: 'crown',      cat: 'hat',  emoji: '👑',   cost: 200, get label() { return t('acc_crown'); } },
 ];
 const STORE_CATS = ['hat', 'face', 'neck'];
 
@@ -5829,7 +5829,6 @@ function updateStarBadge() {
     if (acc) {
         const a = CLOTHING_ITEMS.find(x => x.id === s.equipped);
         acc.textContent = a ? a.emoji : '';
-        acc.className = 'welcome-accessory' + (a ? ' acc-' + a.pos : '');
     }
 }
 
@@ -5872,7 +5871,6 @@ function _renderStoreMannequin() {
     if (itemEl) {
         const a = CLOTHING_ITEMS.find(x => x.id === s.equipped);
         itemEl.textContent = a ? a.emoji : '';
-        itemEl.className = 'store-mannequin-item' + (a ? ' acc-' + a.pos : '');
     }
 }
 
