@@ -5167,6 +5167,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     overflow-y: auto;
 }
 .auth-card {
+    position: relative;
     background: #fff;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
@@ -5941,24 +5942,35 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
 @media (hover: hover) { .aac-emoji-add-btn:hover { opacity: 0.88; } }
 
 /* =============================================
-   DİL TOGGLE BUTONU
+   DİL SEÇİCİ
    ============================================= */
-.lang-toggle-btn {
+/* Dil seçici: görünmez yerel <select> hap düğmenin üstünde durur; liste telefonun kendisidir. */
+.lang-select {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: var(--tap-min);
+    box-sizing: border-box;
+    padding: 0 10px 0 12px;
     background: rgba(255,255,255,0.92);
     border: 1.5px solid #e0e7ff;
-    border-radius: 20px;
-    padding: 6px 14px;
-    font-size: 0.8rem;
-    font-weight: 700;
+    border-radius: 999px;
     color: var(--color-primary);
-    cursor: pointer;
-    letter-spacing: 0.5px;
-    backdrop-filter: blur(8px);
-    transition: background 0.15s, transform 0.12s;
-    touch-action: manipulation;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px;
     flex-shrink: 0;
+    transition: background 0.15s;
 }
-@media (hover: hover) { .lang-toggle-btn:hover { background: #f0eeff; transform: scale(1.05); } }
+.lang-select .ui-icon { width: 18px; height: 18px; }
+.lang-select .lang-select-chevron { width: 14px; height: 14px; }
+.lang-select-input {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer;
+    font-size: 16px; /* iOS odakta yakınlaştırmasın */
+    -webkit-appearance: none; appearance: none;
+}
+.lang-select:focus-within { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+@media (hover: hover) { .lang-select:hover { background: #f0eeff; } }
+.lang-select--corner { position: absolute; top: 12px; right: 12px; }
+body.a11y-large-touch .lang-select { min-height: 56px; }
 
 
 /* =============================================

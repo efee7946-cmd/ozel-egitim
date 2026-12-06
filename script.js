@@ -189,7 +189,7 @@ const STRINGS = {
     press_back_again_exit: 'Çıkmak için tekrar geri tuşuna bas',
     a11y_delete: '🗑️ Hesabı Sil',
     a11y_privacy: 'Gizlilik Politikası & KVKK',
-    lang_toggle: 'EN',
+    lang_select_aria: 'Dil',
     score_label: 'puan',
     choose_student: 'Öğrenci seç veya ekle',
     add_new_student: '+ Yeni Öğrenci Ekle',
@@ -1185,7 +1185,7 @@ const STRINGS = {
     press_back_again_exit: 'Press back again to exit',
     a11y_delete: '🗑️ Delete Account',
     a11y_privacy: 'Privacy Policy & KVKK',
-    lang_toggle: 'TR',
+    lang_select_aria: 'Language',
     score_label: 'pts',
     choose_student: 'Select or add a student',
     add_new_student: '+ Add New Student',
@@ -2181,7 +2181,7 @@ const STRINGS = {
     press_back_again_exit: 'Zum Beenden noch einmal zurück drücken',
     a11y_delete: '🗑️ Konto löschen',
     a11y_privacy: 'Datenschutz',
-    lang_toggle: 'DE',
+    lang_select_aria: 'Sprache',
     score_label: 'Pkt.',
     choose_student: 'Kind auswählen oder hinzufügen',
     add_new_student: '+ Neues Kind hinzufügen',
@@ -3016,7 +3016,24 @@ function t(key) {
   return (STRINGS[_lang] && STRINGS[_lang][key]) || (_lang !== 'tr' && STRINGS.en[key]) || STRINGS.tr[key] || key;
 }
 
+// Dil seçicide görünen diller. Almanca tamamlanınca 'de' buraya eklenir.
+const PICKER_LANGS = ['tr', 'en'];
+const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
+
+function renderLangSelects() {
+  const langs = PICKER_LANGS.indexOf(_lang) === -1 ? PICKER_LANGS.concat(_lang) : PICKER_LANGS;
+  document.querySelectorAll('.lang-select').forEach(wrap => {
+    const sel = wrap.querySelector('select');
+    if (sel.options.length !== langs.length) {
+      sel.innerHTML = langs.map(l => '<option value="' + l + '" lang="' + l + '">' + LANG_NAMES[l] + '</option>').join('');
+    }
+    sel.value = _lang;
+    wrap.querySelector('.lang-select-code').textContent = _lang.toLocaleUpperCase('en');
+  });
+}
+
 function setLang(lang) {
+  if (SUPPORTED_LANGS.indexOf(lang) === -1) return;
   _lang = lang;
   localStorage.setItem('lms_lang', lang);
   applyLang();
@@ -3050,8 +3067,7 @@ function applyLang() {
     const input = btn.parentElement && btn.parentElement.querySelector('input');
     setPwToggleState(btn, !!input && input.type === 'text');
   });
-  const langBtn = document.getElementById('langToggleBtn');
-  if (langBtn) langBtn.textContent = t('lang_toggle');
+  renderLangSelects();
   document.title = t('app_name') + ' | ' + (t('therapy_title') || 'Speech Practice');
 }
 

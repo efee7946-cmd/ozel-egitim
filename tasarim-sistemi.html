@@ -46,6 +46,8 @@
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
     <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -439,8 +441,44 @@
         </div>
     </div>
 
+    <h3 style="margin-top:var(--space-6)">Dil seçici</h3>
+    <p><code>&lt;label class="lang-select"&gt;</code>: dünya simgesi, seçili dilin kodu (<code>.lang-select-code</code>) ve aşağı ok. Üstünde görünmez bir yerel <code>&lt;select&gt;</code> durur; dokununca telefonun kendi listesi açılır. Listedeki adlar o dilin kendi adıyla yazılır (Türkçe, English, Deutsch), çünkü dili bilmeyen biri kendi dilini arar. Seçenekleri <code>renderLangSelects()</code> doldurur; listede görünen diller <code>PICKER_LANGS</code>'ta tutulur, yarım çevrilmiş bir dil oraya eklenmez. Ekran okuyucu "Dil" ve seçili dili okur (<code>data-i18n-aria="lang_select_aria"</code>). Odak halkası <code>:focus-within</code> ile hapın çevresine çizilir.</p>
+    <div class="ds-flex">
+        <div class="ds-box ds-demo" style="flex:1 1 280px;background:var(--grad-primary, var(--color-primary))">
+            <p style="color:#fff"><b>Üst çubukta</b> · <code>.lang-select</code></p>
+        <label class="lang-select">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            <span class="lang-select-code" aria-hidden="true">TR</span>
+            <svg class="ui-icon lang-select-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <select class="lang-select-input" aria-label="Dil">
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            </select>
+        </label>
+        </div>
+        <div class="ds-box ds-demo" style="flex:1 1 280px;position:relative;min-height:120px">
+            <p><b>Giriş kartının köşesinde</b> · <code>.lang-select--corner</code></p>
+        <label class="lang-select lang-select--corner">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            <span class="lang-select-code" aria-hidden="true">DE</span>
+            <svg class="ui-icon lang-select-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <select class="lang-select-input" aria-label="Dil">
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            </select>
+        </label>
+        </div>
+    </div>
+    <ul>
+        <li><span class="ds-do">Yap:</span> Seçiciyi üst çubukta ve kayıt/giriş kartının sağ üst köşesinde kullan; başka yerde dil değiştirme yolu açma.</li>
+        <li><span class="ds-dont">Yapma:</span> Bayrak kullanma; bayrak ülkeyi gösterir, dili değil.</li>
+        <li><span class="ds-dont">Yapma:</span> Dil kodunu çevirme ya da dil adını arayüz diline göre yazma ("Almanca" değil "Deutsch").</li>
+    </ul>
+
     <h2>Simgeler</h2>
-    <p>Arayüz simgeleri tek tarzda çizgi SVG'lerdir (Lucide, ISC lisanslı; <code>vendor/icons/LICENSE.txt</code>). Her cihazda aynı görünürler. Rengi yazı renginden, boyutu yazı boyutundan alırlar: <code>&lt;svg class="ui-icon" aria-hidden="true"&gt;&lt;use href="#i-mic"/&gt;&lt;/svg&gt;</code>. Simgenin yanında yazı yoksa düğmeye <code>aria-label</code> verilir. Ad iki dilde okunsun diye ayrıca <code>data-i18n-aria="anahtar"</code> eklenir; dil değişince ad çeviri tablosundan yenilenir (AAC düğmeleri bu kuralla yazıldı).</p>
+    <p>Arayüz simgeleri tek tarzda çizgi SVG'lerdir (Lucide, ISC lisanslı; <code>vendor/icons/LICENSE.txt</code>). Her cihazda aynı görünürler. Rengi yazı renginden, boyutu yazı boyutundan alırlar: <code>&lt;svg class="ui-icon" aria-hidden="true"&gt;&lt;use href="#i-mic"/&gt;&lt;/svg&gt;</code>. Simgenin yanında yazı yoksa düğmeye <code>aria-label</code> verilir. Ad her dilde okunsun diye ayrıca <code>data-i18n-aria="anahtar"</code> eklenir; dil değişince ad çeviri tablosundan yenilenir (AAC düğmeleri bu kuralla yazıldı).</p>
     <p>Emoji yalnızca çocuğun gördüğü içerikte kalır: AAC kartları, avatar seçimi, kutlamalar.</p>
     <div class="ds-icons">
         <div class="ds-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-home"/></svg><b>i-home</b><span>Ana ekran</span></div>
@@ -467,6 +505,8 @@
         <div class="ds-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-printer"/></svg><b>i-printer</b><span>Yazdır</span></div>
         <div class="ds-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-file"/></svg><b>i-file</b><span>Rapor</span></div>
         <div class="ds-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-alert"/></svg><b>i-alert</b><span>Uyarı</span></div>
+        <div class="ds-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-globe"/></svg><b>i-globe</b><span>Dil</span></div>
+        <div class="ds-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><b>i-chevron-down</b><span>Açılır liste</span></div>
 </div>
 
     <h2>Kurallar</h2>
