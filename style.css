@@ -39,10 +39,10 @@
     --lh-body: 1.5;
 
     /* ---- Renk: marka (kırmızı). Beyaz yazıyla en az 4.5:1 ---- */
-    --color-primary: #d3091d;        /* 5.5:1 beyaz üzerinde */
+    --color-primary: #e90c22;        /* 4.6:1 beyaz üzerinde (sınırda) */
     --color-primary-strong: #a30716; /* üzerine gelince, basılıyken, 8.1:1 */
-    --color-primary-soft: #f5c6cc;   /* seçili zemin, vurgu kutusu; ana renk bu zeminde 4.8:1 */
-    --color-primary-end: #bb112b;    /* geçişin ikinci ucu, 6.5:1 */
+    --color-primary-soft: #fafafa;   /* seçili zemin, vurgu kutusu; beyaza çok yakın, ana renk bu zeminde 4.4:1 */
+    --color-primary-end: #a81515;    /* geçişin ikinci ucu, 7.5:1 */
     --grad-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-end) 100%);
 
     /* ---- Renk: metin ve yüzey ---- */
@@ -81,13 +81,13 @@
     --map-progress:  linear-gradient(90deg, #4ade80, #22c55e);
 
     /* ---- Renk: açılış ve karşılama ekranı ---- */
-    --welcome-bg-top:     #da070c;   /* zemin geçişinin üst ucu */
-    --welcome-bg-bottom:  #740202;   /* zemin geçişinin alt ucu */
+    --welcome-bg-top:     #b40e1b;   /* zemin geçişinin üst ucu */
+    --welcome-bg-bottom:  #7a1012;   /* zemin geçişinin alt ucu */
     --welcome-bg: linear-gradient(180deg, var(--welcome-bg-top) 0%, var(--welcome-bg-bottom) 100%);
     --welcome-title:      #fffaf0;   /* başlık ve uygulama adı (krem) */
     --welcome-text:       #ffffff;   /* açıklama, giriş bağlantısı, yıldızlar, yükleniyor halkası */
     --welcome-button-bg:  #fdeded;   /* Hemen Dene düğmesinin zemini */
-    --welcome-button-ink: #a20606;   /* Hemen Dene yazısı, beyazda 5.2:1 */
+    --welcome-button-ink: #0a0000;   /* Hemen Dene yazısı, düğme zemininde 18.3:1 */
 
     /* ---- Köşe ---- */
     --radius-sm: 10px;   /* küçük düğme, rozet, sekme */
