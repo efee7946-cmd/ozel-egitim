@@ -20,7 +20,7 @@ const STATIC_FILES = [
     'index.html', 'error.html', 'privacy.html', 'gizlilik.html',
     'destek.html', 'delete-account.html', 'tasarim-sistemi.html',
     'script.js', 'style.css', 'aac.css', 'aac-data.js', 'db-client.js', 'reply-engine.js', 'therapy-replies.js', 'report-text.js',
-    'sw.js', 'avatar.png',
+    'sw.js', 'avatar.png', 'og-image.jpg',
 ];
 const STATIC_DIRS = ['aac-assets', 'map-assets', 'models', 'store-assets', 'vendor'];
 
