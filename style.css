@@ -1799,7 +1799,22 @@ video { width: 100%; height: 100%; object-fit: cover; }
     align-items: center; justify-content: center;
     box-shadow: 0 8px 24px rgba(47, 95, 224, 0.35);
 }
-.btn-mic:disabled { background: var(--color-border); color: var(--color-muted); opacity: 0.7; box-shadow: none; cursor: not-allowed; }
+.btn-mic:disabled, .btn-mic.is-locked { background: var(--color-border); color: var(--color-muted); opacity: 0.7; box-shadow: none; cursor: not-allowed; }
+/* Kilitliyken basılınca kısa sallanma; açılınca bir kez atış ("sıra sende") */
+.btn-mic.mic-nudge { animation: mic-nudge 0.4s ease; }
+.btn-mic.mic-ready { animation: mic-ready 0.6s ease; }
+@keyframes mic-nudge {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+@keyframes mic-ready {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .btn-mic.mic-nudge, .btn-mic.mic-ready { animation: none; }
+}
 .listening { background: var(--color-danger) !important; }
 .btn-mic.listening {
     opacity: 1;

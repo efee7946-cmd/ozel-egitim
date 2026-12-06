@@ -189,7 +189,7 @@
     </div>
 
     <h3 style="margin-top:var(--space-6)">Konuşma ekranı</h3>
-    <p>Soru koyu yazıyla, açık ana renk çerçevede durur. Mikrofon ekranın en büyük düğmesidir: boşta konuşma mavisi (<code>--tile-speech</code>), dinlerken kırmızı (<code>--color-danger</code>) ve nabız atar, soru okunurken gri ve soluktur. Cevaptan sonra "sonraki" düğmesi sarı nabızla (<code>.pulse-anim</code>) hatırlatır. Simgeli düğmelerin hepsinde <code>aria-label</code> vardır. Soruyu yeniden dinletmenin tek yolu soru çubuğunun yanındaki hoparlördür; aynı işi yapan ikinci bir düğme eklenmez.</p>
+    <p>Soru koyu yazıyla, açık ana renk çerçevede durur. Mikrofon ekranın en büyük düğmesidir: boşta konuşma mavisi (<code>--tile-speech</code>), dinlerken kırmızı (<code>--color-danger</code>) ve nabız atar, soru okunurken gri ve soluktur. Konuşma ekranında mikrofon kilitliyken <code>disabled</code> değil <code>.is-locked</code> ve <code>aria-disabled="true"</code> taşır: çocuk basınca altındaki satır neden beklediğini söyler ("Önce soruyu dinle, sonra mikrofona bas.", "Ben konuşuyorum, bitince sıra sende.") ve düğme kısa sallanır (<code>.mic-nudge</code>). Kilit açılınca bir kez büyüyüp küçülür (<code>.mic-ready</code>). Hareket azaltma açıksa ikisi de oynamaz. Cevaptan sonra "sonraki" düğmesi sarı nabızla (<code>.pulse-anim</code>) hatırlatır. Simgeli düğmelerin hepsinde <code>aria-label</code> vardır. Soruyu yeniden dinletmenin tek yolu soru çubuğunun yanındaki hoparlördür; aynı işi yapan ikinci bir düğme eklenmez.</p>
     <div class="ds-flex">
         <div class="ds-box ds-demo" style="flex:1 1 340px">
             <p><b>Soru çubuğu</b> · <code>.question-bar-wrap</code>, <code>.question-bar</code>, <code>.btn-reread</code></p>
@@ -197,11 +197,11 @@
                 <div class="question-bar">Bugün nasılsın?</div>
                 <button type="button" class="btn-reread" aria-label="Soruyu tekrar dinle"><svg class="ui-icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
             </div>
-            <p style="margin-top:var(--space-4)"><b>Mikrofon ve sonraki</b> · <code>.btn-mic</code> (boşta, <code>.listening</code>, <code>:disabled</code>), <code>.btn-next</code> (normal, <code>.pulse-anim</code>)</p>
+            <p style="margin-top:var(--space-4)"><b>Mikrofon ve sonraki</b> · <code>.btn-mic</code> (boşta, <code>.listening</code>, <code>.is-locked</code>), <code>.btn-next</code> (normal, <code>.pulse-anim</code>)</p>
             <div class="btns" style="flex-wrap:wrap">
                 <button type="button" class="btn-mic" aria-label="Konuş"><svg class="ui-icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
                 <button type="button" class="btn-mic listening" aria-label="Dinliyor" style="animation:none"><svg class="ui-icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
-                <button type="button" class="btn-mic" aria-label="Konuş" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+                <button type="button" class="btn-mic is-locked" aria-label="Konuş" aria-disabled="true"><svg class="ui-icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
                 <button type="button" class="btn-next" aria-label="Sonraki soru"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 <button type="button" class="btn-next pulse-anim" aria-label="Sonraki soru" style="animation:none"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
             </div>

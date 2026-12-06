@@ -685,6 +685,9 @@ const STRINGS = {
     info_press_next: 'İleri butonuna basabilirsin! ➡️',
     info_listening: 'Seni dinliyorum... 🎙️',
     info_no_sound: 'Sesi duymadım, tekrar dene!',
+    mic_hint_wait: 'Önce soruyu dinle, sonra mikrofona bas.',
+    mic_hint_speaking: 'Ben konuşuyorum, bitince sıra sende.',
+    mic_hint_listening: 'Seni dinliyorum, konuşabilirsin.',
     info_repeat_please: 'Duyamadım, tekrar eder misin?',
     therapy_session_end: 'Seninle konuşmak harikaydı! Hadi şimdi yeni bir videoya bakalım!',
     city_open_area: '{label} alanını aç',
@@ -1668,6 +1671,9 @@ const STRINGS = {
     info_press_next: 'You can press the next button! ➡️',
     info_listening: "I'm listening... 🎙️",
     info_no_sound: "I didn't hear you, try again!",
+    mic_hint_wait: 'Listen to the question first, then press the microphone.',
+    mic_hint_speaking: "I'm talking, it's your turn next.",
+    mic_hint_listening: "I'm listening, go ahead.",
     info_repeat_please: "I couldn't hear that, can you say it again?",
     therapy_session_end: "It was great talking with you! Let's look at a new video now!",
     city_open_area: 'Open the {label} area',
@@ -2184,7 +2190,7 @@ function _installDebugTherapyGuards() {
         const infoEl = document.getElementById('info');
         const micBtn = document.getElementById('micBtn');
         const originalInfo = infoEl ? infoEl.innerText : '';
-        const originalMicDisabled = micBtn ? micBtn.disabled : null;
+        const originalMicDisabled = micBtn ? isMicLocked() : null;
         const originalDBGet = DB.get;
         const originalGetCurrentUserId = getCurrentUserId;
         const originalWarn = console.warn;
@@ -2223,10 +2229,10 @@ function _installDebugTherapyGuards() {
             await runCase('processTherapySpeech safe exit', async function() {
                 currentObj = null;
                 isWaiting = true;
-                if (micBtn) micBtn.disabled = true;
+                if (micBtn) setMicLocked(true);
                 await processTherapySpeech('debug answer', 'mic');
                 if (isWaiting !== false) throw new Error('isWaiting should reset to false');
-                if (micBtn && micBtn.disabled) throw new Error('mic button should be re-enabled');
+                if (micBtn && isMicLocked()) throw new Error('mic button should be re-enabled');
                 if (!warnCalls.some(call => String(call[0]).indexOf('processTherapySpeech: missing currentObj') === 0)) {
                     throw new Error('missing processTherapySpeech warning');
                 }
@@ -2266,7 +2272,7 @@ function _installDebugTherapyGuards() {
             isWaiting = originalIsWaiting;
             turnCount = originalTurnCount;
             if (infoEl) infoEl.innerText = originalInfo;
-            if (micBtn && originalMicDisabled !== null) micBtn.disabled = originalMicDisabled;
+            if (micBtn && originalMicDisabled !== null) setMicLocked(originalMicDisabled);
         }
 
         console.table(results);
@@ -4498,14 +4504,14 @@ async function submitTherapyAacAnswer() {
     const micBtn = document.getElementById('micBtn');
     // micBtn aktif = uygulama cevap bekliyor (isWaiting soru okununca true
     // kalir, "AI konusuyor" anlamina gelmez — kapi olarak kullanilamaz)
-    if (micBtn && micBtn.disabled) {
+    if (micBtn && isMicLocked()) {
         showToast(t('therapy_wait_turn'));
         return;
     }
     const text = aacSentenceText(_thAacSentence);
     document.getElementById('therapy-aac-modal').style.display = 'none';
     _thAacSentence = [];
-    if (micBtn) micBtn.disabled = true;
+    if (micBtn) setMicLocked(true);
     isWaiting = true;
     document.getElementById('info').innerText = '🗂️ ' + text;
     await processTherapySpeech(text, 'card');
@@ -4636,7 +4642,7 @@ function computeMapSessionStars() {
 
 function showTherapySessionComplete() {
     clearTimeout(idleTimer);
-    document.getElementById('micBtn').disabled = true;
+    setMicLocked(true);
     document.getElementById('nextBtn').classList.remove('pulse-anim');
     document.querySelectorAll('#therapyMainCard .therapy-session-ui').forEach(el => el.style.display = 'none');
     incrementDailyTask('therapy');
@@ -4956,7 +4962,7 @@ function startMapTopic(topicKey) {
 function resetIdleTimer() {
     clearTimeout(idleTimer);
     document.getElementById('nextBtn').classList.remove('pulse-anim');
-    if (document.getElementById('micBtn').disabled && turnCount >= 7) return;
+    if (isMicLocked() && turnCount >= 7) return;
     idleTimer = setTimeout(() => {
         document.getElementById('nextBtn').classList.add('pulse-anim');
         document.getElementById('info').innerText = t('info_next_question');
@@ -4981,7 +4987,7 @@ async function loadNext() {
     document.querySelectorAll('#therapyMainCard .therapy-session-ui').forEach(el => el.style.display = '');
     clearTimeout(idleTimer);
     document.getElementById('nextBtn').classList.remove('pulse-anim');
-    document.getElementById('micBtn').disabled = true;
+    setMicLocked(true);
     const _qBar = document.getElementById('qBar');
     _qBar.textContent = '';
     _qBar.classList.add('skeleton');
@@ -5057,7 +5063,7 @@ function startQuestion() {
     _qBarEl.innerText = currentObj.q;
     addMessage(currentObj.q, "ai");
     speak(currentObj.q, function() {
-        document.getElementById('micBtn').disabled = false;
+        setMicLocked(false);
         resetIdleTimer();
         document.getElementById('info').innerText = t('mic_prompt');
     });
@@ -5073,7 +5079,7 @@ async function processTherapySpeech(speech, source) {
             speechLength: speech.length,
             turnCount
         });
-        document.getElementById('micBtn').disabled = false;
+        setMicLocked(false);
         document.getElementById('info').innerText = t('info_next_question');
         isWaiting = false;
         isProcessingTherapySpeech = false;
@@ -5117,7 +5123,7 @@ async function processTherapySpeech(speech, source) {
     var pp = vEl.play();
     if (pp !== undefined) pp.catch(function() {});
     speak(aiRes, function() {
-        document.getElementById('micBtn').disabled = false;
+        setMicLocked(false);
         isWaiting = false;
         resetIdleTimer();
         document.getElementById('info').innerText = t('mic_prompt');
@@ -5221,18 +5227,57 @@ function _getNativeSpeech() {
     return null;
 }
 
+// Mikrofon kilitliyken de tıklamayı alır (disabled değil aria-disabled):
+// çocuk basınca neden beklediği söylenir ve düğme hafifçe sallanır.
+function setMicLocked(locked) {
+    const b = document.getElementById('micBtn');
+    if (!b) return;
+    const wasLocked = b.classList.contains('is-locked');
+    b.classList.toggle('is-locked', !!locked);
+    b.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    if (wasLocked && !locked) _replayClass(b, 'mic-ready');
+}
+
+function isMicLocked() {
+    const b = document.getElementById('micBtn');
+    return !b || b.classList.contains('is-locked');
+}
+
+function _replayClass(el, cls) {
+    el.classList.remove('mic-ready', 'mic-nudge');
+    void el.offsetWidth;
+    el.classList.add(cls);
+    el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
+}
+
+function _hasSpeechRecognition() {
+    return !!(_getNativeSpeech() || window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+function micLockedHint() {
+    const b = document.getElementById('micBtn');
+    let key;
+    if (b.classList.contains('listening')) key = 'mic_hint_listening';
+    else if (!_hasSpeechRecognition()) key = 'info_no_speech_support';
+    else if (therapySessionCompleted || (turnCount >= 7 && !isProcessingTherapySpeech)) key = 'info_press_next';
+    else if (isProcessingTherapySpeech) key = 'mic_hint_speaking';
+    else key = 'mic_hint_wait';
+    document.getElementById('info').innerText = t(key);
+    _replayClass(b, 'mic-nudge');
+}
+
 async function rec() {
+    if (isMicLocked()) { micLockedHint(); return; }
     clearTimeout(idleTimer);
     if (isProcessingTherapySpeech) return;
     const micBtn = document.getElementById('micBtn');
     const infoEl = document.getElementById('info');
-    if (micBtn.disabled) return;
-    if (!_getNativeSpeech() && !(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+    if (!_hasSpeechRecognition()) {
         infoEl.innerText = t('info_no_speech_support');
-        micBtn.disabled = true;
+        setMicLocked(true);
         return;
     }
-    micBtn.disabled = true;
+    setMicLocked(true);
     micBtn.classList.add('listening');
     infoEl.innerText = t('info_listening');
     let speech = '';
@@ -5245,7 +5290,7 @@ async function rec() {
         const cat = getCurrentTherapyCategory().label;
         sessionData.noResponseByCategory[cat] = (sessionData.noResponseByCategory[cat] || 0) + 1;
         infoEl.innerText = t('info_no_sound');
-        micBtn.disabled = false;
+        setMicLocked(false);
         return;
     }
     infoEl.innerText = '🎙️ ' + speech;
