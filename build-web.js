@@ -17,6 +17,7 @@ const files = [
     'db-client.js',
     'reply-engine.js',
     'therapy-replies.js',
+    'therapy-replies-de.js',
     'report-text.js',
     'avatar.png',
 ];

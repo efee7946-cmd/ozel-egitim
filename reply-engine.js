@@ -6,14 +6,16 @@
 (function (root) {
     'use strict';
 
-    const FOLD = { 'ı': 'i', 'ş': 's', 'ç': 'c', 'ğ': 'g', 'ö': 'o', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
+    const FOLD = { 'ı': 'i', 'ş': 's', 'ç': 'c', 'ğ': 'g', 'ö': 'o', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u', 'ä': 'a', 'ß': 'ss' };
+    const LANGS = ['tr', 'en', 'de'];
+    const normLang = lang => (LANGS.indexOf(lang) !== -1 ? lang : 'tr');
 
     function lower(s, lang) {
-        return String(s || '').toLocaleLowerCase(lang === 'en' ? 'en' : 'tr');
+        return String(s || '').toLocaleLowerCase(normLang(lang));
     }
 
     function fold(s) {
-        return s.replace(/[ıişçğöüâîû]/g, c => FOLD[c] || c);
+        return s.replace(/[ıişçğöüâîûäß]/g, c => FOLD[c] || c);
     }
 
     function tokenize(text, lang) {
@@ -159,7 +161,7 @@
 
     function capFirst(s, lang) {
         if (!s) return s;
-        return s.charAt(0).toLocaleUpperCase(lang === 'en' ? 'en' : 'tr') + s.slice(1);
+        return s.charAt(0).toLocaleUpperCase(normLang(lang)) + s.slice(1);
     }
 
     function pick(list, avoid, rnd) {
@@ -190,7 +192,7 @@
      * @returns {{ text: string, intent: string, used: string[] }}
      */
     function reply(data, opts) {
-        const lang = opts.lang === 'en' ? 'en' : 'tr';
+        const lang = normLang(opts.lang);
         const level = ['word', 'sentence', 'tell'].includes(opts.level) ? opts.level : 'sentence';
         const avoid = opts.avoid || [];
         const rnd = opts.rnd || Math.random;
@@ -276,7 +278,7 @@
     }
 
     function simplify(data, qid, lang) {
-        const qEntry = (data.q[qid] || {})[lang === 'en' ? 'en' : 'tr'];
+        const qEntry = (data.q[qid] || {})[normLang(lang)];
         return qEntry && qEntry.simple ? qEntry.simple : null;
     }
 

@@ -987,6 +987,17 @@ const STRINGS = {
     map_dream_qgoal5: 'Plan anlatma',
     map_dream_q6: 'En büyük hayalin ne? Bana anlatır mısın?',
     map_dream_qgoal6: 'Hayalini anlatma',
+    aria_help: 'Yardım',
+    aria_settings: 'Ayarlar',
+    aria_reread: 'Soruyu tekrar dinle',
+    aria_mic: 'Konuş',
+    aria_next_question: 'Sonraki soru',
+    aria_prev_month: 'Önceki ay',
+    aria_next_month: 'Sonraki ay',
+    aria_your_answer: 'Cevabın',
+    aria_simplify: 'Daha basit anlat',
+    aria_card_answer: 'AAC kartlarıyla yanıt ver',
+    email_ph: 'ornek@gmail.com',
   },
   en: {
     back_menu: '← Menu',
@@ -1972,6 +1983,17 @@ const STRINGS = {
     map_dream_qgoal5: 'Telling a plan',
     map_dream_q6: 'What is your biggest dream? Can you tell me?',
     map_dream_qgoal6: 'Describing a dream',
+    aria_help: 'Help',
+    aria_settings: 'Settings',
+    aria_reread: 'Listen to the question again',
+    aria_mic: 'Speak',
+    aria_next_question: 'Next question',
+    aria_prev_month: 'Previous month',
+    aria_next_month: 'Next month',
+    aria_your_answer: 'Your answer',
+    aria_simplify: 'Say it more simply',
+    aria_card_answer: 'Answer with AAC cards',
+    email_ph: 'example@gmail.com',
   },
   de: {
     back_menu: '← Menü',
@@ -2957,6 +2979,17 @@ const STRINGS = {
     map_dream_qgoal5: 'einen Plan erzählen',
     map_dream_q6: 'Was ist dein größter Traum? Erzählst du ihn mir?',
     map_dream_qgoal6: 'einen Traum beschreiben',
+    aria_help: 'Hilfe',
+    aria_settings: 'Einstellungen',
+    aria_reread: 'Frage noch einmal anhören',
+    aria_mic: 'Sprechen',
+    aria_next_question: 'Nächste Frage',
+    aria_prev_month: 'Vorheriger Monat',
+    aria_next_month: 'Nächster Monat',
+    aria_your_answer: 'Deine Antwort',
+    aria_simplify: 'Einfacher erklären',
+    aria_card_answer: 'Mit Bildkarten antworten',
+    email_ph: 'beispiel@gmail.com',
   }
 };
 
@@ -2977,11 +3010,6 @@ function pickLang(tr, en, de) {
   if (_lang === 'tr') return tr;
   if (_lang === 'de' && de !== undefined) return de;
   return en;
-}
-
-// Henüz Almancası olmayan içerik (hazır cevaplar, rapor metinleri) Türkçe yerine İngilizce gelir.
-function contentLang() {
-  return _lang === 'tr' ? 'tr' : 'en';
 }
 
 function t(key) {
@@ -3011,6 +3039,9 @@ function applyLang() {
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    el.title = t(el.getAttribute('data-i18n-title'));
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => {
     el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
@@ -3872,7 +3903,7 @@ async function renderWeeklySummaryCard(force = false) {
             return;
         }
         const weekNo = parseInt(String(_weekKey()).replace(/\D/g, ''), 10) || 0;
-        const w = window.ReportText.weekly(d, contentLang(), (activeStudentName || '').trim().split(/\s+/)[0], weekNo);
+        const w = window.ReportText.weekly(d, _lang, (activeStudentName || '').trim().split(/\s+/)[0], weekNo);
         _paintWeekly(w.summary, w.tip);
     } finally {
         _weeklyBusy = false;
@@ -5030,7 +5061,7 @@ async function generateAIEvaluation(weekSessions, weekMinutes, weekMic, weekTurn
     const objResults = (DB.getSync('obj_results_' + (activeStudentId || 'default')) || []).slice(0, 6);
     const text = window.ReportText.evaluation({
         weekSessions, weekMinutes, weekMic, weekTurns, objResults, categories: _adaptiveCategories()
-    }, contentLang(), _firstName());
+    }, _lang, _firstName());
     document.getElementById('aiEvalLoading').style.display = 'none';
     const evalEl = document.getElementById('aiEvalText');
     evalEl.textContent = text || t('report_eval_fallback').replace('{name}', childName);
@@ -5411,7 +5442,7 @@ async function askAIMode(mode) {
         sessionData.simplifyUsed++;
         const _sCat = getCurrentTherapyCategory().label;
         sessionData.simplifyByCategory[_sCat] = (sessionData.simplifyByCategory[_sCat] || 0) + 1;
-        const res = (window.ReplyEngine && window.ReplyEngine.simplify(window.ReplyData, currentQuestionId(), contentLang())) || currentObj.q;
+        const res = (window.ReplyEngine && window.ReplyEngine.simplify(window.ReplyData, currentQuestionId(), _lang)) || currentObj.q;
         addMessage(res, 'ai');
         speak(res, () => {});
     }
@@ -5577,7 +5608,7 @@ function customQuestionsForTopic(topicKey) {
 }
 
 function applyQuestionOverrides(topicKey, questions) {
-    if (!_customOverrides || !Object.keys(_customOverrides).length || _lang === 'de') return questions;
+    if (!_customOverrides || !Object.keys(_customOverrides).length) return questions;
     const useEn = _lang === 'en';
     const out = [];
     questions.forEach((orig, i) => {
@@ -5585,7 +5616,7 @@ function applyQuestionOverrides(topicKey, questions) {
         if (!o) { out.push(orig); return; }
         if (o.hidden) return;
         out.push({
-            q: (useEn ? o.en : o.tr) || orig.q,
+            q: _lang === 'de' ? orig.q : ((useEn ? o.en : o.tr) || orig.q),
             query: o.query || orig.query,
             goal: orig.goal
         });
@@ -6322,7 +6353,7 @@ function currentQuestionId() {
     if (!currentObj) return null;
     if (!_qidByText) {
         _qidByText = new Map();
-        ['tr', 'en'].forEach(l => Object.keys(STRINGS[l]).forEach(k => {
+        SUPPORTED_LANGS.forEach(l => Object.keys(STRINGS[l]).forEach(k => {
             if (/^(therapy|city|map)_[a-z_]+_q\d+$/.test(k)) _qidByText.set(STRINGS[l][k], k);
         }));
     }
@@ -6338,7 +6369,7 @@ function getLocalReply(text) {
             question: currentObj ? currentObj.q : '',
             text,
             level: currentTherapyLevelKey || 'sentence',
-            lang: contentLang(),
+            lang: _lang,
             turn: _replyTurn,
             name: activeStudentName || childName || '',
             avoid: _replyAvoid
@@ -9548,7 +9579,15 @@ async function generateBepReport() {
         egit: t('bep_cat_egit'),
         destekli: t('bep_cat_destekli')
     };
-    const conditionBehaviors = _lang !== 'tr' ? {
+    const conditionBehaviors = _lang === 'de' ? {
+        ekolali: 'verbale Wiederholungsmuster (Echolalie) beobachtet',
+        stereotipik: 'wiederholende Bewegungsmuster beobachtet',
+        dehb: 'Schwierigkeiten bei Aufmerksamkeitsspanne und Impulskontrolle beobachtet',
+        dil: 'braucht Unterstützung in der Sprach- und Sprechentwicklung',
+        down: 'braucht individuelle Unterstützung in der kognitiven und sprachlichen Entwicklung',
+        cp: 'braucht Unterstützung bei der motorischen Koordination',
+        oog: 'erhält Unterstützung bei einer spezifischen Lernstörung'
+    } : _lang === 'en' ? {
         ekolali: 'verbal repetition patterns observed',
         stereotipik: 'repetitive movement patterns observed',
         dehb: 'difficulty with attention span and impulse control observed',
@@ -9574,7 +9613,7 @@ async function generateBepReport() {
         metrics: window._azMetrics || {},
         hardest: needs && needs.rows.length > 1 ? needs.hardest.label : '',
         easiest: needs && needs.rows.length > 1 ? needs.easiest.label : ''
-    }, contentLang(), _firstName());
+    }, _lang, _firstName());
     textEl.value = t('bep_disclaimer_full') + '\n\n' + rawText;
     output.style.display = 'flex';
     output.scrollIntoView({ behavior: 'smooth', block: 'start' });
