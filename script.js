@@ -2392,13 +2392,6 @@ function startLipsync() {
         if (openAmount > 5.3) viseme = 'open';
         else if (openAmount > 2.2) viseme = 'mid';
 
-        // 3D avatar morph targets
-        if (window.avatar3d) {
-            window.avatar3d.clearVisemes();
-            if (viseme === 'open') window.avatar3d.setViseme('viseme_aa', Math.min(1, openAmount / 8));
-            else if (viseme === 'mid') window.avatar3d.setViseme('viseme_aa', Math.min(0.45, openAmount / 5));
-        }
-
         // SVG fallback (eğer varsa)
         if (wrapper) wrapper.dataset.viseme = viseme;
         if (lipOuter && lipInner) {
@@ -2416,7 +2409,6 @@ function startLipsync() {
 function stopLipsync() {
     if (lipsyncRaf) cancelAnimationFrame(lipsyncRaf);
     lipsyncRaf = null;
-    if (window.avatar3d) window.avatar3d.clearVisemes();
     const { wrapper, lipOuter, lipInner } = getActiveLipsyncElements();
     if (wrapper) wrapper.dataset.viseme = 'closed';
     if (lipOuter) { lipOuter.setAttribute('ry', '3'); lipOuter.setAttribute('rx', '10'); }
@@ -2434,9 +2426,6 @@ function celebrateCorrectAnswer() {
     setCharacterEmotion(CharacterEmotion.EXCITED);
     hapticSuccess();
     confetti({ particleCount: 100, spread: 80, origin: { y: 0.5 } });
-    if (window.avatar3d && window.avatar3d.triggerCelebration) {
-        window.avatar3d.triggerCelebration();
-    }
     setTimeout(() => setCharacterEmotion(CharacterEmotion.NEUTRAL), 3000);
 }
 

@@ -18,8 +18,6 @@ on:
       - 'db-client.js'
       - 'build-web.js'
       - 'avatar.png'
-      - 'avatar3d.js'
-      - 'bear_avatar.glb'
       - 'models/**'
       - 'aac-assets/**'
       - 'map-assets/**'

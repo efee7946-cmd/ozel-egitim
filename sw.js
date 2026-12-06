@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yildizcan-shell-v37';
+const CACHE_NAME = 'yildizcan-shell-v38';
 
 const PRECACHE = [
     '/',
@@ -11,7 +11,6 @@ const PRECACHE = [
     '/reply-engine.js',
     '/therapy-replies.js',
     '/report-text.js',
-    '/avatar3d.js',
     '/avatar.png',
     '/vendor/fonts/atkinson-hyperlegible-next-latin.woff2',
     '/vendor/fonts/atkinson-hyperlegible-next-latin-ext.woff2',

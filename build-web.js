@@ -19,8 +19,6 @@ const files = [
     'therapy-replies.js',
     'report-text.js',
     'avatar.png',
-    'avatar3d.js',
-    'bear_avatar.glb',
 ];
 
 for (const file of files) {

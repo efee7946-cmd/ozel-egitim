@@ -1266,15 +1266,6 @@ input, textarea, [contenteditable],
     margin-bottom: 15px; border: 4px solid var(--soft-purple); object-fit: cover;
 }
 
-#avatarCanvas {
-    width: 160px;
-    height: 160px;
-    display: block;
-    border-radius: 50%;
-    margin-bottom: 10px;
-    border: 4px solid var(--soft-purple);
-}
-
 .avatar-lipsync-wrap {
     position: relative;
     display: inline-block;
@@ -2525,7 +2516,6 @@ video { width: 100%; height: 100%; object-fit: cover; }
     .side-card { order: 2; max-height: none; overflow: visible; }
     .therapy-category-bar { margin-top: 36px; }
     .media-box { margin-top: 10px; height: 24vh; min-height: 130px; flex: none; }
-    #avatarCanvas { width: 96px; height: 96px; margin-bottom: 6px; }
     #chat-bubbles { max-height: 30vh; }
     .question-bar { font-size: 1.1rem; padding: 10px; }
     .btn-mic { width: 70px; height: 70px; font-size: 2.2rem; }

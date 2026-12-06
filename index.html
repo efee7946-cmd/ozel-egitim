@@ -20,7 +20,6 @@
       }
     }
     </script>
-    <script type="module" src="avatar3d.js"></script>
     <!-- LMS veri katmanı (script.js'den önce yüklenmeli) -->
     <script defer src="db-client.js"></script>
     <script defer src="aac-data.js"></script>
@@ -729,7 +728,6 @@ document.addEventListener('DOMContentLoaded', function(){
         <div id="info" class="therapy-session-ui"></div>
     </div><!-- /.main-card -->
     <div class="side-card" id="therapySideCard">
-        <canvas id="avatarCanvas"></canvas>
         <div id="chat-bubbles"></div>
         <div class="ai-mode-btns">
             <button type="button" class="ai-mode-btn ai-mode-simplify" onclick="askAIMode('simplify')" title="Daha basit anlat"><svg class="ui-icon" aria-hidden="true"><use href="#i-lightbulb"/></svg><span data-i18n="simplify_btn">Daha Basit</span></button>
