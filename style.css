@@ -81,8 +81,8 @@
     --map-progress:  linear-gradient(90deg, #4ade80, #22c55e);
 
     /* ---- Renk: açılış ve karşılama ekranı ---- */
-    --welcome-bg-top:     #b40e1b;   /* zemin geçişinin üst ucu */
-    --welcome-bg-bottom:  #7a1012;   /* zemin geçişinin alt ucu */
+    --welcome-bg-top:     #e61425;   /* zemin geçişinin üst ucu */
+    --welcome-bg-bottom:  #9d1518;   /* zemin geçişinin alt ucu */
     --welcome-bg: linear-gradient(180deg, var(--welcome-bg-top) 0%, var(--welcome-bg-bottom) 100%);
     --welcome-title:      #fffaf0;   /* başlık ve uygulama adı (krem) */
     --welcome-text:       #ffffff;   /* açıklama, giriş bağlantısı, yıldızlar, yükleniyor halkası */
