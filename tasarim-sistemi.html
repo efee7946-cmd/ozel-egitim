@@ -75,7 +75,7 @@
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary)">Aa</div><div class="ds-swatch-body"><b>--color-primary</b><br>#5548d9 · beyaz yazıyla 6.3:1<br>Ana düğme, bağlantı, seçili öğe</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary-strong)">Aa</div><div class="ds-swatch-body"><b>--color-primary-strong</b><br>#4337b8<br>Üzerine gelme, basılı durum</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-primary-soft);color:var(--color-ink)">Aa</div><div class="ds-swatch-body"><b>--color-primary-soft</b><br>#efedff<br>Seçili kart zemini, vurgu kutusu</div></div>
-        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--grad-primary)">Aa</div><div class="ds-swatch-body"><b>--grad-primary</b><br>#5548d9 → #7048c8<br>Ana düğme, giriş ekranı zemini</div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--grad-primary)">Aa</div><div class="ds-swatch-body"><b>--grad-primary</b><br>--color-primary → --color-primary-end (#7048c8)<br>Ana düğme, giriş ekranı zemini. Ana renk değişince geçiş de değişir.</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-ink)">Aa</div><div class="ds-swatch-body"><b>--color-ink</b><br>#1d2746 · beyaz üzerinde 14.6:1<br>Başlık ve gövde metni</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-muted)">Aa</div><div class="ds-swatch-body"><b>--color-muted</b><br>#56657d · beyaz üzerinde 5.9:1<br>Yardımcı metin, alt başlık</div></div>
         <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--color-surface-2);color:var(--color-ink)">Aa</div><div class="ds-swatch-body"><b>--color-surface-2</b><br>#f2f4fa<br>Sekme zemini, pasif alan</div></div>
@@ -462,6 +462,7 @@
     <h2>Kurallar</h2>
     <ul>
         <li><span class="ds-do">Yap:</span> Renk, boyut, köşe ve boşluk için değişken kullan. Yeni bir değer gerekirse önce <code>:root</code>'a ve bu sayfaya ekle.</li>
+        <li><span class="ds-do">Yap:</span> Bir değeri değiştirmeden önce bütün ekranlarda dene: <code>npm run atlas:tasarim</code>. Ana rengin tonunu (<code>#6c63ff</code> gibi) kurala doğrudan yazma, <code>var(--color-primary)</code> kullan; yoksa ana renk değişince o yer eski renkte kalır.</li>
         <li><span class="ds-do">Yap:</span> Bir ekranda tek ana düğme olsun; diğerleri ikincil (<code>.wiz-back-btn</code>) ya da metin düğmesi olsun.</li>
         <li><span class="ds-do">Yap:</span> Beyaz yazılı her zeminin iki ucunu da ölç: en az 4.5:1.</li>
         <li><span class="ds-dont">Yapma:</span> 12px'ten küçük yazı, 44px'ten alçak dokunma alanı.</li>

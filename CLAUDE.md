@@ -57,6 +57,8 @@ Playwright ile e2e. Test dosyası: `tests/app.spec.js`. CI: GitHub Actions, Node
 ## YıldızCan atlas
 Bütün ekranları telefon boyutunda (390×844) tek sayfada gösterir: `npm run atlas`. `npm run atlas:compare` yerel sürümü canlı siteyle karşılaştırır, değişen ekranları kırmızıyla işaretler; push'tan önce çalıştırılır. Yerel sunucu açık değilse kendisi açar, bitince `atlas/index.html` (git dışı) tarayıcıda açılır. Ekran listesi `scripts/atlas/screens.mjs`: yeni ekran ya da pencere eklenince oraya bir satır eklenir. Çekim sırasında `/api/*` ve dış adresler engellenir, canlı veritabanına ve kullanım ölçümüne bir şey yazılmaz; zaman ve `Math.random` sabitlenir.
 
+`npm run atlas:tasarim` tasarım modunu açar (http://127.0.0.1:3100/atlas/tasarim.html): soldaki panelde `style.css` ve `aac.css` içindeki `:root` değişkenleri, sağda bütün ekranlar. Bir rengi değiştirince hepsi aynı anda değişir; "Kaydet" yalnızca mevcut değişkenlerin değerini dosyaya yazar. Ekranları yeniden çekmeden açmak için `node scripts/atlas/atlas.mjs --design --no-capture`. Bunun işe yaraması için renkler CSS'te sabit yazılmaz, değişkenle verilir (ör. `var(--color-primary)`, `var(--grad-primary)`).
+
 ## Deploy
 Vercel — `main` branch her push'ta otomatik deploy edilir (https://ozel-egitim.vercel.app).
 

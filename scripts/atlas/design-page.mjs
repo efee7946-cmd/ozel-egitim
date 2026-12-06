@@ -1,0 +1,303 @@
+// Tasarım modu sayfası: solda tasarım sistemi değişkenleri, sağda bütün ekranların canlı kopyaları.
+// Bir değer değişince her kopyanın #atlas-tokens stiline yazılır, ekranlar aynı anda yeniden çizilir.
+
+export function renderDesignPage(data) {
+    const json = JSON.stringify(data).replace(/</g, '\\u003c');
+    return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YıldızCan atlas: tasarım</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+    html, body { height: 100%; }
+    body { display: block; padding: 0; margin: 0; min-height: 0; overflow: hidden; user-select: text; -webkit-user-select: text; background: var(--color-bg); }
+    .dz { display: grid; grid-template-columns: 380px 1fr; height: 100vh; }
+    .dz-panel { display: flex; flex-direction: column; min-height: 0; background: var(--color-surface); border-right: 1px solid var(--color-border); }
+    .dz-panel-head { padding: var(--space-5) var(--space-5) var(--space-3); border-bottom: 1px solid var(--color-border); }
+    .dz-panel-head h1 { font-size: var(--fs-lg); margin: 0 0 var(--space-1); color: var(--color-ink); }
+    .dz-help { font-size: var(--fs-xs); color: var(--color-muted); margin: 0; line-height: 1.45; }
+    .dz-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+    .dz-btn { min-height: var(--tap-min); padding: 0 var(--space-4); border-radius: var(--radius-md); border: 2px solid var(--color-border);
+        background: var(--color-surface); color: var(--color-ink); font-size: var(--fs-sm); font-weight: var(--fw-bold); cursor: pointer; }
+    .dz-btn.is-primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+    .dz-btn:disabled { opacity: .5; cursor: default; }
+    .dz-btn:focus-visible, .dz-chip:focus-visible, .dz-input:focus-visible, .dz-color:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+    .dz-status { font-size: var(--fs-sm); color: var(--color-muted); margin: var(--space-2) 0 0; min-height: 1.4em; }
+    .dz-status.is-ok { color: var(--color-success); }
+    .dz-status.is-error { color: var(--color-danger); }
+    .dz-tokens { overflow: auto; padding: var(--space-2) var(--space-5) var(--space-8); }
+    .dz-section { margin-top: var(--space-4); }
+    .dz-section h2 { font-size: var(--fs-sm); color: var(--color-ink); margin: 0 0 var(--space-2); }
+    .dz-token { padding: var(--space-2) 0; border-bottom: 1px dashed var(--color-border); }
+    .dz-token.is-changed { background: var(--color-primary-soft); margin: 0 calc(-1 * var(--space-2)); padding-left: var(--space-2); padding-right: var(--space-2); border-radius: var(--radius-sm); }
+    .dz-token-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+    .dz-name { font-family: ui-monospace, Consolas, monospace; font-size: var(--fs-xs); color: var(--color-ink); font-weight: var(--fw-bold); }
+    .dz-file { font-size: var(--fs-xs); color: var(--color-muted); }
+    .dz-note { font-size: var(--fs-xs); color: var(--color-muted); margin: 2px 0 var(--space-1); }
+    .dz-row { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+    .dz-color { width: 44px; height: 44px; padding: 2px; border: 2px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; }
+    .dz-input { flex: 1; min-width: 120px; min-height: var(--tap-min); padding: 0 var(--space-3); border: 2px solid var(--color-border); border-radius: var(--radius-sm);
+        font-family: ui-monospace, Consolas, monospace; font-size: var(--fs-xs); color: var(--color-ink); background: var(--color-surface); }
+    .dz-contrast { font-size: var(--fs-xs); color: var(--color-muted); }
+    .dz-contrast b { color: var(--color-ink); }
+    .dz-contrast .is-low { color: var(--color-danger); font-weight: var(--fw-bold); }
+    .dz-main { overflow: auto; padding: var(--space-4) var(--space-6) var(--space-8); }
+    .dz-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-2); }
+    .dz-bar-label { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--color-muted); }
+    .dz-chip { min-height: var(--tap-min); padding: 0 var(--space-4); border-radius: var(--radius-full); border: 2px solid var(--color-border); background: var(--color-surface);
+        color: var(--color-ink); font-size: var(--fs-sm); font-weight: var(--fw-bold); cursor: pointer; }
+    .dz-chip[aria-pressed="true"] { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-strong); }
+    .dz-group h2 { font-size: var(--fs-md); color: var(--color-ink); margin: var(--space-5) 0 var(--space-3); }
+    .dz-grid { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-4); }
+    .dz-screen { margin: 0; }
+    .dz-phone { position: relative; overflow: hidden; border-radius: 22px; border: 5px solid var(--color-ink); background: var(--color-ink); box-shadow: var(--shadow-sm); }
+    .dz-phone iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; background: #fff; pointer-events: none; }
+    .dz-screen figcaption { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--color-ink); margin-top: var(--space-2); }
+    .dz-screen figcaption span { display: block; font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--color-muted); }
+</style>
+</head>
+<body>
+<div class="dz">
+    <aside class="dz-panel" aria-label="Tasarım sistemi">
+        <div class="dz-panel-head">
+            <h1>Tasarım sistemi</h1>
+            <p class="dz-help">Bir değeri değiştirin, bütün ekranlar aynı anda değişsin. Kaydedene kadar dosyalara bir şey yazılmaz. Kaydet, <code>style.css</code> ve <code>aac.css</code> içindeki <code>:root</code> değerlerini günceller; canlıya gönderilmez.</p>
+            <div class="dz-actions">
+                <button type="button" class="dz-btn is-primary" id="dzSave" disabled>Kaydet</button>
+                <button type="button" class="dz-btn" id="dzReset" disabled>Sıfırla</button>
+                <button type="button" class="dz-btn" id="dzCopy" disabled>Değişiklikleri kopyala</button>
+            </div>
+            <p class="dz-status" id="dzStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="dz-tokens" id="dzTokens"></div>
+    </aside>
+    <main class="dz-main">
+        <div class="dz-bar" role="toolbar" aria-label="Görünüm">
+            <span class="dz-bar-label">Bölüm</span><span id="dzGroups"></span>
+            <span class="dz-bar-label" style="margin-left:var(--space-4)">Boyut</span><span id="dzSizes"></span>
+        </div>
+        <div id="dzScreens"></div>
+    </main>
+</div>
+<script>
+var DATA = ${json};
+var tokens = [];
+var original = {};
+var current = {};
+var state = { group: 'all', scale: 0.5 };
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var HEX = /#([0-9a-f]{6}|[0-9a-f]{3})\\b/gi;
+function full6(hex) { hex = hex.replace('#', ''); if (hex.length === 3) hex = hex.split('').map(function (c) { return c + c; }).join(''); return '#' + hex.toLowerCase(); }
+function lum(hex) {
+    var h = full6(hex).slice(1);
+    var c = [0, 2, 4].map(function (i) { var v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function fmt(r) { return r.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ':1'; }
+function changedNames() { return Object.keys(current).filter(function (n) { return current[n] !== original[n]; }); }
+
+function cssText() {
+    var names = changedNames();
+    if (!names.length) return '';
+    return ':root{' + names.map(function (n) { return n + ':' + current[n]; }).join(';') + '}';
+}
+
+function applyAll() {
+    var text = cssText();
+    document.querySelectorAll('.dz-phone iframe').forEach(function (f) { applyTo(f, text); });
+    var n = changedNames().length;
+    document.getElementById('dzSave').disabled = !n;
+    document.getElementById('dzReset').disabled = !n;
+    document.getElementById('dzCopy').disabled = !n;
+    if (n) setStatus(n + ' değişiklik kaydedilmedi', '');
+}
+function applyTo(frame, text) {
+    try {
+        var doc = frame.contentDocument;
+        var el = doc && doc.getElementById('atlas-tokens');
+        if (el) el.textContent = text;
+    } catch (e) {}
+}
+function setStatus(text, kind) {
+    var el = document.getElementById('dzStatus');
+    el.textContent = text;
+    el.className = 'dz-status' + (kind ? ' is-' + kind : '');
+}
+
+function contrastHtml(value) {
+    var m = value.match(HEX);
+    if (!m || m.length !== 1 || value.trim().toLowerCase() !== m[0].toLowerCase()) return '';
+    var onWhite = ratio(m[0], '#ffffff');
+    var ink = (current['--color-ink'] || '#1d2746').match(HEX);
+    var withInk = ink ? ratio(m[0], ink[0]) : null;
+    var cls = function (r) { return r < 4.5 ? ' class="is-low"' : ''; };
+    return '<span class="dz-contrast">Beyazla <b' + cls(onWhite) + '>' + fmt(onWhite) + '</b>' +
+        (withInk ? ' · koyu yazıyla <b' + cls(withInk) + '>' + fmt(withInk) + '</b>' : '') + '</span>';
+}
+
+function tokenHtml(t) {
+    var v = current[t.name];
+    var stops = v.match(HEX) || [];
+    var pickers = stops.map(function (hex, i) {
+        return '<input type="color" class="dz-color" data-name="' + esc(t.name) + '" data-stop="' + i + '" value="' + full6(hex) + '" aria-label="' + esc(t.name) + ' renk ' + (i + 1) + '">';
+    }).join('');
+    return '<div class="dz-token' + (v !== original[t.name] ? ' is-changed' : '') + '" data-token="' + esc(t.name) + '">' +
+        '<div class="dz-token-head"><span class="dz-name">' + esc(t.name) + '</span>' + (t.file !== 'style.css' ? '<span class="dz-file">' + esc(t.file) + '</span>' : '') + '</div>' +
+        (t.note ? '<p class="dz-note">' + esc(t.note) + '</p>' : '') +
+        '<div class="dz-row">' + pickers +
+        '<input type="text" class="dz-input" data-name="' + esc(t.name) + '" value="' + esc(v) + '" aria-label="' + esc(t.name) + ' değeri" spellcheck="false"></div>' +
+        '<div class="dz-row">' + contrastHtml(v) + '</div></div>';
+}
+
+function renderTokens() {
+    var host = document.getElementById('dzTokens');
+    var sections = [];
+    tokens.forEach(function (t) {
+        var key = t.section || (t.file === 'aac.css' ? 'AAC panosu' : 'Diğer');
+        var s = sections.filter(function (x) { return x.key === key; })[0];
+        if (!s) { s = { key: key, items: [] }; sections.push(s); }
+        s.items.push(t);
+    });
+    var rank = function (s) { return /^Renk/.test(s.key) ? 0 : /^Eski/.test(s.key) ? 2 : 1; };
+    sections = sections.map(function (s, i) { s.i = i; return s; }).sort(function (a, b) { return rank(a) - rank(b) || a.i - b.i; });
+    host.innerHTML = sections.map(function (s) {
+        return '<section class="dz-section"><h2>' + esc(s.key) + '</h2>' + s.items.map(tokenHtml).join('') + '</section>';
+    }).join('');
+}
+
+function refreshToken(name) {
+    var t = tokens.filter(function (x) { return x.name === name; })[0];
+    var el = document.querySelector('.dz-token[data-token="' + name + '"]');
+    if (!t || !el) return;
+    var active = document.activeElement;
+    var wasText = active && active.classList.contains('dz-input') && active.getAttribute('data-name') === name;
+    var pos = wasText ? active.selectionStart : null;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = tokenHtml(t);
+    var fresh = wrap.firstChild;
+    if (wasText) {
+        el.querySelector('.dz-input').value = current[name];
+        el.className = fresh.className;
+        var oldContrast = el.querySelectorAll('.dz-row')[1];
+        oldContrast.innerHTML = fresh.querySelectorAll('.dz-row')[1].innerHTML;
+        el.querySelectorAll('.dz-color').forEach(function (c, i) { var f = fresh.querySelectorAll('.dz-color')[i]; if (f) c.value = f.value; });
+        try { active.setSelectionRange(pos, pos); } catch (e) {}
+    } else {
+        el.replaceWith(fresh);
+        if (active && active.classList.contains('dz-color') && active.getAttribute('data-name') === name) {
+            var same = fresh.querySelector('.dz-color[data-stop="' + active.getAttribute('data-stop') + '"]');
+            if (same) same.focus();
+        }
+    }
+}
+
+document.addEventListener('input', function (e) {
+    var t = e.target;
+    var name = t.getAttribute && t.getAttribute('data-name');
+    if (!name) return;
+    if (t.classList.contains('dz-color')) {
+        var i = +t.getAttribute('data-stop'), n = -1;
+        current[name] = current[name].replace(HEX, function (m) { n++; return n === i ? t.value : m; });
+    } else {
+        current[name] = t.value.trim();
+    }
+    refreshToken(name);
+    applyAll();
+});
+
+document.getElementById('dzReset').addEventListener('click', function () {
+    tokens.forEach(function (t) { current[t.name] = original[t.name]; });
+    renderTokens();
+    applyAll();
+    setStatus('Değerler kayıtlı hallerine döndü', '');
+});
+
+document.getElementById('dzCopy').addEventListener('click', function () {
+    var text = ':root {\\n' + changedNames().map(function (n) { return '    ' + n + ': ' + current[n] + ';'; }).join('\\n') + '\\n}';
+    navigator.clipboard.writeText(text).then(function () { setStatus('Değişiklikler panoya kopyalandı', 'ok'); }, function () { setStatus('Kopyalanamadı', 'error'); });
+});
+
+document.getElementById('dzSave').addEventListener('click', function () {
+    var names = changedNames();
+    var changes = {};
+    names.forEach(function (n) { changes[n] = current[n]; });
+    var btn = this;
+    btn.disabled = true;
+    fetch('/atlas-kaydet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ changes: changes }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Kaydedilemedi'); return j; }); })
+        .then(function (j) {
+            names.forEach(function (n) { original[n] = current[n]; });
+            var files = j.saved.map(function (s) { return s.file; }).join(', ');
+            renderTokens();
+            applyAll();
+            reloadFrames();
+            setStatus('Kaydedildi: ' + files + '. Göndermeden önce npm run atlas:compare ile ekranlara bakın.', 'ok');
+        })
+        .catch(function (err) { btn.disabled = false; setStatus(err.message, 'error'); });
+});
+
+function reloadFrames() {
+    document.querySelectorAll('.dz-phone iframe').forEach(function (f) { f.src = f.getAttribute('data-src') + '?v=' + Date.now(); });
+}
+
+function chip(label, pressed, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dz-chip';
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+}
+
+function renderBar() {
+    var g = document.getElementById('dzGroups');
+    g.innerHTML = '';
+    [{ key: 'all', label: 'Tümü' }].concat(DATA.groups).forEach(function (x) {
+        g.appendChild(chip(x.label, state.group === x.key, function () { state.group = x.key; renderScreens(); }));
+    });
+    var s = document.getElementById('dzSizes');
+    s.innerHTML = '';
+    [[0.5, 'Küçük'], [0.75, 'Büyük']].forEach(function (x) {
+        s.appendChild(chip(x[1], state.scale === x[0], function () { state.scale = x[0]; renderScreens(); }));
+    });
+}
+
+function renderScreens() {
+    renderBar();
+    var w = Math.round(390 * state.scale), h = Math.round(844 * state.scale);
+    var html = '';
+    DATA.groups.forEach(function (g) {
+        if (state.group !== 'all' && state.group !== g.key) return;
+        var items = DATA.screens.filter(function (s) { return s.group === g.key && s.ok; });
+        if (!items.length) return;
+        html += '<section class="dz-group"><h2>' + esc(g.label) + '</h2><div class="dz-grid">' + items.map(function (s) {
+            var src = '/atlas/snap/' + s.id + '.html';
+            return '<figure class="dz-screen"><div class="dz-phone" style="width:' + w + 'px;height:' + h + 'px">' +
+                '<iframe tabindex="-1" title="' + esc(s.title) + '" data-src="' + src + '" src="' + src + '" style="transform:scale(' + state.scale + ')"></iframe></div>' +
+                '<figcaption>' + esc(s.title) + '<span>' + esc(s.note) + '</span></figcaption></figure>';
+        }).join('') + '</div></section>';
+    });
+    var host = document.getElementById('dzScreens');
+    host.innerHTML = html;
+    var text = cssText();
+    host.querySelectorAll('iframe').forEach(function (f) {
+        f.addEventListener('load', function () { applyTo(f, cssText()); });
+        applyTo(f, text);
+    });
+}
+
+fetch('/atlas-tokens').then(function (r) { return r.json(); }).then(function (list) {
+    tokens = list;
+    tokens.forEach(function (t) { original[t.name] = t.value; current[t.name] = t.value; });
+    renderTokens();
+    renderScreens();
+});
+</script>
+</body>
+</html>
+`;
+}

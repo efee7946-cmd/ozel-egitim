@@ -1,6 +1,8 @@
 // YıldızCan atlas: uygulamanın bütün ekranlarını telefon boyutunda çeker ve tek sayfada gösterir.
 //   npm run atlas            yerel sürüm (node server.js gerekirse kendiliğinden açılır)
 //   npm run atlas:compare    yerel sürümü canlı siteyle karşılaştırır, değişen ekranları işaretler
+//   npm run atlas:tasarim    tasarım modu: değişkenleri değiştirince bütün ekranlar aynı anda değişir
+//                            (--no-capture: ekranları yeniden çekmeden son kopyalarla açar)
 // Çıktı: atlas/index.html (git dışı). Ekran listesi: scripts/atlas/screens.mjs
 import { chromium } from '@playwright/test';
 import { spawn, exec } from 'node:child_process';
@@ -9,13 +11,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SCREENS, GROUPS, resetOverlays } from './screens.mjs';
 import { renderPage } from './page.mjs';
+import { takeSnapshot } from './snapshot.mjs';
+import { renderDesignPage } from './design-page.mjs';
+import { startDesignServer } from './design-server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outDir = path.join(root, 'atlas');
 const LOCAL = 'http://127.0.0.1:3000';
 const LIVE = 'https://ozel-egitim.vercel.app';
 const args = process.argv.slice(2);
-const compare = args.includes('--compare');
+const design = args.includes('--design');
+const compare = args.includes('--compare') && !design;
+const DESIGN_PORT = 3100;
 const shouldOpen = !args.includes('--no-open');
 const only = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 const screens = only.length ? SCREENS.filter((s) => only.includes(s.id)) : SCREENS;
@@ -68,7 +75,8 @@ async function captureAll(browser, base, label) {
     await page.addInitScript(() => {
         const style = () => {
             const el = document.createElement('style');
-            el.textContent = '.app-toast{display:none!important}*{caret-color:transparent!important}';
+            // Bulanık arka plan sanal ekran kartında bozuk ve çok yavaş çiziliyor; çekimde kapatılır
+            el.textContent = '.app-toast{display:none!important}*{caret-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}';
             document.documentElement.appendChild(el);
         };
         if (document.documentElement) style(); else document.addEventListener('DOMContentLoaded', style);
@@ -85,6 +93,8 @@ async function captureAll(browser, base, label) {
     const fullDir = path.join(outDir, 'full', label);
     await fs.mkdir(dir, { recursive: true });
     await fs.mkdir(fullDir, { recursive: true });
+    const snapDir = path.join(outDir, 'snap');
+    if (label === 'local') await fs.mkdir(snapDir, { recursive: true });
 
     await page.goto(base + '/');
     await page.evaluate(() => { localStorage.clear(); localStorage.setItem('lms_lang', 'tr'); });
@@ -105,6 +115,7 @@ async function captureAll(browser, base, label) {
             await page.evaluate(() => window.scrollTo(0, 0));
             await shoot(page, { path: path.join(dir, screen.id + '.png') });
             await shoot(page, { path: path.join(fullDir, screen.id + '.png'), fullPage: true });
+            if (label === 'local') await fs.writeFile(path.join(snapDir, screen.id + '.html'), await takeSnapshot(page));
             results[screen.id] = { ok: true };
             console.log('tamam');
         } catch (err) {
@@ -169,38 +180,64 @@ function openFile(file) {
     exec(cmd);
 }
 
-const server = await ensureLocalServer();
-const browser = await chromium.launch({ args: ['--enable-webgl', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-try {
-    await fs.rm(path.join(outDir, 'shots'), { recursive: true, force: true });
-    await fs.rm(path.join(outDir, 'full'), { recursive: true, force: true });
-    console.log('Yerel sürüm çekiliyor (' + LOCAL + ')');
-    const local = await captureAll(browser, LOCAL, 'local');
-    let live = null, diff = null;
-    if (compare) {
-        console.log('Canlı sürüm çekiliyor (' + LIVE + ')');
-        live = await captureAll(browser, LIVE, 'live');
-        console.log('Farklar hesaplanıyor');
-        diff = await diffAll(browser);
+async function capture() {
+    const server = await ensureLocalServer();
+    const browser = await chromium.launch({ args: ['--enable-webgl', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+    try {
+        await fs.rm(path.join(outDir, 'shots'), { recursive: true, force: true });
+        await fs.rm(path.join(outDir, 'full'), { recursive: true, force: true });
+        await fs.rm(path.join(outDir, 'snap'), { recursive: true, force: true });
+        console.log('Yerel sürüm çekiliyor (' + LOCAL + ')');
+        const local = await captureAll(browser, LOCAL, 'local');
+        let live = null, diff = null;
+        if (compare) {
+            console.log('Canlı sürüm çekiliyor (' + LIVE + ')');
+            live = await captureAll(browser, LIVE, 'live');
+            console.log('Farklar hesaplanıyor');
+            diff = await diffAll(browser);
+        }
+        const data = {
+            createdAt: new Date().toISOString(),
+            local: LOCAL, live: compare ? LIVE : null, threshold: DIFF_THRESHOLD,
+            groups: GROUPS,
+            screens: screens.map((s) => ({
+                id: s.id, group: s.group, title: s.title, note: s.note, tolerance: s.tolerance || DIFF_THRESHOLD,
+                local: local[s.id], live: live ? live[s.id] : null,
+                diff: diff && s.id in diff ? diff[s.id] : null,
+            })),
+        };
+        const file = path.join(outDir, 'index.html');
+        await fs.writeFile(file, renderPage(data));
+        const changed = data.screens.filter((s) => s.diff !== null && s.diff > s.tolerance).length;
+        const failed = data.screens.filter((s) => !s.local.ok).length;
+        console.log(`
+Atlas hazır: ${file}`);
+        console.log(`${data.screens.length} ekran` + (compare ? `, ${changed} ekran canlıdan farklı` : '') + (failed ? `, ${failed} ekran çekilemedi` : ''));
+        return file;
+    } finally {
+        await browser.close();
+        if (server) server.kill();
     }
-    const data = {
-        createdAt: new Date().toISOString(),
-        local: LOCAL, live: compare ? LIVE : null, threshold: DIFF_THRESHOLD,
-        groups: GROUPS,
-        screens: screens.map((s) => ({
-            id: s.id, group: s.group, title: s.title, note: s.note, tolerance: s.tolerance || DIFF_THRESHOLD,
-            local: local[s.id], live: live ? live[s.id] : null,
-            diff: diff && s.id in diff ? diff[s.id] : null,
-        })),
-    };
-    const file = path.join(outDir, 'index.html');
-    await fs.writeFile(file, renderPage(data));
-    const changed = data.screens.filter((s) => s.diff !== null && s.diff > s.tolerance).length;
-    const failed = data.screens.filter((s) => !s.local.ok).length;
-    console.log(`\nAtlas hazır: ${file}`);
-    console.log(`${data.screens.length} ekran` + (compare ? `, ${changed} ekran canlıdan farklı` : '') + (failed ? `, ${failed} ekran çekilemedi` : ''));
+}
+
+async function startDesign() {
+    const exists = async (id) => fs.access(path.join(outDir, 'snap', id + '.html')).then(() => true, () => false);
+    const list = [];
+    for (const s of screens) list.push({ id: s.id, group: s.group, title: s.title, note: s.note, ok: await exists(s.id) });
+    if (!list.some((s) => s.ok)) throw new Error('Ekran kopyası yok. Önce --no-capture olmadan çalıştırın.');
+    await fs.writeFile(path.join(outDir, 'tasarim.html'), renderDesignPage({ groups: GROUPS, screens: list }));
+    await startDesignServer(root, DESIGN_PORT);
+    const url = `http://127.0.0.1:${DESIGN_PORT}/atlas/tasarim.html`;
+    console.log(`
+Tasarım modu açık: ${url}`);
+    console.log('Kapatmak için Ctrl+C.');
+    if (shouldOpen) openFile(url);
+}
+
+if (design) {
+    if (!args.includes('--no-capture')) await capture();
+    await startDesign();
+} else {
+    const file = await capture();
     if (shouldOpen) openFile(file);
-} finally {
-    await browser.close();
-    if (server) server.kill();
 }
