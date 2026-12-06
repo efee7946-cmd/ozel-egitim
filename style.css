@@ -41,7 +41,7 @@
     /* ---- Renk: marka (kırmızı). Beyaz yazıyla en az 4.5:1 ---- */
     --color-primary: #d3091d;        /* 5.5:1 beyaz üzerinde */
     --color-primary-strong: #a30716; /* üzerine gelince, basılıyken, 8.1:1 */
-    --color-primary-soft: #fdecee;   /* seçili zemin, vurgu kutusu; ana renk bu zeminde 4.8:1 */
+    --color-primary-soft: #f5c6cc;   /* seçili zemin, vurgu kutusu; ana renk bu zeminde 4.8:1 */
     --color-primary-end: #bb112b;    /* geçişin ikinci ucu, 6.5:1 */
     --grad-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-end) 100%);
 
@@ -58,6 +58,7 @@
     --color-success: #1d7a43;        /* başarı metni, 5.6:1 */
     --color-warning: #f7b520;        /* yıldız ve uyarı vurgusu (zemin olarak, yazı değil) */
     --color-link: var(--color-primary);
+    --color-focus: #2f5fe0;          /* yazı kutusu odak kenarı, 5.6:1; kırmızı ana renk hata gibi okunmasın diye mavi */
 
     /* ---- Renk: etkinlik kutuları (beyaz yazıyla iki uçta da en az 4.5:1) ---- */
     --tile-speech:   linear-gradient(140deg, #2f5fe0 0%, #3a6cf0 100%);
@@ -80,13 +81,13 @@
     --map-progress:  linear-gradient(90deg, #4ade80, #22c55e);
 
     /* ---- Renk: açılış ve karşılama ekranı ---- */
-    --welcome-bg-top:     #92d8e8;   /* zemin geçişinin üst ucu */
-    --welcome-bg-bottom:  #109486;   /* zemin geçişinin alt ucu */
+    --welcome-bg-top:     #da070c;   /* zemin geçişinin üst ucu */
+    --welcome-bg-bottom:  #740202;   /* zemin geçişinin alt ucu */
     --welcome-bg: linear-gradient(180deg, var(--welcome-bg-top) 0%, var(--welcome-bg-bottom) 100%);
     --welcome-title:      #fffaf0;   /* başlık ve uygulama adı (krem) */
     --welcome-text:       #ffffff;   /* açıklama, giriş bağlantısı, yıldızlar, yükleniyor halkası */
-    --welcome-button-bg:  #ffffff;   /* Hemen Dene düğmesinin zemini */
-    --welcome-button-ink: #0e7a6e;   /* Hemen Dene yazısı, beyazda 5.2:1 */
+    --welcome-button-bg:  #fdeded;   /* Hemen Dene düğmesinin zemini */
+    --welcome-button-ink: #a20606;   /* Hemen Dene yazısı, beyazda 5.2:1 */
 
     /* ---- Köşe ---- */
     --radius-sm: 10px;   /* küçük düğme, rozet, sekme */
@@ -1485,8 +1486,8 @@ video { width: 100%; height: 100%; object-fit: cover; }
 }
 .topic-input::placeholder { color: #a0aec0; }
 .topic-input:focus {
-    border-color: var(--color-primary); background: #fff;
-    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.12);
+    border-color: var(--color-focus); background: #fff;
+    box-shadow: 0 0 0 4px rgba(47, 95, 224, 0.14);
 }
 .topic-input-clear {
     position: absolute; right: 16px;
@@ -3607,8 +3608,8 @@ video { width: 100%; height: 100%; object-fit: cover; }
 .object-text-input::placeholder { color: var(--color-muted); }
 .object-text-input:focus {
     outline: none;
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px var(--color-primary-soft);
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px rgba(47, 95, 224, 0.14);
 }
 .object-submit-btn {
     flex-shrink: 0;
@@ -4667,7 +4668,7 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
     transition: border-color .15s, box-shadow .15s;
 }
 .wiz-text-input:focus {
-    outline: none; border-color: var(--color-primary);
+    outline: none; border-color: var(--color-focus);
     box-shadow: 0 0 0 4px rgba(74,123,255,0.14);
 }
 
@@ -5248,7 +5249,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
     background: #f9fafd;
 }
 .auth-field input:focus {
-    border-color: var(--color-primary);
+    border-color: var(--color-focus);
     background: #fff;
 }
 .pw-wrap {
@@ -5275,7 +5276,7 @@ body.mobile-first-launch .wiz-login-link { display: block; }
 .pw-toggle svg { width: 21px; height: 21px; display: block; }
 @media (hover: hover) { .pw-toggle:hover { color: var(--color-ink); background: var(--color-primary-soft); } }
 .pw-toggle:active { background: var(--color-primary-soft); transform: translateY(-50%); }
-.pw-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; color: var(--color-ink); }
+.pw-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; color: var(--color-ink); }
 body.a11y-large-touch .pw-wrap input { min-height: 56px; }
 .auth-submit-btn {
     width: 100%; padding: 14px;
@@ -5365,7 +5366,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     font-size: var(--fs-lg); font-weight: 800; letter-spacing: 6px;
     text-align: center; color: #3a4a8c;
 }
-.verify-code-input:focus { border-color: var(--color-primary); outline: none; }
+.verify-code-input:focus { border-color: var(--color-focus); outline: none; }
 .recovery-text-input {
     width: 100%;
     box-sizing: border-box;
@@ -5377,7 +5378,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     color: var(--color-ink);
     background: #f9fafd;
 }
-.recovery-text-input:focus { border-color: var(--color-primary); outline: none; background: #fff; }
+.recovery-text-input:focus { border-color: var(--color-focus); outline: none; background: #fff; }
 .recovery-modal-card .recovery-close-btn { margin-bottom: 8px; }
 .recovery-close-btn {
     width: 100%; padding: 13px;
@@ -5685,10 +5686,15 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     font-weight: 700;
     cursor: pointer;
 }
-.a11y-email-edit-btn,
 .a11y-email-save-btn {
     background: var(--grad-primary);
     color: #fff;
+}
+/* Düzenle ikincil düğmedir; ana renkte olursa yakındaki Hesabı Sil (tehlike kırmızısı) ile karışır */
+.a11y-email-edit-btn {
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-border);
 }
 .a11y-email-cancel-btn {
     background: #eef2ff;
@@ -5716,7 +5722,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
 }
 .a11y-email-input:focus {
     outline: none;
-    border-color: var(--color-primary);
+    border-color: var(--color-focus);
 }
 .a11y-email-editor-actions {
     display: flex;
@@ -5867,7 +5873,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     border: 2px solid #dce8f4; font-size: 0.95rem; color: #1f3653;
     background: #f8fbff; outline: none; transition: border-color 0.18s;
 }
-.aac-photo-search-row input[type="text"]:focus { border-color: var(--color-primary); background: white; }
+.aac-photo-search-row input[type="text"]:focus { border-color: var(--color-focus); background: white; }
 .aac-photo-search-btn {
     padding: 9px 18px; border-radius: 12px; border: none;
     background: var(--color-primary); color: white; font-size: 0.9rem;
@@ -5945,7 +5951,7 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
     border: 2px solid #dce8f4; font-size: 0.95rem; color: #1f3653;
     background: #f8fbff; outline: none; transition: border-color 0.18s;
 }
-.aac-emoji-label-row input[type="text"]:focus { border-color: var(--color-primary); background: white; }
+.aac-emoji-label-row input[type="text"]:focus { border-color: var(--color-focus); background: white; }
 .aac-emoji-add-btn {
     padding: 9px 18px; border-radius: 12px; border: none;
     background: var(--color-primary); color: white; font-size: 0.9rem;
@@ -6376,9 +6382,9 @@ body.has-bottom-nav #object-screen {
     max-width: 1080px;
     margin: 0 auto 14px;
     padding: 12px 16px;
-    border: 1.5px solid rgba(108, 99, 255, 0.35);
-    background: var(--soft-purple);
-    color: var(--color-primary-strong);
+    border: 1.5px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-ink);
     border-radius: 14px;
     font-size: 0.92rem;
     text-align: left;
@@ -6393,7 +6399,7 @@ body.has-bottom-nav #object-screen {
     min-width: 0;
 }
 .menu-banner-text strong { font-weight: 700; }
-.menu-banner-text small { font-size: 0.8rem; color: var(--color-primary-strong); }
+.menu-banner-text small { font-size: 0.8rem; color: var(--color-muted); }
 .menu-banner-cta {
     flex-shrink: 0;
     background: var(--accent);
@@ -6899,7 +6905,7 @@ body.has-bottom-nav #object-screen {
     50% { box-shadow: 0 0 0 13px rgba(47, 95, 224, 0.12), 0 12px 26px rgba(29, 47, 86, 0.3); }
 }
 .map-node:focus-visible { outline: none; }
-.map-node:focus-visible .map-node-circle { outline: 4px solid var(--color-primary); outline-offset: 4px; }
+.map-node:focus-visible .map-node-circle { outline: 4px solid var(--color-focus); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
     .map-node-current .map-node-circle { animation: none; box-shadow: 0 0 0 5px rgba(47, 95, 224, 0.3); }
 }
