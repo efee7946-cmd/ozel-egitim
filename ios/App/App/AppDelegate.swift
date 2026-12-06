@@ -33,6 +33,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
         if let bridgeVC = window?.rootViewController as? CAPBridgeViewController {
             bridgeVC.webView?.scrollView.showsHorizontalScrollIndicator = false
+            // Ekranın sol kenarından kaydırınca bir önceki ekrana dön.
+            // Uygulama her ekran için history kaydı tutuyor; kaydırma popstate ile ekranı değiştirir.
+            bridgeVC.webView?.allowsBackForwardNavigationGestures = true
         }
     }
 

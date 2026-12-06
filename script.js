@@ -2572,10 +2572,15 @@ async function showOnly(id, options = {}) {
     }
 }
 
-window.addEventListener('popstate', (e) => {
-    if (e.state && e.state.screen && e.state.screen !== currentScreenId) {
-        _restoringScreen = true;
-        try { showOnly(e.state.screen); } finally { _restoringScreen = false; }
+// Geri tuşu (Android) ve kenardan kaydırma (iOS) buraya düşer
+window.addEventListener('popstate', async (e) => {
+    if (!(e.state && e.state.screen && e.state.screen !== currentScreenId)) return;
+    const from = currentScreenId;
+    _restoringScreen = true;
+    try { await showOnly(e.state.screen); } finally { _restoringScreen = false; }
+    // Seanstan çıkış onayı iptal edildiyse geçmiş, ekranda kalan seansa geri döner
+    if (currentScreenId === from) {
+        try { history.pushState({ screen: from }, ''); } catch (_) {}
     }
 });
 
