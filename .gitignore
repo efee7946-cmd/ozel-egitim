@@ -5,6 +5,7 @@ server.err.log
 screenshot_*.png
 test-results/
 playwright-report/
+/atlas/
 android/app/keystore.jks
 www/
 bin/

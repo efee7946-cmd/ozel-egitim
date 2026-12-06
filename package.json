@@ -10,7 +10,9 @@
     "cap:open:ios": "npx cap open ios",
     "cap:open:android": "npx cap open android",
     "store:apple:capture": "node scripts/capture-apple-app-screens.js",
-    "store:apple": "node scripts/generate-apple-store-assets.js"
+    "store:apple": "node scripts/generate-apple-store-assets.js",
+    "atlas": "node scripts/atlas/atlas.mjs",
+    "atlas:compare": "node scripts/atlas/atlas.mjs --compare"
   },
   "repository": {
     "type": "git",

@@ -54,8 +54,11 @@ Tüm anahtarlar `lms_` öneki ile başlar: `lms_students`, `lms_obj_results_<stu
 ## Test
 Playwright ile e2e. Test dosyası: `tests/app.spec.js`. CI: GitHub Actions, Node 24.
 
+## YıldızCan atlas
+Bütün ekranları telefon boyutunda (390×844) tek sayfada gösterir: `npm run atlas`. `npm run atlas:compare` yerel sürümü canlı siteyle karşılaştırır, değişen ekranları kırmızıyla işaretler; push'tan önce çalıştırılır. Yerel sunucu açık değilse kendisi açar, bitince `atlas/index.html` (git dışı) tarayıcıda açılır. Ekran listesi `scripts/atlas/screens.mjs`: yeni ekran ya da pencere eklenince oraya bir satır eklenir. Çekim sırasında `/api/*` ve dış adresler engellenir, canlı veritabanına ve kullanım ölçümüne bir şey yazılmaz; zaman ve `Math.random` sabitlenir.
+
 ## Deploy
 Vercel — `main` branch her push'ta otomatik deploy edilir (https://ozel-egitim.vercel.app).
 
 ## Android
-Capacitor ile paketlenir (`capacitor.config.json`, appId `app.yildizcan`), WebView içinde canlı Vercel URL'sini açar (yerel dosya kopyası değil). `.github/workflows/android-build.yml` ile CI'da APK/AAB üretilir; Play Store'da kapalı test aşamasında.
+Capacitor ile paketlenir (`capacitor.config.json`, appId `app.yildizcan`), WebView içinde canlı Vercel URL'sini açar (yerel dosya kopyası değil). iOS farklıdır: `ios-build.yml` derlemede `server.url`'i siler, iPhone uygulaması web dosyalarının kopyasını taşır ve web değişikliklerini de ancak yeni App Store sürümüyle alır. `.github/workflows/android-build.yml` ile CI'da APK/AAB üretilir; Play Store'da kapalı test aşamasında.
