@@ -683,11 +683,10 @@ const STRINGS = {
     info_no_speech_support: 'Tarayıcı ses tanımayı desteklemiyor. Chrome veya Edge kullanmayı dene.',
     info_no_speech_native: 'Bu cihazda konuşma tanıma kullanılamıyor. Lütfen tekrar dene ya da farklı bir cihazla dene.',
     info_press_next: 'İleri butonuna basabilirsin! ➡️',
-    info_listening: 'Seni dinliyorum... 🎙️',
     info_no_sound: 'Sesi duymadım, tekrar dene!',
     mic_hint_wait: 'Önce soruyu dinle, sonra mikrofona bas.',
     mic_hint_speaking: 'Ben konuşuyorum, bitince sıra sende.',
-    mic_hint_listening: 'Seni dinliyorum, konuşabilirsin.',
+    mic_hint_listening: 'Seni dinliyorum, bitince mikrofona bas.',
     info_repeat_please: 'Duyamadım, tekrar eder misin?',
     therapy_session_end: 'Seninle konuşmak harikaydı! Hadi şimdi yeni bir videoya bakalım!',
     city_open_area: '{label} alanını aç',
@@ -1669,11 +1668,10 @@ const STRINGS = {
     info_no_speech_support: 'Your browser does not support speech recognition. Try Chrome or Edge.',
     info_no_speech_native: 'Speech recognition is not available on this device. Please try again or use a different device.',
     info_press_next: 'You can press the next button! ➡️',
-    info_listening: "I'm listening... 🎙️",
     info_no_sound: "I didn't hear you, try again!",
     mic_hint_wait: 'Listen to the question first, then press the microphone.',
     mic_hint_speaking: "I'm talking, it's your turn next.",
-    mic_hint_listening: "I'm listening, go ahead.",
+    mic_hint_listening: "I'm listening, press the microphone when you're done.",
     info_repeat_please: "I couldn't hear that, can you say it again?",
     therapy_session_end: "It was great talking with you! Let's look at a new video now!",
     city_open_area: 'Open the {label} area',
@@ -5267,7 +5265,12 @@ function micLockedHint() {
 }
 
 async function rec() {
-    if (isMicLocked()) { micLockedHint(); return; }
+    if (isMicLocked()) {
+        const b = document.getElementById('micBtn');
+        if (b && b.classList.contains('listening') && _speechStopper) { _speechStopper(); return; }
+        micLockedHint();
+        return;
+    }
     clearTimeout(idleTimer);
     if (isProcessingTherapySpeech) return;
     const micBtn = document.getElementById('micBtn');
@@ -5279,10 +5282,10 @@ async function rec() {
     }
     setMicLocked(true);
     micBtn.classList.add('listening');
-    infoEl.innerText = t('info_listening');
+    infoEl.innerText = t('mic_hint_listening');
     let speech = '';
     try {
-        speech = await recognizeSpeechOnce();
+        speech = await recognizeSpeechOnce(SPEECH_TIMING[currentTherapyLevelKey] || SPEECH_TIMING.sentence);
     } finally {
         micBtn.classList.remove('listening');
     }
@@ -6455,7 +6458,7 @@ async function renderObjResultsSummary() {
  * yoksa Web Speech API'yi kullanır. Belirli bir ekranın DOM elemanlarına bağlı
  * değildir — tanınan metni (veya boş string) döndürür.
  */
-function _recognizeSpeechOnceIos(native) {
+function _recognizeSpeechOnceIos(native, timing) {
     return new Promise((resolve) => {
         let latest = '';
         let done = false;
@@ -6470,13 +6473,14 @@ function _recognizeSpeechOnceIos(native) {
             try { Promise.resolve(native.removeAllListeners()).catch(() => {}); } catch (_) {}
             resolve(latest.trim());
         };
-        hardTimer = setTimeout(finish, 8000);
+        _speechStopper = finish;
+        hardTimer = setTimeout(finish, timing.maxMs);
         try {
             native.addListener('partialResults', (data) => {
                 if (data && Array.isArray(data.matches) && data.matches[0]) {
                     latest = data.matches[0];
                     clearTimeout(silenceTimer);
-                    silenceTimer = setTimeout(finish, 1800);
+                    silenceTimer = setTimeout(finish, timing.silenceMs);
                 }
             });
         } catch (_) {}
@@ -6492,7 +6496,23 @@ function _recognizeSpeechOnceIos(native) {
     });
 }
 
-async function recognizeSpeechOnce() {
+// Konuşma pratiğinde bekleme düzeye göre: uzun anlatımda çocuk düşünmek için durur.
+// silenceMs: son sözden sonra ne kadar sessizlikte biter (iPhone ve Chrome'da);
+// Android uygulamasında bu süreyi telefonun ses tanıması belirler.
+const SPEECH_TIMING = {
+    word: { silenceMs: 1800, maxMs: 8000 },
+    sentence: { silenceMs: 2500, maxMs: 10000 },
+    tell: { silenceMs: 3500, maxMs: 15000 }
+};
+// Dinleme sürerken erken bitirmek için (mikrofona yeniden basınca)
+let _speechStopper = null;
+
+async function recognizeSpeechOnce(timing) {
+    timing = timing || SPEECH_TIMING.word;
+    try { return await _recognizeSpeechOnce(timing); } finally { _speechStopper = null; }
+}
+
+async function _recognizeSpeechOnce(timing) {
     const native = _getNativeSpeech();
     if (native) {
         try {
@@ -6503,7 +6523,9 @@ async function recognizeSpeechOnce() {
                 trackMicPerm(!(perm && perm.speechRecognition === 'denied'));
                 if (perm && perm.speechRecognition === 'denied') return '';
             } catch (_) {}
-            if (Capacitor.getPlatform() === 'ios') return await _recognizeSpeechOnceIos(native);
+            if (Capacitor.getPlatform() === 'ios') return await _recognizeSpeechOnceIos(native, timing);
+            // Android: stop() dinlemeyi bitirir, start() o ana kadar duyulanla döner
+            _speechStopper = () => { try { native.stop().catch(() => {}); } catch (_) {} };
             const res = await native.start({
                 language: _lang === 'en' ? 'en-US' : 'tr-TR',
                 maxResults: 1, partialResults: false, popup: false
@@ -6519,23 +6541,42 @@ async function recognizeSpeechOnce() {
     return new Promise((resolve) => {
         const recognition = new SpeechRecognition();
         recognition.lang = _lang === 'en' ? 'en-US' : 'tr-TR';
-        recognition.interimResults = false;
         recognition.maxAlternatives = 1;
-        recognition.continuous = false;
+        // Masaüstü Chrome: sürekli dinler, sessizliği biz sayarız. Safari'de ve Android
+        // tarayıcısında sürekli mod güvenilir değil (sonuçları tekrarlıyor), orada tarayıcı karar verir.
+        const own = !isSafari && !/Android/i.test(navigator.userAgent);
+        recognition.interimResults = own;
+        recognition.continuous = own;
         let done = false;
-        const finish = (val) => { if (done) return; done = true; try { recognition.stop(); } catch (_) {} resolve(val); };
+        let heard = '';
+        let silenceTimer = null;
+        const finish = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(silenceTimer);
+            clearTimeout(hardTimer);
+            try { recognition.stop(); } catch (_) {}
+            resolve(heard.trim());
+        };
         recognition.onresult = (e) => {
             trackMicPerm(true);
-            const text = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
-            finish((text || '').trim());
+            let text = '';
+            for (let i = 0; i < e.results.length; i++) {
+                if (e.results[i] && e.results[i][0]) text += e.results[i][0].transcript;
+            }
+            heard = text;
+            if (!own) { finish(); return; }
+            clearTimeout(silenceTimer);
+            silenceTimer = setTimeout(finish, timing.silenceMs);
         };
         recognition.onerror = (e) => {
             if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) trackMicPerm(false);
-            finish('');
+            finish();
         };
-        recognition.onend = () => finish('');
-        setTimeout(() => finish(''), isSafari ? 6000 : 8000);
-        try { recognition.start(); } catch (_) { finish(''); }
+        recognition.onend = finish;
+        const hardTimer = setTimeout(finish, isSafari ? Math.min(6000, timing.maxMs) : timing.maxMs);
+        _speechStopper = finish;
+        try { recognition.start(); } catch (_) { finish(); }
     });
 }
 
