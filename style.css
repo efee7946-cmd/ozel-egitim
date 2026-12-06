@@ -39,9 +39,9 @@
     --lh-body: 1.5;
 
     /* ---- Renk: marka (kırmızı). Beyaz yazıyla en az 4.5:1 ---- */
-    --color-primary: #e90c22;        /* 4.6:1 beyaz üzerinde (sınırda) */
+    --color-primary: #d90b20;        /* 5.2:1 beyaz, 4.7:1 sayfa zemini üzerinde */
     --color-primary-strong: #a30716; /* üzerine gelince, basılıyken, 8.1:1 */
-    --color-primary-soft: #fafafa;   /* seçili zemin, vurgu kutusu; beyaza çok yakın, ana renk bu zeminde 4.4:1 */
+    --color-primary-soft: #fafafa;   /* seçili zemin, vurgu kutusu; beyaza çok yakın, ana renk bu zeminde 5.0:1 */
     --color-primary-end: #a81515;    /* geçişin ikinci ucu, 7.5:1 */
     --grad-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-end) 100%);
 
