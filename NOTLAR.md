@@ -1,0 +1,43 @@
+# Çalışma günlüğü
+
+Her oturumun sonunda bir kayıt eklenir. **En yeni kayıt en üstte.**
+
+Kayıt şablonu:
+
+```
+## YYYY-AA-GG · Kim çalıştı
+**Ne yapıldı**
+- <kısa hash> Açıklama
+**Kararlar**
+- ...
+**Yarım kalan işler**
+- [ ] ...
+```
+
+---
+
+## 2026-12-06 · Efe Erman ve Claude Code: sağlık verisi kaldırıldı, iOS 1.6.2 incelemede
+
+**Ne yapıldı**
+- 4a1f684, 97eb52d: Almanca hazır cevaplar ve dil seçici push edildi. Sonra Almanca işi bırakıldı.
+- becc24d: Sağlık verisi artık toplanmıyor. Destek düzeyi ve tanı adımları sihirbazdan çıktı (3 adım kaldı). Etiketler ve BEP rapor satırları da kaldırıldı. `purgeOldHealthData()` eski `bep_profile_<kullanıcı>` kaydını cihazdan ve buluttan bir kez siliyor. Gizlilik metinlerinde artık "sağlık verisi toplanmaz" yazıyor. Service worker sürümü `yildizcan-shell-v40` yapıldı. 22 node ve 10 Playwright testi geçti.
+- 29bafc6: iOS `MARKETING_VERSION` 1.6.2 yapıldı.
+- App Store Connect:
+  - 1.6.2'ye derleme 114 bağlandı.
+  - TR, ABD, İngiltere, Avustralya ve Kanada için ad, alt başlık, anahtar kelime, sürüm notu ve açıklamanın son cümlesi girildi.
+  - TR ve EN tanıtım videoları kaldırıldı.
+- App Privacy: Health ve Sensitive Info etiketten kaldırıldı ve yayınlandı. Kalan 9 veri türü aynı.
+- App Compliance: Çin anakarası satıştan çıkarıldı (174 ülke kaldı). Bu yüzden Security Assessment ve AIGC beyanları artık gerekmiyor.
+- 1.6.2 incelemeye gönderildi; durumu "Waiting for Review". Onaylanınca otomatik olarak herkese aynı anda yayınlanacak.
+
+**Kararlar**
+- Almanca yapılmayacak. Kod gizli kalıyor (yalnızca `lms_lang='de'` ile açılır).
+- Destek düzeyi ve tanı sorulmayacak; bu bilgi uygulamanın işleyişini değiştirmiyordu.
+- Mağaza sayfası yalnızca Türkçe ve İngilizce konuşulan ülkeler için açıldı. Başka diller, uygulama çevrildikten sonra açılacak.
+- Çin anakarasında satış yok (ICP kaydı yok).
+
+**Yarım kalan işler**
+- [ ] 1.6.2 yayına çıkınca telefonda açıp dene. TestFlight'ta denenmeden gönderildi.
+- [ ] Yayından 2-3 hafta sonra arama sıralamalarını yeniden ölç (TR, ABD, İngiltere).
+- [ ] `privacy.html`'deki "öğrenci verisi için açık rıza zorunludur" cümlesi eski, düzeltilmedi.
+- [ ] Android için yeni mağaza derlemesi (durum çubuğu eklentisi `@capacitor/status-bar` için).
