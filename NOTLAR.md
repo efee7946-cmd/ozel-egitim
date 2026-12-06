@@ -29,6 +29,8 @@ Kayıt şablonu:
 - App Privacy: Health ve Sensitive Info etiketten kaldırıldı ve yayınlandı. Kalan 9 veri türü aynı.
 - App Compliance: Çin anakarası satıştan çıkarıldı (174 ülke kaldı). Bu yüzden Security Assessment ve AIGC beyanları artık gerekmiyor.
 - 1.6.2 incelemeye gönderildi; durumu "Waiting for Review". Onaylanınca otomatik olarak herkese aynı anda yayınlanacak.
+- 42fab25: Bu günlük dosyası (NOTLAR.md) oluşturuldu.
+- 44b0b85: Gizlilik metni. `privacy.html`'deki "açık rıza zorunludur" cümlesi yerine "veli girer, hizmetin sunulması için işlenir (KVKK md. 5/2-c)" yazıldı. `gizlilik.html`'deki çocuk verileri listesinden "eğitim düzeyi" çıkarıldı. İngilizce metinler zaten doğruydu. Push edildi.
 
 **Kararlar**
 - Almanca yapılmayacak. Kod gizli kalıyor (yalnızca `lms_lang='de'` ile açılır).
