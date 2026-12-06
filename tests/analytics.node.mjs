@@ -72,3 +72,31 @@ test('rapor yalnızca okur ve cihaz kimliği döndürmez', async () => {
         assert.ok(!/SELECT\s+device\b/i.test(c.sql.replace(/SELECT DISTINCT device FROM/g, '')), 'cihaz kimliği seçilmemeli');
     }
 });
+
+test('yolculuk: cihaz kimliği çıkmaz, cihazlar ilk açılış sırasıyla numaralanır', async () => {
+    const { readJourneys, shapeJourneys } = await import('../api/_analytics.js');
+    const rows = [
+        { device: 'gizli-a', day: '2026-12-06', at: 0, platform: 'android', is_guest: false, event: 'app_open', detail: 'first', value: null },
+        { device: 'gizli-a', day: '2026-12-06', at: 12, platform: 'android', is_guest: true, event: 'guest_start', detail: 'server', value: null },
+        { device: 'gizli-a', day: '2026-12-06', at: 95, platform: 'android', is_guest: true, event: 'session_end', detail: 'left', value: 3 },
+        { device: 'gizli-b', day: '2026-12-06', at: 0, platform: 'web', is_guest: false, event: 'app_open', detail: 'first', value: null },
+        { device: 'gizli-b', day: '2026-12-06', at: 30, platform: 'web', is_guest: false, event: 'screen', detail: 'auth-screen', value: null },
+    ];
+    const out = shapeJourneys(rows);
+    assert.equal(out.length, 2);
+    assert.deepEqual(out.map((j) => j.n), [1, 2]);
+    assert.equal(out[0].platform, 'android');
+    assert.equal(out[0].guest, true);
+    assert.deepEqual(out[0].steps.map((s) => s.at), [0, 12, 95]);
+    assert.equal(out[0].steps[2].label, 'Konuşma seansından çıktı (3 cevaptan sonra)');
+    assert.equal(out[1].steps[1].label, 'Ekran: Giriş / kayıt');
+    assert.ok(!JSON.stringify(out).includes('gizli-'), 'cihaz kimliği çıktıda olmamalı');
+
+    const calls = [];
+    const run = async (sql, params) => { calls.push({ sql, params }); return sql.includes('to_regclass') ? [{ ok: true }] : rows; };
+    const r = await readJourneys(run, undefined);
+    assert.equal(r.days, 1, 'varsayılan dönem 1 gün');
+    assert.equal(r.journeys.length, 2);
+    assert.ok(!/to_char\([^)]*HH/.test(calls[1].sql), 'saat dönmemeli');
+    assert.ok(!JSON.stringify(r).includes('gizli-'));
+});

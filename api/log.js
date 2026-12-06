@@ -26,7 +26,7 @@ async function ensureTable() {
     _tableEnsured = true;
 }
 
-// Kullanım ölçümü. Kişisel veri yok: cihaz kimliği uygulamanın kendi rastgele
+// Kullanım ölçümü. Takma kimlikli (KVKK açısından kişisel veri sayılır): cihaz kimliği uygulamanın kendi rastgele
 // kimliğinin pepper'lı hash'i, IP saklanmaz, hesapla ilişkilendirilmez. 90 gün tutulur.
 let _eventsEnsured = false;
 async function ensureEventsTable() {

@@ -16,7 +16,7 @@ import { query } from './_db.js';
 import { allowOrigin } from './_cors.js';
 import { readDataKey, decryptAppData } from './_dataKey.js';
 import { ensureAiRepliesTable, cleanupOldAiReplies } from './_aiLog.js';
-import { readAnalytics } from './_analytics.js';
+import { readAnalytics, readJourneys } from './_analytics.js';
 
 function cors(req, res) {
     allowOrigin(req, res);
@@ -373,7 +373,12 @@ export default async function handler(req, res) {
             return res.json(await readAnalytics((sql, params) => query(sql, params), req.query.days));
         }
 
-        return res.status(400).json({ error: 'Geçersiz resource', valid: ['users', 'students', 'student', 'sessions', 'stats', 'content', 'aireplies', 'analytics'] });
+        // Yeni cihazların adımları: cihaz kimliği ve saat yok, hesapla eşleştirilmez. ?days=1..90
+        if (resource === 'journeys') {
+            return res.json(await readJourneys((sql, params) => query(sql, params), req.query.days));
+        }
+
+        return res.status(400).json({ error: 'Geçersiz resource', valid: ['users', 'students', 'student', 'sessions', 'stats', 'content', 'aireplies', 'analytics', 'journeys'] });
 
     } catch (err) {
         console.error('Admin error:', err);

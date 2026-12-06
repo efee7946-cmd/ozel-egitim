@@ -1,7 +1,8 @@
 // Kullanım ölçümü raporu: analytics_events tablosunu yalnızca OKUR.
 // İki yerden kullanılır: yönetim paneli (api/admin.js, resource=analytics) ve
 // scripts/olcum/analitik.mjs. İkisi de aynı sayıyı görsün diye sorgular tek yerde.
-// Çıktıda yalnızca sayı var: cihaz kimliği, kullanıcı adı ya da e-posta yok.
+// Çıktıda cihaz kimliği, kullanıcı adı ya da e-posta yok. readAnalytics yalnızca toplam
+// sayı verir; readJourneys yeni cihazların adımlarını "Cihaz 1, 2, …" diye numaralı verir.
 
 export const MIN_DAYS = 1;
 export const MAX_DAYS = 90;
@@ -111,4 +112,89 @@ export async function readAnalytics(run, days) {
         screens,
         sessions: sessionCounts,
     };
+}
+
+// ---- Cihaz yolculuğu ----
+// Bu dönemde ilk kez açan cihazların adımları, sırasıyla. Kişiye bağlanmasın diye:
+// cihaz kimliği dönmez (Cihaz 1, 2, …), saat dönmez (yalnızca gün ve ilk açılıştan
+// geçen saniye), hesapla eşleştirilmez.
+export const MAX_JOURNEYS = 50;
+const MAX_JOURNEY_ROWS = 5000;
+
+const JOURNEYS = `
+WITH yeni AS (
+  SELECT device, min(ts) AS t0 FROM analytics_events
+  WHERE ${W} AND event = 'app_open' AND detail = 'first'
+  GROUP BY device ORDER BY t0 DESC LIMIT ${MAX_JOURNEYS}
+)
+SELECT y.device, to_char(y.t0 AT TIME ZONE 'Europe/Istanbul', 'YYYY-MM-DD') AS day,
+  GREATEST(0, floor(extract(epoch FROM e.ts - y.t0)))::int AS at,
+  e.platform, e.is_guest, e.event, e.detail, e.value
+FROM analytics_events e JOIN yeni y USING (device)
+ORDER BY y.t0, e.ts, e.id
+LIMIT ${MAX_JOURNEY_ROWS}`;
+
+const SCREEN_LABELS = {
+    'menu-screen': 'Ana menü', 'speechmap-screen': 'Konuşma haritası', 'game-container': 'Konuşma seansı',
+    'object-screen': 'Nesne tanıma', 'aac-screen': 'AAC', 'schedule-screen': 'Günlük program',
+    'store-screen': 'Mağaza', 'analysis-screen': 'Analiz', 'login-screen': 'Öğrenci seçimi',
+    'student-setup-screen': 'Profil sihirbazı', 'auth-screen': 'Giriş / kayıt',
+};
+const LEVEL_LABELS = { word: 'Tek Kelime', sentence: 'Kısa Cümle', tell: 'Anlat Bakalım', emotions: 'Duygular' };
+
+export function journeyLabel(event, detail, value) {
+    switch (event) {
+        case 'app_open': return detail === 'first' ? 'Uygulamayı ilk kez açtı' : 'Uygulamayı yeniden açtı';
+        case 'intro_step': return `Tanıtım ${detail}. sayfa`;
+        case 'intro_skip': return 'Tanıtımı atladı';
+        case 'welcome': return { shown: 'Karşılama ekranı', guest: 'Karşılamada misafir girişi seçti', login: 'Karşılamada giriş yapmayı seçti' }[detail] || 'Karşılama';
+        case 'guest_start': return 'Misafir olarak başladı';
+        case 'login_ok': return 'Giriş yaptı';
+        case 'register_step': return { email: 'Kayıt: e-posta adımı', password: 'Kayıt: şifre adımı', username: 'Kayıt: kullanıcı adı adımı' }[detail] || 'Kayıt adımı';
+        case 'register_ok': return 'Hesap oluşturdu';
+        case 'verify_ok': return 'E-postayı doğruladı';
+        case 'verify_exit': return 'E-posta doğrulamadan çıktı';
+        case 'wiz_step': return `Profil sihirbazı ${detail}. adım`;
+        case 'wiz_done': return 'Profili oluşturdu';
+        case 'screen': return 'Ekran: ' + (SCREEN_LABELS[detail] || detail);
+        case 'map_tour': return detail === 'skip' ? 'Harita turunu atladı' : detail === 'done' ? 'Harita turunu bitirdi' : `Harita turu ${detail}. adım`;
+        case 'level_pick': return 'Düzey seçti: ' + (LEVEL_LABELS[detail] || detail);
+        case 'mic_perm': return detail === 'granted' ? 'Mikrofon izni verdi' : 'Mikrofon iznini reddetti';
+        case 'session_start': return 'Konuşma seansı başladı';
+        case 'session_end': return detail === 'completed'
+            ? 'Konuşma seansını bitirdi' + (value != null ? ` (${value} cevap)` : '')
+            : 'Konuşma seansından çıktı' + (value != null ? ` (${value} cevaptan sonra)` : '');
+        case 'obj_start': return 'Nesne tanıma başladı';
+        case 'obj_end': return detail === 'completed' ? 'Nesne tanımayı bitirdi' : 'Nesne tanımadan çıktı';
+        case 'aac_speak': return 'AAC ile konuştu';
+        case 'guest_limit_view': return 'Deneme bitti penceresini gördü';
+        case 'guest_cta': return 'Kayıt davetine tıkladı';
+        default: return event + (detail ? ': ' + detail : '');
+    }
+}
+
+// Satırları cihaz cihaz toplar; cihaz kimliği çıktıya girmez.
+export function shapeJourneys(rows) {
+    const byDevice = new Map();
+    for (const r of rows) {
+        let j = byDevice.get(r.device);
+        if (!j) {
+            j = { n: byDevice.size + 1, day: r.day, platforms: new Set(), guest: false, steps: [] };
+            byDevice.set(r.device, j);
+        }
+        j.platforms.add(r.platform);
+        if (r.is_guest) j.guest = true;
+        j.steps.push({ at: r.at, label: journeyLabel(r.event, r.detail, r.value) });
+    }
+    return [...byDevice.values()].map((j) => ({
+        n: j.n, day: j.day, platform: [...j.platforms].join(', '), guest: j.guest, steps: j.steps,
+    }));
+}
+
+export async function readJourneys(run, days) {
+    const d = clampDays(days, 1);
+    const exists = (await run(`SELECT to_regclass('analytics_events') IS NOT NULL AS ok`, []))[0];
+    if (!exists || !exists.ok) return { ready: false, days: d, journeys: [] };
+    const rows = await run(JOURNEYS, [d]);
+    return { ready: true, days: d, generatedAt: new Date().toISOString(), journeys: shapeJourneys(rows) };
 }
