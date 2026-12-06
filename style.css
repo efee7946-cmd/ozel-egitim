@@ -4656,41 +4656,6 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
 .login-add-form.wiz .login-emoji-picker { gap: 10px; margin-bottom: 0; }
 .login-add-form.wiz .emoji-pick-btn { width: 52px; height: 52px; font-size: var(--fs-xl); }
 
-.wiz-choice-group { display: flex; flex-direction: column; gap: 10px; }
-.wiz-choice-card {
-    position: relative;
-    display: flex; align-items: center; gap: 12px;
-    padding: 15px 16px; border-radius: var(--radius-md);
-    border: 2px solid var(--color-border); background: #f7faff;
-    cursor: pointer; transition: all .16s; user-select: none;
-}
-.wiz-choice-card input { position: absolute; opacity: 0; pointer-events: none; }
-.wiz-choice-body { flex: 1; }
-.wiz-choice-title { font-size: var(--fs-md); font-weight: 700; color: var(--color-ink); }
-.wiz-choice-mark {
-    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
-    border: 2px solid #cdd8ec;
-    display: flex; align-items: center; justify-content: center;
-    transition: all .16s;
-}
-.wiz-choice-card:has(input:checked) { border-color: var(--color-primary); background: #f2f0ff; }
-.wiz-choice-card:has(input:checked) .wiz-choice-title { color: #4a3fbf; }
-.wiz-choice-card:has(input:checked) .wiz-choice-mark { border-color: var(--color-primary); background: var(--color-primary); }
-.wiz-choice-card:has(input:checked) .wiz-choice-mark::after {
-    content: '✓'; color: #fff; font-size: var(--fs-xs); font-weight: 900;
-}
-
-.wiz-cond-grid { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
-.wiz-cond-chip {
-    display: inline-flex; align-items: center;
-    padding: 10px 16px; border-radius: var(--radius-full);
-    border: 2px solid var(--color-border); background: #f7faff;
-    font-size: var(--fs-sm); font-weight: 700; color: var(--color-muted);
-    cursor: pointer; transition: all .15s; user-select: none;
-}
-.wiz-cond-chip input { display: none; }
-.wiz-cond-chip:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-soft); color: #4a3fbf; }
-
 .wiz-summary {
     display: flex; align-items: center; gap: 14px;
     padding: 14px 16px; margin-bottom: 14px;
@@ -4704,7 +4669,6 @@ body.a11y-reduce-motion * { transition: none !important; animation: none !import
 }
 .wiz-summary-rows { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .wiz-summary-name { font-size: var(--fs-md); font-weight: 800; color: var(--color-ink); }
-.wiz-summary-meta { font-size: var(--fs-sm); color: var(--color-muted); }
 .veli-consent-label.wiz-consent {
     background: #fff7ed; border: 1.5px solid #ffe4c4; border-radius: var(--radius-md);
     padding: 12px 14px; margin: 0;
@@ -5116,14 +5080,6 @@ body.mobile-first-launch .wiz-login-link { display: block; }
 .az-identity-icon { font-size: 2rem; color: var(--color-primary); display: inline-flex; }
 .az-identity-title { font-size: 1rem; font-weight: 800; color: var(--color-ink); }
 .az-identity-sub { font-size: 1.15rem; font-weight: 700; color: var(--color-ink); }
-.az-identity-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.az-tag {
-    font-size: 0.76rem; font-weight: 700; padding: 4px 10px;
-    border-radius: 30px; white-space: nowrap;
-}
-.az-tag-level { background: var(--color-primary-soft); color: var(--color-primary); }
-.az-tag-cond { background: #fef9e7; color: #b7770d; }
-.az-tag-empty { font-size: 0.78rem; color: var(--color-muted); font-style: italic; }
 .az-session-meta { font-size: 0.78rem; color: var(--color-muted); }
 .az-metric { margin-bottom: 18px; }
 .az-metric:last-of-type { margin-bottom: 12px; }
@@ -5565,8 +5521,6 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
 .veli-consent-label a { color: var(--color-primary); text-decoration: underline; font-weight: 600; }
 .veli-notice { margin: 10px 0 4px; font-size: var(--fs-sm); color: var(--color-muted); line-height: 1.5; }
 .veli-notice a { color: var(--color-primary); text-decoration: underline; font-weight: 600; }
-.health-consent-box { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 8px 10px; margin: 8px 0; }
-.health-consent-title { display: block; font-size: var(--fs-xs); color: var(--color-ink); }
 
 .guest-name-hint {
     font-size: 0.78rem;
@@ -7092,13 +7046,6 @@ body.has-bottom-nav #object-screen {
     border-radius: 14px;
 }
 .auth-wiz .auth-field + .auth-field { margin-top: 12px; }
-.wiz-health-consent { margin-bottom: 12px; }
-.wiz-disabled { opacity: 0.45; pointer-events: none; }
-.az-health-delete {
-    min-height: 44px; padding: 8px 14px; border-radius: 30px;
-    border: 1.5px solid #f5c6cb; background: #fff; color: #c0392b;
-    font-size: 0.8rem; font-weight: 700; cursor: pointer;
-}
 
 /* ===================== KAYIT DAVETİ (misafir, yetişkine) ===================== */
 /* Seans sonu ekranında çocuğun kutlamasının altında durur; yetişkin içeriği:

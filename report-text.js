@@ -180,9 +180,7 @@
         const L = [];
         L.push(T('📝 BEP Dönemsel Gelişim Taslağı', '📝 IEP Periodic Progress Draft', '📝 Förderplan: Entwurf zum Entwicklungsstand'));
         L.push('');
-        L.push(T('1) Öğrenci kademesi ve gözlem özeti', '1) Student level and observation summary', '1) Förderbedarf und Beobachtungen'));
-        L.push(T(`Destek düzeyi: ${x.categoryLabel || 'Belirtilmemiş'}.`, `Support level: ${x.categoryLabel || 'Not specified'}.`, `Förderbedarf: ${x.categoryLabel || 'Nicht angegeben'}.`));
-        if (x.behaviors && x.behaviors.length) L.push(T('Aile/öğretmen tarafından belirtilen: ', 'Noted by the family/teacher: ', 'Von Familie/Fachkraft angegeben: ') + x.behaviors.join('; ') + '.');
+        L.push(T('1) Gözlem özeti', '1) Observation summary', '1) Beobachtungen'));
         const totalMin = hist.reduce((a, h) => a + (h.durationMin || 0), 0);
         const totalTurns = hist.reduce((a, h) => a + (h.totalTurns || 0), 0);
         L.push(hist.length

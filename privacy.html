@@ -20,13 +20,13 @@
 <p>YıldızCan aşağıdaki verileri toplar:</p>
 <ul>
   <li>Hesap bilgileri: kullanıcı adı ve e-posta adresi (şifre sıfırlama ve hesap doğrulama amaçlı)</li>
-  <li>Öğrenci adı, eğitim kademesi ve destek ihtiyacı bilgileri</li>
+  <li>Öğrenci adı</li>
   <li>Pratik seans kayıtları ve performans verileri</li>
   <li>Sesli konuşma verileri: mikrofon kaydı, metne çevrilmek için cihazın konuşma tanıma servisine (tarayıcıda ve Android’de genellikle Google, iOS’ta Apple) iletilir. YıldızCan ses kaydını kendi sunucusunda saklamaz; yalnızca ortaya çıkan metin kullanılır.</li>
   <li>Misafir modunda: deneme hakkının kötüye kullanılmasını önlemek için cihaz kimliğinin geri döndürülemez bir karma (hash) özeti — kimliğinizle ilişkilendirilmez; 1 yıl kullanılmazsa silinir. Uygulamayı iyileştirmek için bu kayıtta yalnızca hangi deneme adımlarına ulaşıldığı (öğrenci profilinin oluşturulması, konuşma pratiği ve nesne tanımanın denenmesi) ve zamanı tutulur; ad ya da başka bir bilgi tutulmaz.</li>
   <li>Kullanım istatistikleri: hangi ekranların açıldığı ve hangi adımlara ulaşıldığı, cihaza özel rastgele bir kimlikle ve sırasıyla; ad, e-posta, cevap ya da IP adresi tutulmaz, hesapla ilişkilendirilmez, 90 gün saklanır ve Ayarlar › Gizlilik bölümünden kapatılabilir. Üçüncü taraf analiz hizmeti kullanılmaz.</li>
 </ul>
-<p>Veriler önce cihazınızda (localStorage) saklanır; varsayılan olarak yalnızca cihazda kalır ve sunucuya gönderilmez. Veli, Ayarlar’daki “Bulut yedekleme” seçeneğini kendisi açarsa veriler hesabına özel ve şifreli olarak yurt dışındaki sunucularda (Vercel, Aiven) yedeklenir ve cihazlar arasında eşitlenir. Bu seçenek kapatıldığında buluttaki kopya silinir. Sunucuda her durumda yalnızca hesap bilgileri (kullanıcı adı, şifre özeti, e-posta) tutulur. Misafir modunda öğrenci verileri yalnızca cihazda kalır. Öğrenci verilerinin işlenmesi için veli/yasal temsilcinin açık rızası zorunludur. Destek düzeyi ve tanı gibi sağlık verileri için ayrı ve isteğe bağlı bir onay alınır; bu onay verilmezse sağlık verisi kaydedilmez ve uygulama yine çalışır. Onaylar tarih ve metin sürümüyle birlikte kayıt altına alınır. Sağlık bilgileri, analiz ekranındaki “Sağlık bilgilerini sil” düğmesiyle istenildiği an silinebilir.</p>
+<p>Veriler önce cihazınızda (localStorage) saklanır; varsayılan olarak yalnızca cihazda kalır ve sunucuya gönderilmez. Veli, Ayarlar’daki “Bulut yedekleme” seçeneğini kendisi açarsa veriler hesabına özel ve şifreli olarak yurt dışındaki sunucularda (Vercel, Aiven) yedeklenir ve cihazlar arasında eşitlenir. Bu seçenek kapatıldığında buluttaki kopya silinir. Sunucuda her durumda yalnızca hesap bilgileri (kullanıcı adı, şifre özeti, e-posta) tutulur. Misafir modunda öğrenci verileri yalnızca cihazda kalır. Öğrenci verilerinin işlenmesi için veli/yasal temsilcinin açık rızası zorunludur. Destek düzeyi, tanı gibi sağlık verileri toplanmaz.</p>
 
 <h2>2. Verilerin Kullanımı</h2>
 <p>Toplanan veriler yalnızca şu amaçlarla kullanılır:</p>
@@ -40,7 +40,6 @@
 <ul>
   <li>Hesap bilgileri, öğrenci adı ve çalışma kayıtları: istediğiniz hizmetin sunulması için sözleşmenin kurulması ve ifası (KVKK md. 5/2-c)</li>
   <li>E-posta doğrulaması, güvenlik kayıtları, misafir modundaki cihaz özeti: hizmetin güvenliği ve iyileştirilmesi için meşru menfaat (md. 5/2-f)</li>
-  <li>Destek düzeyi ve tanı bilgileri (sağlık verisi): yalnızca ayrıca verdiğiniz açık rıza (md. 6); rıza verilmezse uygulama yine çalışır</li>
 </ul>
 <p>Veriler, uygulamadaki formlara girdiğiniz bilgiler ve uygulamanın kullanımı sırasında elektronik ortamda otomatik yollarla toplanır.</p>
 

@@ -31,32 +31,10 @@ const STRINGS = {
     auth_password_repeat: 'Şifre Tekrar',
     auth_student_name: 'Öğrencinin Adı',
     auth_student_emoji: 'Öğrenci Emojisi',
-    auth_edu_level: 'Eğitim Kademesi',
-    auth_level_mild: 'Hafif – Öğretilebilir',
-    auth_level_moderate: 'Orta – Eğitilebilir',
-    auth_level_severe: 'Ağır/İleri – Desteklenen',
-    auth_diagnosis: 'Tanı / Eşlik Eden Durumlar',
-    auth_cond_osb: 'OSB',
-    auth_cond_dehb: 'DEHB',
-    auth_cond_dil: 'Dil / Konuşma',
-    auth_cond_down: 'Down Sendromu',
-    auth_cond_cp: 'Serebral Palsi',
-    auth_cond_oog: 'Öz. Öğrenme Güçlüğü',
-    auth_cond_ekolali: 'Ekolali',
-    auth_cond_stereotipik: 'Stereotipik Hareket',
     wiz_name_title: 'Öğrencinin adı ne?',
     wiz_name_sub: 'Yıldız Can ona bu adla seslenecek.',
     wiz_emoji_title: 'Bir avatar seç',
     wiz_emoji_sub: 'Öğrencinin profilinde bu simge görünecek.',
-    wiz_level_title: 'Destek düzeyi (isteğe bağlı)',
-    wiz_level_sub: 'Destek düzeyi ve tanı sağlık verisidir. Vermek zorunlu değildir; vermezsen uygulama yine çalışır.',
-    health_consent_text: 'Destek düzeyi ve tanı bilgilerinin (sağlık verisi) içeriği uyarlamak amacıyla işlenmesine açık rıza veriyorum. Rızamı istediğim zaman geri alabilirim; geri alırsam bu bilgiler silinir.',
-    health_consent_title: 'Açık rıza metni (isteğe bağlı)',
-    health_notice_pre: 'Bu bilgilerin nasıl işlendiği şurada anlatılır: ',
-    wiz_health_skipped: 'Sağlık bilgisi kaydedilmeyecek',
-    wiz_cond_title: 'Tanı / eşlik eden durumlar',
-    wiz_cond_sub: 'İstediğin kadar seç — bu adımı geçebilirsin.',
-    wiz_cond_none: 'Seçim yapılmadı',
     wiz_consent_title: 'Kaydetmeye hazır',
     wiz_consent_sub: 'Bilgileri kontrol edip kaydedebilirsiniz.',
     wiz_back: '← Geri',
@@ -98,7 +76,6 @@ const STRINGS = {
     setup_title: 'Öğrenci Bilgileri',
     setup_name: 'Öğrenci adı',
     setup_age: 'Yaş',
-    setup_level: 'Destek düzeyi',
     setup_btn: 'Başla',
     menu_greeting_default: 'Merhaba!',
     menu_therapy: 'Konuşma Pratiği',
@@ -195,7 +172,6 @@ const STRINGS = {
     add_new_student: '+ Yeni Öğrenci Ekle',
     student_placeholder: 'Öğrenci adı',
     age_label: 'Yaş',
-    level_label: 'Destek düzeyi',
     level1: 'Hafif',
     level2: 'Orta',
     level3: 'Ağır',
@@ -335,10 +311,6 @@ const STRINGS = {
     a11y_voice_label_hint: 'Her butona basıldığında sesli okur',
     // Genel / dağınık string'ler
     menu_greeting_named: 'Merhaba, {name}! 🌟',
-    profile_not_entered: 'Profil girilmemiş',
-    health_delete_btn: 'Sağlık bilgilerini sil',
-    health_delete_confirm: 'Destek düzeyi ve tanı bilgileri silinsin mi? Sağlık verisi rızanız da geri alınmış olur.',
-    health_deleted: 'Sağlık bilgileri silindi',
     update_info_btn: 'Bilgileri Güncelle',
     // Alert/Confirm/Status mesajları
     confirm_delete_account_1: 'Hesabınız ve tüm verileriniz kalıcı olarak silinecek. Bu işlem geri alınamaz. Emin misiniz?',
@@ -579,18 +551,7 @@ const STRINGS = {
     city_hospital_q10: 'Hastaneden çıkarken doktora nasıl teşekkür edersin?',
     city_hospital_qgoal10: 'nazik kapanış',
 
-    bep_cat_ogreti: 'Hafif Düzey – Öğretilebilir',
-    bep_cat_egit: 'Orta Düzey – Eğitilebilir',
-    bep_cat_destekli: 'Ağır/İleri – Desteklenen',
 
-    bep_cond_osb: 'OSB',
-    bep_cond_dehb: 'DEHB',
-    bep_cond_dil: 'Dil / Konuşma',
-    bep_cond_down: 'Down Sendromu',
-    bep_cond_cp: 'Serebral Palsi',
-    bep_cond_oog: 'Öz. Öğrenme Güçlüğü',
-    bep_cond_ekolali: 'Ekolali',
-    bep_cond_stereotipik: 'Stereotipik Hareket',
 
     object_title: 'Nesne Tanıma',
     object_rotate_hint: 'Döndürmek için sürükle',
@@ -826,7 +787,7 @@ const STRINGS = {
     analytics_toggle_hint: 'Hangi ekranların ve adımların kullanıldığını rastgele bir cihaz kimliğiyle kaydeder; uygulamayı iyileştirmemize yardım eder. Ad, cevap ya da e-posta gönderilmez.',
     sync_toggle_hint: 'Kapalıyken veriler sadece bu cihazda kalır. Açarsan yurt dışındaki sunucuda şifreli yedeklenir ve diğer cihazlarla eşitlenir.',
     sync_on_title: 'Bulut yedekleme açılsın mı?',
-    sync_on_confirm: 'Açarsanız çocuğunuzun adı, ilerlemesi ve (verdiyseniz) sağlık bilgileri şifrelenerek yurt dışındaki sunucularda (Vercel, Aiven) yedeklenir. Böylece telefon değişse de veriler kaybolmaz. İstediğiniz zaman kapatabilirsiniz; kapatınca buluttaki kopya silinir.',
+    sync_on_confirm: 'Açarsanız çocuğunuzun adı ve ilerlemesi şifrelenerek yurt dışındaki sunucularda (Vercel, Aiven) yedeklenir. Böylece telefon değişse de veriler kaybolmaz. İstediğiniz zaman kapatabilirsiniz; kapatınca buluttaki kopya silinir.',
     sync_on_btn: 'Aç',
     sync_on_done: 'Bulut yedekleme açıldı',
     sync_off_confirm: 'Buluttaki kopya silinecek ve veriler sadece bu cihazda kalacak. Telefon değişirse veya uygulama silinirse veriler kaybolur. Önce "Verilerimi İndir" ile yedek almanızı öneririz.',
@@ -1028,32 +989,10 @@ const STRINGS = {
     auth_password_repeat: 'Confirm Password',
     auth_student_name: "Student's Name",
     auth_student_emoji: 'Student Emoji',
-    auth_edu_level: 'Education Level',
-    auth_level_mild: 'Mild – Educable',
-    auth_level_moderate: 'Moderate – Trainable',
-    auth_level_severe: 'Severe – Supported',
-    auth_diagnosis: 'Diagnosis / Co-occurring Conditions',
-    auth_cond_osb: 'ASD',
-    auth_cond_dehb: 'ADHD',
-    auth_cond_dil: 'Speech / Language',
-    auth_cond_down: 'Down Syndrome',
-    auth_cond_cp: 'Cerebral Palsy',
-    auth_cond_oog: 'Learning Disability',
-    auth_cond_ekolali: 'Echolalia',
-    auth_cond_stereotipik: 'Stereotypic Movement',
     wiz_name_title: "What's the student's name?",
     wiz_name_sub: 'Yıldız Can will call them by this name.',
     wiz_emoji_title: 'Pick an avatar',
     wiz_emoji_sub: "This icon will appear on the student's profile.",
-    wiz_level_title: 'Support level (optional)',
-    wiz_level_sub: 'Support level and diagnosis are health data. Sharing them is optional; the app works without them.',
-    health_consent_text: 'I give explicit consent to processing the support level and diagnosis (health data) to adapt the content. I can withdraw it at any time; if I do, this information is deleted.',
-    health_consent_title: 'Explicit consent (optional)',
-    health_notice_pre: 'How this information is processed is explained in the ',
-    wiz_health_skipped: 'No health information will be saved',
-    wiz_cond_title: 'Diagnosis / co-occurring conditions',
-    wiz_cond_sub: 'Select as many as you like — you can skip this step.',
-    wiz_cond_none: 'None selected',
     wiz_consent_title: 'Ready to save',
     wiz_consent_sub: 'Check the details and save.',
     wiz_back: '← Back',
@@ -1094,7 +1033,6 @@ const STRINGS = {
     setup_title: 'Student Information',
     setup_name: 'Student name',
     setup_age: 'Age',
-    setup_level: 'Support level',
     setup_btn: 'Start',
     menu_greeting_default: 'Hello!',
     menu_therapy: 'Speech Practice',
@@ -1191,7 +1129,6 @@ const STRINGS = {
     add_new_student: '+ Add New Student',
     student_placeholder: 'Student name',
     age_label: 'Age',
-    level_label: 'Support level',
     level1: 'Mild',
     level2: 'Moderate',
     level3: 'Severe',
@@ -1331,10 +1268,6 @@ const STRINGS = {
     a11y_voice_label_hint: 'Reads aloud whenever a button is pressed',
     // General / misc strings
     menu_greeting_named: 'Hello, {name}! 🌟',
-    profile_not_entered: 'Profile not entered',
-    health_delete_btn: 'Delete health information',
-    health_delete_confirm: 'Delete the support level and diagnosis? This also withdraws your consent for health data.',
-    health_deleted: 'Health information deleted',
     update_info_btn: 'Update Information',
     // Alert/Confirm/Status messages
     confirm_delete_account_1: 'Your account and all your data will be permanently deleted. This action cannot be undone. Are you sure?',
@@ -1575,18 +1508,7 @@ const STRINGS = {
     city_hospital_q10: 'How do you thank the doctor when leaving the hospital?',
     city_hospital_qgoal10: 'polite closing',
 
-    bep_cat_ogreti: 'Mild Level – Educable',
-    bep_cat_egit: 'Moderate Level – Trainable',
-    bep_cat_destekli: 'Severe/Advanced – Supported',
 
-    bep_cond_osb: 'ASD',
-    bep_cond_dehb: 'ADHD',
-    bep_cond_dil: 'Language / Speech',
-    bep_cond_down: 'Down Syndrome',
-    bep_cond_cp: 'Cerebral Palsy',
-    bep_cond_oog: 'Specific Learning Disability',
-    bep_cond_ekolali: 'Echolalia',
-    bep_cond_stereotipik: 'Stereotypic Movement',
 
     object_title: 'Object Recognition',
     object_rotate_hint: 'Drag to rotate',
@@ -1822,7 +1744,7 @@ const STRINGS = {
     analytics_toggle_hint: 'Records which screens and steps are used under a random device ID, to help us improve the app. No names, answers or emails are sent.',
     sync_toggle_hint: 'When off, data stays only on this device. When on, it is backed up encrypted on servers abroad and synced with your other devices.',
     sync_on_title: 'Turn on cloud backup?',
-    sync_on_confirm: "If you turn this on, your child's name, progress and (if given) health information are backed up encrypted on servers abroad (Vercel, Aiven), so nothing is lost if you change phones. You can turn it off at any time; the cloud copy is then deleted.",
+    sync_on_confirm: "If you turn this on, your child's name and progress are backed up encrypted on servers abroad (Vercel, Aiven), so nothing is lost if you change phones. You can turn it off at any time; the cloud copy is then deleted.",
     sync_on_btn: 'Turn on',
     sync_on_done: 'Cloud backup is on',
     sync_off_confirm: 'The cloud copy will be deleted and data will stay only on this device. If you change phones or delete the app, the data is lost. We suggest saving a backup with "Export My Data" first.',
@@ -2024,32 +1946,10 @@ const STRINGS = {
     auth_password_repeat: 'Passwort bestätigen',
     auth_student_name: 'Name des Kindes',
     auth_student_emoji: 'Emoji des Kindes',
-    auth_edu_level: 'Förderbedarf',
-    auth_level_mild: 'Leicht',
-    auth_level_moderate: 'Mittel',
-    auth_level_severe: 'Hoch',
-    auth_diagnosis: 'Diagnose / Begleiterkrankungen',
-    auth_cond_osb: 'Autismus (ASS)',
-    auth_cond_dehb: 'ADHS',
-    auth_cond_dil: 'Sprache / Sprechen',
-    auth_cond_down: 'Down-Syndrom',
-    auth_cond_cp: 'Zerebralparese',
-    auth_cond_oog: 'Lernstörung',
-    auth_cond_ekolali: 'Echolalie',
-    auth_cond_stereotipik: 'Stereotype Bewegungen',
     wiz_name_title: 'Wie heißt das Kind?',
     wiz_name_sub: 'Yıldız Can spricht das Kind mit diesem Namen an.',
     wiz_emoji_title: 'Wähle ein Bild',
     wiz_emoji_sub: 'Dieses Symbol erscheint im Profil des Kindes.',
-    wiz_level_title: 'Förderbedarf (optional)',
-    wiz_level_sub: 'Förderbedarf und Diagnose sind Gesundheitsdaten. Die Angabe ist freiwillig; die App funktioniert auch ohne.',
-    health_consent_text: 'Ich willige ausdrücklich ein, dass Förderbedarf und Diagnose (Gesundheitsdaten) verarbeitet werden, um die Inhalte anzupassen. Ich kann die Einwilligung jederzeit widerrufen; dann werden diese Angaben gelöscht.',
-    health_consent_title: 'Ausdrückliche Einwilligung (optional)',
-    health_notice_pre: 'Wie diese Angaben verarbeitet werden, steht in der ',
-    wiz_health_skipped: 'Es werden keine Gesundheitsdaten gespeichert',
-    wiz_cond_title: 'Diagnose / Begleiterkrankungen',
-    wiz_cond_sub: 'Wählen Sie beliebig viele aus. Sie können diesen Schritt überspringen.',
-    wiz_cond_none: 'Nichts ausgewählt',
     wiz_consent_title: 'Bereit zum Speichern',
     wiz_consent_sub: 'Prüfen Sie die Angaben und speichern Sie.',
     wiz_back: '← Zurück',
@@ -2090,7 +1990,6 @@ const STRINGS = {
     setup_title: 'Angaben zum Kind',
     setup_name: 'Name des Kindes',
     setup_age: 'Alter',
-    setup_level: 'Förderbedarf',
     setup_btn: 'Starten',
     menu_greeting_default: 'Hallo!',
     menu_therapy: 'Sprechübung',
@@ -2187,7 +2086,6 @@ const STRINGS = {
     add_new_student: '+ Neues Kind hinzufügen',
     student_placeholder: 'Name des Kindes',
     age_label: 'Alter',
-    level_label: 'Förderbedarf',
     level1: 'Leicht',
     level2: 'Mittel',
     level3: 'Hoch',
@@ -2327,10 +2225,6 @@ const STRINGS = {
     a11y_voice_label_hint: 'Liest jede gedrückte Taste laut vor',
     // General / misc strings
     menu_greeting_named: 'Hallo, {name}! 🌟',
-    profile_not_entered: 'Kein Profil angegeben',
-    health_delete_btn: 'Gesundheitsdaten löschen',
-    health_delete_confirm: 'Förderbedarf und Diagnose löschen? Damit widerrufen Sie auch Ihre Einwilligung für Gesundheitsdaten.',
-    health_deleted: 'Gesundheitsdaten gelöscht',
     update_info_btn: 'Angaben aktualisieren',
     // Alert/Confirm/Status messages
     confirm_delete_account_1: 'Ihr Konto und alle Daten werden endgültig gelöscht. Das lässt sich nicht rückgängig machen. Sind Sie sicher?',
@@ -2571,18 +2465,7 @@ const STRINGS = {
     city_hospital_q10: 'Wie bedankst du dich bei der Ärztin, wenn du gehst?',
     city_hospital_qgoal10: 'höflich abschließen',
 
-    bep_cat_ogreti: 'Leichter Förderbedarf',
-    bep_cat_egit: 'Mittlerer Förderbedarf',
-    bep_cat_destekli: 'Hoher Förderbedarf',
 
-    bep_cond_osb: 'Autismus (ASS)',
-    bep_cond_dehb: 'ADHS',
-    bep_cond_dil: 'Sprache / Sprechen',
-    bep_cond_down: 'Down-Syndrom',
-    bep_cond_cp: 'Zerebralparese',
-    bep_cond_oog: 'Umschriebene Lernstörung',
-    bep_cond_ekolali: 'Echolalie',
-    bep_cond_stereotipik: 'Stereotype Bewegungen',
 
     object_title: 'Objekterkennung',
     object_rotate_hint: 'Zum Drehen ziehen',
@@ -2818,7 +2701,7 @@ const STRINGS = {
     analytics_toggle_hint: 'Speichert unter einer zufälligen Geräte-ID, welche Bildschirme und Schritte genutzt werden, damit wir die App verbessern können. Es werden keine Namen, Antworten oder E-Mails gesendet.',
     sync_toggle_hint: 'Aus: Die Daten bleiben nur auf diesem Gerät. An: Sie werden verschlüsselt auf Servern von Vercel und Aiven gesichert und mit Ihren anderen Geräten abgeglichen.',
     sync_on_title: 'Cloud-Sicherung einschalten?',
-    sync_on_confirm: 'Wenn Sie das einschalten, werden Name, Fortschritt und (falls angegeben) Gesundheitsdaten Ihres Kindes verschlüsselt auf Servern von Vercel und Aiven gesichert, damit beim Handywechsel nichts verloren geht. Sie können es jederzeit ausschalten; dann wird die Cloud-Kopie gelöscht.',
+    sync_on_confirm: 'Wenn Sie das einschalten, werden Name und Fortschritt Ihres Kindes verschlüsselt auf Servern von Vercel und Aiven gesichert, damit beim Handywechsel nichts verloren geht. Sie können es jederzeit ausschalten; dann wird die Cloud-Kopie gelöscht.',
     sync_on_btn: 'Einschalten',
     sync_on_done: 'Cloud-Sicherung ist an',
     sync_off_confirm: 'Die Cloud-Kopie wird gelöscht und die Daten bleiben nur auf diesem Gerät. Wenn Sie das Handy wechseln oder die App löschen, gehen die Daten verloren. Sichern Sie vorher am besten mit „Meine Daten exportieren“.',
@@ -4032,7 +3915,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 document.addEventListener('click', e => {
-    if (e.target.closest('button, .wiz-choice-card, .wiz-cond-chip')) hapticTap();
+    if (e.target.closest('button')) hapticTap();
 });
 
 function renderRoutineCard() {
@@ -8055,7 +7938,19 @@ async function applySyncPref() {
     DB.setSyncEnabled(pref === 'on' || pref === 'legacy');
 }
 
+// Destek düzeyi ve tanı Aralık 2026'dan beri toplanmıyor. Eski kayıt
+// cihazdan ve (bulut yedekleme açıksa) sunucudan bir kez silinir.
+async function purgeOldHealthData() {
+    const userId = await getCurrentUserId();
+    if (!userId || userId === 'guest') return;
+    const flag = 'lms_health_purged_' + userId;
+    try { if (localStorage.getItem(flag)) return; } catch (_) {}
+    DB.del('bep_profile_' + userId);
+    try { localStorage.setItem(flag, '1'); } catch (_) {}
+}
+
 async function syncUserDataFromCloud() {
+    await purgeOldHealthData();
     if (!DB.syncEnabled()) { updateA11yAccountSection(); return; }
     await pullAllFromCloud();
     updateA11yAccountSection();
@@ -8130,7 +8025,6 @@ async function pullAllFromCloud() {
         const changed1 = await DB.refreshKeys([
             sKey,
             'session_history_' + userId,
-            'bep_profile_' + userId,
             'active_student_' + userId,
         ]);
         if (changed1.includes(sKey)) {
@@ -8197,17 +8091,6 @@ async function continueAuthenticatedEntry(preferredStudent = null) {
     } else {
         onAuthSuccess();
     }
-}
-
-function currentBepProfileKey() {
-    const user = getActiveAuthUser();
-    return user ? 'bep_profile_' + user.username : '';
-}
-
-async function loadCurrentBepProfile() {
-    const key = currentBepProfileKey();
-    if (!key) return null;
-    return DB.getSync(key) || await DB.get(key) || null;
 }
 
 function renderLoginEmojiPicker(selectedEmoji = '🌟') {
@@ -8740,11 +8623,11 @@ function openKvkkModal(e) {
     document.getElementById('kvkkModalBody').innerHTML = isTr ? `
         <h4>Aydınlatma Metni</h4>
         <p><strong>Veri Sorumlusu:</strong> Efe Erman — İstanbul, Tuzla — yildizsiniflari@gmail.com</p>
-        <p><strong>Toplanan Veriler:</strong> Kullanıcı adı, e-posta adresi (şifre sıfırlama ve hesap doğrulama amaçlı), öğrenci adı, eğitim kademesi, destek ihtiyacı bilgileri, seans kayıtları, oturum bilgileri. Öğrenci bilgileri veli veya yasal temsilci tarafından girilir.</p>
+        <p><strong>Toplanan Veriler:</strong> Kullanıcı adı, e-posta adresi (şifre sıfırlama ve hesap doğrulama amaçlı), öğrenci adı, seans kayıtları, oturum bilgileri. Öğrenci bilgileri veli veya yasal temsilci tarafından girilir.</p>
         <p><strong>Toplama Yöntemi:</strong> Veriler, uygulamadaki formlara girdiğiniz bilgiler ve uygulamanın kullanımı sırasında elektronik ortamda otomatik yollarla toplanır.</p>
-        <p><strong>Hukuki Sebepler:</strong> Hesap bilgileri, öğrenci adı ve çalışma kayıtları, istediğiniz hizmetin sunulması için sözleşmenin kurulması ve ifası (KVKK md. 5/2-c) sebebiyle işlenir. E-posta doğrulaması, güvenlik kayıtları ve misafir modundaki cihaz özeti, hizmetin güvenliği ve iyileştirilmesi için meşru menfaat (md. 5/2-f) sebebiyle işlenir. Destek düzeyi ve tanı bilgileri (sağlık verisi) yalnızca ayrıca verdiğiniz açık rızaya (md. 6) dayanılarak işlenir; rıza verilmezse uygulama yine çalışır. Bulut yedekleme, sizin açıp kapattığınız isteğe bağlı bir özelliktir.</p>
+        <p><strong>Hukuki Sebepler:</strong> Hesap bilgileri, öğrenci adı ve çalışma kayıtları, istediğiniz hizmetin sunulması için sözleşmenin kurulması ve ifası (KVKK md. 5/2-c) sebebiyle işlenir. E-posta doğrulaması, güvenlik kayıtları ve misafir modundaki cihaz özeti, hizmetin güvenliği ve iyileştirilmesi için meşru menfaat (md. 5/2-f) sebebiyle işlenir. Destek düzeyi, tanı gibi sağlık verileri toplanmaz. Bulut yedekleme, sizin açıp kapattığınız isteğe bağlı bir özelliktir.</p>
         <p><strong>İşleme Amacı:</strong> Özel eğitim süreçlerinin takibi, BEP taslağı hazırlama, cihaz üzerinde hazır metinlerle geri bildirim verilmesi.</p>
-        <p><strong>Kayıtlar:</strong> Aydınlatma Metni’nin okunduğu beyanı hesap kaydıyla, sağlık verisi açık rızası öğrenci profiliyle birlikte tarih bilgisi olarak saklanır.</p>
+        <p><strong>Kayıtlar:</strong> Aydınlatma Metni’nin okunduğu beyanı hesap kaydıyla birlikte tarih bilgisi olarak saklanır.</p>
         <p><strong>Saklama Süresi:</strong> Hesap silinene kadar. Uygulama içi "Hesabı Sil" ile tüm veriler anında, e-posta ile iletilen silme talepleri en geç 30 gün içinde kalıcı olarak silinir. Kişisel bilgi içermeyen teknik hata kayıtları en fazla 30 gün saklanır.</p>
         <p><strong>Aktarılan Taraflar:</strong> Vercel (barındırma altyapısı), Aiven (veritabanı), Gmail SMTP (e-posta gönderimi), Pexels (görsel içerik). Seslendirme (metin okuma) kendi sunucumuzda yerel olarak yapılır; bu amaçla hiçbir veri üçüncü tarafa aktarılmaz. Seslendirmede açık kaynak ses modelleri kullanılır: Türkçe için EMA Lightning (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>); İngilizce ve Almanca için Piper (<a href="https://github.com/rhasspy/piper/blob/master/LICENSE.md" target="_blank" rel="noopener">MIT</a>) ile LibriTTS ve Multilingual LibriSpeech verileriyle eğitilmiş sesler (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Bu hizmetler yalnızca teknik işleme amacıyla kullanılmakta olup kişisel verileriniz pazarlama amaçlı üçüncü taraflarla paylaşılmamaktadır.</p>
         <p><strong>Misafir Modu:</strong> Kayıt olmadan deneme yapıldığında öğrenci bilgileri yalnızca cihazınızda saklanır, sunucuya gönderilmez. Deneme hakkının kötüye kullanılmasını önlemek için cihaz kimliğinin geri döndürülemez bir karma (hash) özeti sunucuda tutulur; bu özet kimliğinizle ilişkilendirilmez. Uygulamayı iyileştirmek için bu kayıtta yalnızca hangi deneme adımlarına ulaşıldığı (öğrenci profilinin oluşturulması, konuşma pratiği ve nesne tanımanın denenmesi) ve zamanı tutulur; ad ya da başka bir bilgi tutulmaz. Konuşma pratiğindeki geri bildirimler cihazda, önceden hazırlanmış metinlerden seçilir; çocuğun yanıtları hiçbir sunucuya veya yapay zekâ hizmetine gönderilmez.</p>
@@ -8759,11 +8642,11 @@ function openKvkkModal(e) {
     ` : `
         <h4>Privacy Notice</h4>
         <p><strong>Data Controller:</strong> Efe Erman — Istanbul, Tuzla — yildizsiniflari@gmail.com</p>
-        <p><strong>Data Collected:</strong> Username, email address (for password reset and account verification), student name, education level, support needs, practice session records, login session information. Student details are entered by the parent or legal guardian.</p>
+        <p><strong>Data Collected:</strong> Username, email address (for password reset and account verification), student name, practice session records, login session information. Student details are entered by the parent or legal guardian.</p>
         <p><strong>Collection Method:</strong> Data is collected electronically through the forms you fill in and automatically while you use the app.</p>
-        <p><strong>Legal Grounds:</strong> Account details, the student name and practice records are processed to provide the service you asked for, as necessary for the contract (KVKK Art. 5/2-c). Email verification, security logs and the guest-mode device hash are processed for the security and improvement of the service on the basis of legitimate interest (Art. 5/2-f). To improve the app, this record holds only which trial steps were reached (student profile created, speech practice or object recognition tried) and when; no name or other information is kept. Support level and diagnosis (health data) are processed only on the basis of the separate explicit consent you give (Art. 6); the app works without it. Cloud backup is an optional feature that you turn on or off.</p>
+        <p><strong>Legal Grounds:</strong> Account details, the student name and practice records are processed to provide the service you asked for, as necessary for the contract (KVKK Art. 5/2-c). Email verification, security logs and the guest-mode device hash are processed for the security and improvement of the service on the basis of legitimate interest (Art. 5/2-f). To improve the app, this record holds only which trial steps were reached (student profile created, speech practice or object recognition tried) and when; no name or other information is kept. No health data such as support level or diagnosis is collected. Cloud backup is an optional feature that you turn on or off.</p>
         <p><strong>Purpose:</strong> Tracking special education progress, IEP draft preparation, on-device feedback from pre-written texts.</p>
-        <p><strong>Records:</strong> The statement that the Privacy Notice was read is stored with the account, and the explicit consent for health data with the student profile, each with a timestamp.</p>
+        <p><strong>Records:</strong> The statement that the Privacy Notice was read is stored with the account, with a timestamp.</p>
         <p><strong>Retention:</strong> Until account deletion. In-app "Delete Account" removes all data immediately; deletion requests sent by email are fulfilled within 30 days. Technical error logs containing no personal information are kept for at most 30 days.</p>
         <p><strong>Third Parties:</strong> Vercel (hosting), Aiven (database), Gmail SMTP (email delivery), Pexels (images). Speech synthesis runs locally on our own server; no data is transferred to any third party for this purpose. Speech uses open-source voice models: EMA Lightning for Turkish (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>); Piper (<a href="https://github.com/rhasspy/piper/blob/master/LICENSE.md" target="_blank" rel="noopener">MIT</a>) for English and German, with voices trained on LibriTTS and Multilingual LibriSpeech (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). These services are used for technical processing only — your data is never shared with third parties for marketing purposes.</p>
         <p><strong>Guest Mode:</strong> When trying the app without an account, student data stays on your device only and is not sent to the server. To prevent abuse of the free trial, an irreversible hash of your device identifier is kept on the server; it is never linked to your identity. Speech practice feedback is chosen on the device from pre-written texts; the child's answers are never sent to any server or AI service.</p>
@@ -9094,7 +8977,6 @@ async function renderLoginStudents(students) {
     const statusEl = document.getElementById('loginProfileStatus');
     const nameInput = document.getElementById('loginNameInput');
     const student = _cachedLoginStudents[0] || null;
-    const profile = await loadCurrentBepProfile();
 
     if (!student) {
         wrap.innerHTML = `<div class="login-empty">
@@ -9118,21 +9000,12 @@ async function renderLoginStudents(students) {
     if (nameInput) nameInput.value = student?.name || '';
     const guestHint = document.getElementById('guestNameHint');
     if (guestHint) guestHint.style.display = isGuestUser() ? '' : 'none';
-    // Misafirin ilk profili tek adım: yalnızca ad. Avatar, destek düzeyi ve tanı kayıtta sorulur.
+    // Misafirin ilk profili tek adım: yalnızca ad. Avatar kayıtta sorulur.
     const quick = isGuestUser() && !student;
     document.getElementById('loginAddForm')?.classList.toggle('wiz-quick', quick);
     wrap.style.display = quick ? 'none' : '';
     if (saveBtn && quick) saveBtn.textContent = t('guest_start_btn');
     renderLoginEmojiPicker(student?.emoji || '🌟');
-    const healthEl = document.getElementById('loginHealthConsent');
-    if (healthEl) healthEl.checked = !!profile?.healthConsentAt;
-    document.querySelectorAll('input[name="loginLevel"]').forEach(input => {
-        input.checked = !!profile?.healthConsentAt && input.value === profile.category;
-    });
-    document.querySelectorAll('.login-cond').forEach(input => {
-        input.checked = !!profile?.healthConsentAt && Array.isArray(profile.conditions) && profile.conditions.includes(input.value);
-    });
-    wizHealthConsentChanged();
     wizReset();
 }
 
@@ -9144,24 +9017,9 @@ function selectLoginEmoji(emoji, btn) {
     btn.setAttribute('aria-pressed', 'true');
 }
 
-const WIZ_TOTAL_STEPS = 5;
+const WIZ_TOTAL_STEPS = 3;
 const CONSENT_VERSION = '2026-11-2';
 let _wizStep = 1;
-
-function wizHasHealthConsent() {
-    return !!document.getElementById('loginHealthConsent')?.checked;
-}
-
-function wizHealthConsentChanged() {
-    const on = wizHasHealthConsent();
-    const fields = document.getElementById('wizHealthFields');
-    if (fields) fields.classList.toggle('wiz-disabled', !on);
-    document.querySelectorAll('input[name="loginLevel"], .login-cond').forEach(input => {
-        input.disabled = !on;
-        if (!on) input.checked = false;
-    });
-    wizRender();
-}
 
 function wizReset() {
     _wizStep = 1;
@@ -9177,14 +9035,10 @@ function wizRender() {
     form.querySelectorAll('.wiz-step').forEach(step => {
         step.classList.toggle('active', Number(step.getAttribute('data-step')) === _wizStep);
     });
-    // Sağlık izni yoksa 4. adım atlanır; sayaç da 4 adım üzerinden sayar.
-    const skipHealth = !wizHasHealthConsent();
-    const shownTotal = skipHealth ? WIZ_TOTAL_STEPS - 1 : WIZ_TOTAL_STEPS;
-    const shownStep = skipHealth && _wizStep > 4 ? _wizStep - 1 : _wizStep;
     const bar = document.getElementById('wizProgressBar');
-    if (bar) bar.style.width = Math.round((shownStep / shownTotal) * 100) + '%';
+    if (bar) bar.style.width = Math.round((_wizStep / WIZ_TOTAL_STEPS) * 100) + '%';
     const counter = document.getElementById('wizStepCounter');
-    if (counter) counter.textContent = shownStep + ' / ' + shownTotal;
+    if (counter) counter.textContent = _wizStep + ' / ' + WIZ_TOTAL_STEPS;
 
     const quick = form.classList.contains('wiz-quick');
     const isLast = quick || _wizStep === WIZ_TOTAL_STEPS;
@@ -9210,18 +9064,10 @@ function wizRenderSummary() {
     if (!box) return;
     const name = document.getElementById('loginNameInput')?.value.trim() || '—';
     const emoji = document.getElementById('loginStudentEmoji')?.value || '🌟';
-    const health = wizHasHealthConsent();
-    const levelInput = document.querySelector('input[name="loginLevel"]:checked');
-    const levelLabel = !health ? t('wiz_health_skipped') : levelInput ? (BEP_CATEGORY_LABELS[levelInput.value] || '—') : '—';
-    const conds = [...document.querySelectorAll('.login-cond:checked')]
-        .map(c => BEP_CONDITION_LABELS[c.value] || c.value);
-    const condText = !health ? '' : conds.length ? conds.join(', ') : t('wiz_cond_none');
     box.innerHTML = `
         <div class="wiz-summary-avatar">${escapeHtml(emoji)}</div>
         <div class="wiz-summary-rows">
             <div class="wiz-summary-name">${escapeHtml(name)}</div>
-            <div class="wiz-summary-meta">${escapeHtml(levelLabel)}</div>
-            <div class="wiz-summary-meta">${escapeHtml(condText)}</div>
         </div>`;
 }
 
@@ -9244,7 +9090,6 @@ function wizNext() {
     if (document.getElementById('loginAddForm')?.classList.contains('wiz-quick')) return createStudentFromLogin();
     if (_wizStep < WIZ_TOTAL_STEPS) {
         _wizStep++;
-        if (_wizStep === 4 && !wizHasHealthConsent()) _wizStep++;
         wizRender();
     }
 }
@@ -9252,7 +9097,6 @@ function wizNext() {
 function wizPrev() {
     if (_wizStep > 1) {
         _wizStep--;
-        if (_wizStep === 4 && !wizHasHealthConsent()) _wizStep--;
         wizRender();
     }
 }
@@ -9281,17 +9125,6 @@ async function createStudentFromLogin() {
     if (saveBtn) saveBtn.disabled = true;
     if (statusEl) statusEl.textContent = existing ? t('updating_student') : t('creating_student');
     await saveStudents([student]);
-    const bepKey = currentBepProfileKey();
-    if (bepKey) {
-        const health = wizHasHealthConsent();
-        const previous = await loadCurrentBepProfile();
-        await DB.set(bepKey, health ? {
-            category: document.querySelector('input[name="loginLevel"]:checked')?.value || null,
-            conditions: [...document.querySelectorAll('.login-cond:checked')].map(c => c.value),
-            healthConsentAt: previous?.healthConsentAt || new Date().toISOString(),
-            consentVersion: CONSENT_VERSION,
-        } : { category: null, conditions: [] });
-    }
     if (saveBtn) saveBtn.disabled = false;
     if (statusEl) statusEl.textContent = '';
     activeStudentId = student.id;
@@ -9329,22 +9162,6 @@ async function backFromStudentProfile() {
 // =============================================
 // ANALİZ / BEP EKRANI
 // =============================================
-const BEP_CATEGORY_LABELS = {
-    get ogreti() { return t('bep_cat_ogreti'); },
-    get egit() { return t('bep_cat_egit'); },
-    get destekli() { return t('bep_cat_destekli'); },
-};
-const BEP_CONDITION_LABELS = {
-    get osb() { return t('bep_cond_osb'); },
-    get dehb() { return t('bep_cond_dehb'); },
-    get dil() { return t('bep_cond_dil'); },
-    get down() { return t('bep_cond_down'); },
-    get cp() { return t('bep_cond_cp'); },
-    get oog() { return t('bep_cond_oog'); },
-    get ekolali() { return t('bep_cond_ekolali'); },
-    get stereotipik() { return t('bep_cond_stereotipik'); },
-};
-
 function goToAnalysis(tab) {
     requireAdultGate(async () => {
         showOnly('analysis-screen');
@@ -9372,11 +9189,9 @@ async function _populateAnalysisTab() {
         <div class="skel-line skel-full skeleton"></div>
         <div class="skel-line skel-med skeleton"></div>
         <div class="skel-line skel-short skeleton"></div>`;
-    const userId = await getCurrentUserId();
-    const profile = userId ? (await DB.get('bep_profile_' + userId) || {}) : {};
     const history = await loadReportHistory();
     document.querySelectorAll('.az-card').forEach(c => c.classList.remove('az-loading'));
-    _renderAzIdentityCard(profile);
+    _renderAzIdentityCard();
     _renderAzMetrics(history);
     _renderAzTrend(history);
 }
@@ -9481,33 +9296,11 @@ function _renderAzTrend(history) {
     svg.addEventListener('pointerleave', hideTip);
 }
 
-async function deleteHealthInfo() {
-    if (!(await showCustomConfirm(t('health_delete_confirm')))) return;
-    const userId = await getCurrentUserId();
-    if (!userId) return;
-    await DB.set('bep_profile_' + userId, { category: null, conditions: [] });
-    _renderAzIdentityCard({});
-    showToast(t('health_deleted'));
-}
-
-function _renderAzIdentityCard(profile) {
+function _renderAzIdentityCard() {
     const nameEl = document.getElementById('azStudentName');
-    const tagsEl = document.getElementById('azStudentTags');
     const metaEl = document.getElementById('azSessionMeta');
 
     if (nameEl) nameEl.textContent = activeStudentName || t('student_fallback');
-
-    if (tagsEl) {
-        const levelTag = profile.category
-            ? `<span class="az-tag az-tag-level">${BEP_CATEGORY_LABELS[profile.category] || profile.category}</span>`
-            : '';
-        const condTags = (profile.conditions || [])
-            .map(c => `<span class="az-tag az-tag-cond">${BEP_CONDITION_LABELS[c] || c}</span>`)
-            .join('');
-        const hasHealth = !!(levelTag || condTags);
-        tagsEl.innerHTML = (levelTag + condTags || `<span class="az-tag-empty">${t('profile_not_entered')}</span>`)
-            + (hasHealth ? `<button type="button" class="az-health-delete" onclick="deleteHealthInfo()">${t('health_delete_btn')}</button>` : '');
-    }
 
     if (metaEl) {
         const now = new Date().toLocaleDateString(langLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -9586,45 +9379,10 @@ async function generateBepReport() {
     btn.disabled = true;
     btn.textContent = t('bep_preparing');
 
-    const userId = await getCurrentUserId();
-    const profile = await DB.get('bep_profile_' + userId) || {};
     const history = await loadReportHistory();
-
-    const categoryLabels = {
-        ogreti: t('bep_cat_ogreti'),
-        egit: t('bep_cat_egit'),
-        destekli: t('bep_cat_destekli')
-    };
-    const conditionBehaviors = _lang === 'de' ? {
-        ekolali: 'verbale Wiederholungsmuster (Echolalie) beobachtet',
-        stereotipik: 'wiederholende Bewegungsmuster beobachtet',
-        dehb: 'Schwierigkeiten bei Aufmerksamkeitsspanne und Impulskontrolle beobachtet',
-        dil: 'braucht Unterstützung in der Sprach- und Sprechentwicklung',
-        down: 'braucht individuelle Unterstützung in der kognitiven und sprachlichen Entwicklung',
-        cp: 'braucht Unterstützung bei der motorischen Koordination',
-        oog: 'erhält Unterstützung bei einer spezifischen Lernstörung'
-    } : _lang === 'en' ? {
-        ekolali: 'verbal repetition patterns observed',
-        stereotipik: 'repetitive movement patterns observed',
-        dehb: 'difficulty with attention span and impulse control observed',
-        dil: 'needs support in language and speech development',
-        down: 'needs individualized support in cognitive and language development',
-        cp: 'needs motor coordination support',
-        oog: 'receiving support for specific learning difficulty'
-    } : {
-        ekolali: 'sözel tekrarlama örüntüleri gözlemleniyor',
-        stereotipik: 'tekrarlayıcı hareket örüntüleri gözlemleniyor',
-        dehb: 'dikkat süresi ve dürtü kontrolünde güçlük gözlemleniyor',
-        dil: 'dil ve konuşma gelişiminde destek ihtiyacı var',
-        down: 'bilişsel ve dil gelişiminde bireyselleştirilmiş destek gerekiyor',
-        cp: 'motor koordinasyon desteği gerekiyor',
-        oog: 'özgül öğrenme güçlüğüne yönelik destek uygulanıyor'
-    };
 
     const needs = window.ReportText.categoryNeeds(_adaptiveCategories());
     const rawText = window.ReportText.bep({
-        categoryLabel: categoryLabels[profile.category] || '',
-        behaviors: (profile.conditions || []).map(c => conditionBehaviors[c] || c),
         history,
         metrics: window._azMetrics || {},
         hardest: needs && needs.rows.length > 1 ? needs.hardest.label : '',

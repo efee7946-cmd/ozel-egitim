@@ -131,16 +131,11 @@ test.describe('Kayıt, giriş ve veri eşitleme akışları', () => {
     await page.evaluate(() => document.getElementById('loginForm').requestSubmit());
     await page.waitForSelector('#login-screen', { state: 'visible' });
 
-    // Sağlık verisi ayrı, isteğe bağlı onayla açılır; varsayılan seçim yoktur
+    // Sihirbaz üç adım: ad, avatar, onay. Sağlık verisi (destek düzeyi, tanı) sorulmaz.
     await page.fill('#loginNameInput', 'Sync Çocuk');
     for (let i = 0; i < 2; i++) await page.click('#wizNextBtn');
-    await expect(page.locator('input[name="loginLevel"]:checked')).toHaveCount(0);
-    await expect(page.locator('input[name="loginLevel"][value="ogreti"]')).toBeDisabled();
-    await page.check('#loginHealthConsent');
-    await page.click('label.wiz-choice-card:has(input[value="ogreti"])');
-    await page.click('#wizNextBtn');
-    await page.click('label.wiz-cond-chip:has(input[value="osb"])');
-    await page.click('#wizNextBtn');
+    await expect(page.locator('#wizStepCounter')).toHaveText('3 / 3');
+    await expect(page.locator('#loginHealthConsent')).toHaveCount(0);
     // Öğrenci verisi için ayrı rıza kutusu yok, kaydet doğrudan çalışır
     await expect(page.locator('#loginVeliConsent')).toHaveCount(0);
     await page.click('#loginSaveBtn');
@@ -161,10 +156,7 @@ test.describe('Kayıt, giriş ve veri eşitleme akışları', () => {
     expect(student.name).toBe('Sync Çocuk');
     expect(Date.parse(student.noticeAt)).toBeGreaterThan(0);
     expect(student.noticeVersion).toBeTruthy();
-    const bep = await page.evaluate(() => window.DB.getSync('bep_profile_demo'));
-    expect(bep.category).toBe('ogreti');
-    expect(bep.conditions).toEqual(['osb']);
-    expect(Date.parse(bep.healthConsentAt)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => window.DB.getSync('bep_profile_demo'))).toBeFalsy();
   });
 
   test('bulut yedekleme açıksa veri sunucuya yalnızca şifreli gider', async ({ page }) => {
@@ -181,7 +173,7 @@ test.describe('Kayıt, giriş ve veri eşitleme akışları', () => {
       req.method() === 'POST' && req.url().endsWith('/api/data')
       && (req.postData() || '').includes('"key":"students_demo"'));
     await page.fill('#loginNameInput', 'Sync Çocuk');
-    for (let i = 0; i < 3; i++) await page.click('#wizNextBtn');
+    for (let i = 0; i < 2; i++) await page.click('#wizNextBtn');
     await page.click('#loginSaveBtn');
 
     const wire = (await studentsPost).postDataJSON();
@@ -223,7 +215,7 @@ test.describe('Kayıt, giriş ve veri eşitleme akışları', () => {
     await page.evaluate(() => document.getElementById('loginForm').requestSubmit());
     await page.waitForSelector('#login-screen', { state: 'visible' });
     await page.fill('#loginNameInput', 'Yedek Çocuk');
-    for (let i = 0; i < 3; i++) await page.click('#wizNextBtn');
+    for (let i = 0; i < 2; i++) await page.click('#wizNextBtn');
     await page.click('#loginSaveBtn');
     await page.waitForSelector('#speechmap-screen', { state: 'visible', timeout: 8000 });
 
@@ -274,19 +266,28 @@ test.describe('Kayıt, giriş ve veri eşitleme akışları', () => {
     await page.evaluate(() => document.getElementById('loginForm').requestSubmit());
     await page.waitForSelector('#login-screen', { state: 'visible' });
 
-    // Sağlık onayı verilmezse tanı adımı atlanır ve sağlık verisi kaydedilmez
+    // Sihirbaz üç adım; sağlık verisi kaydedilmez
     await page.fill('#loginNameInput', 'Offline Çocuk');
-    for (let i = 0; i < 3; i++) await page.click('#wizNextBtn');
-    await expect(page.locator('#wizStepCounter')).toHaveText('4 / 4'); // sağlık adımı atlanınca toplam 4
+    for (let i = 0; i < 2; i++) await page.click('#wizNextBtn');
+    await expect(page.locator('#wizStepCounter')).toHaveText('3 / 3');
     await page.click('#loginSaveBtn');
 
     // Bulut kapalı olsa da ilk pratik akışı açılır ve veri cihazda durur
     await page.waitForSelector('#speechmap-screen', { state: 'visible', timeout: 8000 });
     const bep = await page.evaluate(() => window.DB.getSync('bep_profile_demo'));
-    expect(bep).toEqual({ category: null, conditions: [] });
+    expect(bep).toBeFalsy();
     const stored = await page.evaluate(() => localStorage.getItem('lms_students_demo'));
     expect(stored.startsWith('ENC1:')).toBe(true);
     const student = await page.evaluate(() => window.DB.getSync('students_demo')[0]);
     expect(student.name).toBe('Offline Çocuk');
+
+    // Eski sürümden kalan destek düzeyi / tanı kaydı bir kez silinir
+    await page.evaluate(async () => {
+      await window.DB.set('bep_profile_demo', { category: 'egit', conditions: ['osb'] });
+      localStorage.removeItem('lms_health_purged_demo');
+      await purgeOldHealthData();
+    });
+    expect(await page.evaluate(() => window.DB.getSync('bep_profile_demo'))).toBeFalsy();
+    expect(await page.evaluate(() => localStorage.getItem('lms_bep_profile_demo'))).toBeNull();
   });
 });
