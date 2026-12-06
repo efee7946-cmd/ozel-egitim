@@ -1,10 +1,21 @@
 {
+  "_note": "Piper sesleri. Her ses ticari kullanıma açık olmalı: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md . Motor rhasspy/piper 2023.11.14-2 olduğu için onnx.json içinde piper_version 1.5+ ve vowel_clusters olan sesler çalışmaz. Modeller pakete girmez (Vercel 250 MB sınırı); sunucu ilk kullanımda indirir (api/_piper.js).",
   "voices": {
     "en": {
-      "id": "en_US-lessac-medium",
-      "onnxUrl": "https://raw.githubusercontent.com/efee7946-cmd/ozel-egitim/piper-models/en_US-lessac-medium.onnx",
-      "jsonUrl": "https://raw.githubusercontent.com/efee7946-cmd/ozel-egitim/piper-models/en_US-lessac-medium.onnx.json",
-      "length_scale": 1.15
+      "id": "en_US-libritts-high",
+      "onnxUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_US/libritts/high/en_US-libritts-high.onnx",
+      "jsonUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_US/libritts/high/en_US-libritts-high.onnx.json",
+      "speaker": 0,
+      "length_scale": 1.15,
+      "credit": "LibriTTS (CC BY 4.0)"
+    },
+    "de": {
+      "id": "de_DE-mls-medium",
+      "onnxUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/de/de_DE/mls/medium/de_DE-mls-medium.onnx",
+      "jsonUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/de/de_DE/mls/medium/de_DE-mls-medium.onnx.json",
+      "speaker": 7,
+      "length_scale": 1.15,
+      "credit": "Multilingual LibriSpeech (CC BY 4.0)"
     }
   },
   "ema": {

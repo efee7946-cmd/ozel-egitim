@@ -117,14 +117,13 @@ async function setup() {
             console.log('Piper binary already exists. Skipping download.');
         }
 
-        // 2. Setup Voice Models from config
-        // Türkçe ses EMA Lightning ile (3. adım); Piper yalnızca İngilizce için.
-        const modelFiles = [
-            { name: `${config.voices.en.id}.onnx`, url: config.voices.en.onnxUrl },
-            { name: `${config.voices.en.id}.onnx.json`, url: config.voices.en.jsonUrl }
-        ];
+        // 2. Piper sesleri (Türkçe dışı diller). Vercel'de pakete girmez (250 MB sınırı);
+        // sunucu ilk kullanımda indirir (api/_piper.js). Yerelde hepsi bin/models'e iner.
+        const modelFiles = process.env.VERCEL ? [] : Object.values(config.voices).flatMap(v => [
+            { name: `${v.id}.onnx`, url: v.onnxUrl },
+            { name: `${v.id}.onnx.json`, url: v.jsonUrl }
+        ]);
 
-        // Clean up old model files that are no longer configured to save space
         const allowedFiles = new Set(modelFiles.map(f => f.name));
         const currentFiles = fs.readdirSync(modelsDir);
         for (const file of currentFiles) {
