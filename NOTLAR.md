@@ -16,6 +16,45 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-17 · Efe Erman ve Claude Code: kullanım analizi, misafir ilk deneyimi, iOS 1.6.3 incelemede
+
+**Ne yapıldı**
+- Yönetim panelinin Kullanım sayfasından son 30 gün okundu:
+  - 22 cihaz uygulamayı açtı, 19'u yeni. Neredeyse hepsi iPhone.
+  - 18 konuşma seansı başladı, 3'ü bitti. 11 nesne tanıma başladı, 1'i bitti.
+  - Kayıt ekranına 6 kişi geldi, 2 hesap açıldı, 1 e-posta doğrulandı.
+  - Bulgular: ilk seans kendiliğinden açılıp misafirin tek hakkını harcıyordu; misafir uygulamayı yeniden açınca profilini kaybediyordu; turdaki zorunlu nesne tanıma birkaç saniyede kapatılıyordu.
+  - "Seanstan 0 cevaptan sonra çıktı" verisi yanlıştı: `turnCount` hiç artmıyordu.
+- d7735f8: Misafir ilk deneyimi.
+  - İlk seanstan önce "İlk pratik nasıl olur?" penceresi (`#firstPracticeModal`). "Başla" ilk konuyu açar, "Daha sonra" menüye götürür.
+  - Misafir hakkı (konuşma ve nesne tanıma) seans başlarken değil ilk cevapta düşer (`guestCanStart` / `guestMarkUsed`).
+  - Misafir oturumu cihazda saklanır (`lms_guest_session`). Veri ayrı bir misafir anahtarıyla şifrelenir (`lms_guest_key`), token yenilense de profil okunur. Giriş, kayıt ve çıkışta oturum unutulur.
+  - Tanıtım turu konuşmadan sonra nesne tanımayı kendisi açmaz.
+  - Kayıtta kullanıcı adı e-postadan önerilir. "Uygulamayı Keşfet" sekmelerin üstüne taşındı.
+  - Ölçüm: çıkışta gerçek cevap sayısı (`sessionAnswerCount`), AAC kartına dokunma (`aac_use`, ziyaret başına bir kez), misafir devamı (`guest_start` `resume`).
+  - Katalog, atlas ekran listesi ve misafir smoke testi güncellendi. 10 Playwright ve 33 node testi geçti.
+- Yönetim paneli e110874: Kullanım sayfasına "AAC: karta dokunulan ziyaret / cihaz" satırı.
+- 311d6f4: iOS `MARKETING_VERSION` 1.6.3. GitHub Actions'ta derleme 117 TestFlight'a yüklendi.
+- App Store Connect:
+  - 1.6.3 oluşturuldu, derleme 117 bağlandı.
+  - Sürüm notu TR, ABD, İngiltere, Avustralya ve Kanada için girildi.
+  - Dil menüsü kaydığı için yanlışlıkla Bangla eklendi, kaydedilmeden kaldırıldı.
+  - İncelemeye gönderildi; durum "Waiting for Review". Onaylanınca otomatik yayınlanacak.
+- 1.6.2 yayında.
+
+**Kararlar**
+- Ses tanıma çalışıyor (Efe doğruladı). İlk seanstaki kayıp ölçüm hatası ve akıştan kaynaklanıyordu.
+- Misafir hakkı ilk cevapla kullanılmış sayılır; cevap vermeden çıkan hakkını kaybetmez.
+- Misafir verisi kayıt olunca yeni hesaba taşınmıyor (değişmedi). Metinlerde "ilerlemeniz kaybolmaz" yazılmaz.
+
+**Yarım kalan işler**
+- [ ] 1.6.3 yayına çıkınca telefonda misafir olarak ilk açılışı dene. TestFlight'ta denenmeden gönderildi.
+- [ ] 1-2 hafta sonra Kullanım sayfasına yeniden bak: gerçek cevap sayısı, AAC kullanımı, misafirin geri dönüşü.
+- [ ] Yönetim panelini yeniden başlat ki AAC satırı görünsün.
+- [ ] 1.6.2'den kalan: arama sıralamalarını yeniden ölç, Android mağaza derlemesi, Instagram sabitleme ve videolar.
+
+---
+
 ## 2026-12-06 · Efe Erman ve Claude Code: sağlık verisi kaldırıldı, iOS 1.6.2 incelemede
 
 **Ne yapıldı**
