@@ -871,7 +871,13 @@ const STRINGS = {
     therapy_complete_stat: '{name} bugün {n} soruya cevap verdi! 👏',
     therapy_complete_show: 'Bu ekranı ailene göster 🌟',
     first_run_toast: 'Harika, hazırsınız! İlk pratik için bir konu seçin 🎤',
-    first_run_auto_toast: 'Hadi başlayalım! İlk pratik açılıyor 🎤',
+    first_practice_title: 'İlk pratik nasıl olur?',
+    first_practice_step1: 'YıldızCan kısa bir video gösterir ve soruyu sesli sorar.',
+    first_practice_step2: 'Soru bitince mikrofona dokunun, çocuğunuz cevabını söylesin.',
+    first_practice_step3: 'YıldızCan cevaba karşılık verir ve sıradaki soruya geçer.',
+    first_practice_note: 'Deneme hakkınız ilk cevapla başlar. Cevap vermeden çıkarsanız hakkınız gitmez.',
+    first_practice_start: 'Başla',
+    first_practice_later: 'Daha sonra',
     welcome_title: "YıldızCan'a hoş geldiniz 👋",
     welcome_text: 'Çocuğunuz konuşarak pratik yapsın, kartlarla iletişim kursun. Denemek için hesap gerekmez.',
     welcome_try: 'Hemen Dene',
@@ -1828,7 +1834,13 @@ const STRINGS = {
     therapy_complete_stat: '{name} answered {n} questions today! 👏',
     therapy_complete_show: 'Show this screen to your family 🌟',
     first_run_toast: 'Great, you are all set! Pick a topic for the first practice 🎤',
-    first_run_auto_toast: "Let's go! Your first practice is starting 🎤",
+    first_practice_title: 'How does the first practice work?',
+    first_practice_step1: 'YıldızCan shows a short video and asks a question out loud.',
+    first_practice_step2: 'When the question ends, tap the microphone and let your child answer.',
+    first_practice_step3: 'YıldızCan responds to the answer and moves on to the next question.',
+    first_practice_note: 'Your free try starts with the first answer. If you leave before answering, you keep it.',
+    first_practice_start: 'Start',
+    first_practice_later: 'Later',
     welcome_title: 'Welcome to YıldızCan 👋',
     welcome_text: 'Your child practises speaking and communicates with cards. No account needed to try it.',
     welcome_try: 'Try It Now',
@@ -2785,7 +2797,13 @@ const STRINGS = {
     therapy_complete_stat: '{name} hat heute {n} Fragen beantwortet! 👏',
     therapy_complete_show: 'Zeig diesen Bildschirm deiner Familie 🌟',
     first_run_toast: 'Super, alles ist bereit! Wähle ein Thema für die erste Übung 🎤',
-    first_run_auto_toast: 'Los geht’s! Deine erste Übung beginnt 🎤',
+    first_practice_title: 'Wie läuft die erste Übung ab?',
+    first_practice_step1: 'YıldızCan zeigt ein kurzes Video und stellt eine Frage laut.',
+    first_practice_step2: 'Wenn die Frage zu Ende ist, tippen Sie auf das Mikrofon und Ihr Kind antwortet.',
+    first_practice_step3: 'YıldızCan reagiert auf die Antwort und geht zur nächsten Frage.',
+    first_practice_note: 'Ihr Probeversuch zählt ab der ersten Antwort. Wenn Sie vorher aufhören, behalten Sie ihn.',
+    first_practice_start: 'Starten',
+    first_practice_later: 'Später',
     welcome_title: 'Willkommen bei YıldızCan 👋',
     welcome_text: 'Ihr Kind übt Sprechen und kommuniziert mit Bildkarten. Zum Ausprobieren brauchen Sie kein Konto.',
     welcome_try: 'Jetzt ausprobieren',
@@ -3436,7 +3454,7 @@ async function showOnly(id, options = {}) {
             _updateBottomNav('game-container');
             return;
         }
-        track('session_end', 'left', turnCount || 0);
+        track('session_end', 'left', sessionAnswerCount);
         currentTopic = '';
         therapySessionCompleted = false;
         stopSpeech();
@@ -3608,9 +3626,10 @@ function submitParentGate() {
 
 // =============================================
 // MİSAFİR MODU — kayıt olmadan deneme: cihaz başına TOPLAM
-// 1 konuşma pratiği + 1 nesne tanıma hakkı. Hak, seans fiilen
-// başlarken düşülür; sayaç localStorage'da tutulur ve misafir
-// çıkış yapıp yeniden girse de sıfırlanmaz.
+// 1 konuşma pratiği + 1 nesne tanıma hakkı. Hak, seans başlarken değil
+// çocuk ilk cevabını verince düşer (Aralık 2026 ölçümü: cevap gelmeden
+// çıkanlar hakkını boşa harcıyordu). Sayaç localStorage'da ve sunucuda
+// tutulur; misafir çıkış yapıp yeniden girse de sıfırlanmaz.
 // =============================================
 function isGuestUser() {
     return !!(_authToken && (String(_authToken).startsWith('demo_') || String(_authToken).startsWith('guest_')));
@@ -3624,16 +3643,22 @@ function guestTrialUsed(kind) {
     return isGuestUser() && !!_guestUsed()[kind];
 }
 
-function guestTryConsume(kind) {
+function guestCanStart(kind) {
     if (!isGuestUser()) return true;
+    if (_guestUsed()[kind]) { showGuestLimitModal(kind); return false; }
+    return true;
+}
+
+function guestMarkUsed(kind) {
+    if (!isGuestUser()) return;
     const used = _guestUsed();
-    if (used[kind]) { showGuestLimitModal(kind); return false; }
+    if (used[kind]) return;
     used[kind] = Date.now();
     try { localStorage.setItem('lms_guest_used', JSON.stringify(used)); } catch {}
     if (String(_authToken).startsWith('guest_')) {
         authApi('guest_use', { token: _authToken, kind }).catch(() => {});
     }
-    return true;
+    updateGuestBanner();
 }
 
 const GUEST_PRAISE = {
@@ -3987,7 +4012,7 @@ async function maybeStartFirstPractice() {
     } catch (_) {}
 }
 
-// Misafire konu ve düzey sorulmaz: ilk konu, kelime düzeyinde kendiliğinden açılır.
+// Misafire konu ve düzey sorulmaz: ilk konu kelime düzeyinde, kısa bir anlatımdan sonra açılır.
 // Düzey seçimi kayıtlı hesapta haritadan yapılır.
 function startGuestFirstSession() {
     const state = getSpeechMapState();
@@ -3997,8 +4022,26 @@ function startGuestFirstSession() {
     }
     currentTherapyLevelKey = state.level;
     if (guestTrialUsed('therapy')) { goToTherapy(); return; }
-    showToast(t('first_run_auto_toast'));
+    const modal = document.getElementById('firstPracticeModal');
+    modal.style.display = 'flex';
+    dialogOpened(modal, firstPracticeLater, document.getElementById('firstPracticeStartBtn'));
+}
+
+function _closeFirstPracticeModal() {
+    const modal = document.getElementById('firstPracticeModal');
+    modal.style.display = 'none';
+    dialogClosed(modal, true);
+}
+
+function firstPracticeStart() {
+    _closeFirstPracticeModal();
     startMapTopic(SPEECH_MAP_TOPICS[0].key);
+}
+
+function firstPracticeLater() {
+    _closeFirstPracticeModal();
+    if (_mobileFirstLaunchActive) endMobileFirstLaunch();
+    goToMenu();
 }
 
 function updateMenuIdentity() {
@@ -4118,7 +4161,7 @@ async function goToMenu() {
         if (!confirmed) {
             return;
         }
-        track('session_end', 'left', turnCount || 0);
+        track('session_end', 'left', sessionAnswerCount);
         currentTopic = '';
         therapySessionCompleted = false;
     }
@@ -5310,6 +5353,7 @@ let isWaiting = false;
 let isProcessingTherapySpeech = false;
 let idleTimer;
 let turnCount = 0;
+let sessionAnswerCount = 0;
 
 // =============================================
 // İLERLEME & YARDIMCI FONKSIYONLAR
@@ -5871,12 +5915,13 @@ function startMapTopic(topicKey) {
         showToast(t('offline_action'));
         return;
     }
-    if (!guestTryConsume('therapy')) return;
+    if (!guestCanStart('therapy')) return;
     track('session_start');
     currentMapTopic = topic;
     currentTherapyCategoryKey = topic.category;
     currentTopic = '';
     turnCount = 0;
+    sessionAnswerCount = 0;
     currentObj = null;
     therapySessionCompleted = false;
     _mapSessionBaseline = {
@@ -6028,6 +6073,8 @@ async function processTherapySpeech(speech, source) {
     const categoryLabel = category && category.label ? category.label : t('report_other');
     if (source === 'card') sessionData.cardUsedInTherapy++;
     else sessionData.micUsedInTherapy++;
+    sessionAnswerCount++;
+    guestMarkUsed('therapy');
     addMessage(speech, "user");
     if (turnCount >= 7) {
         var final = t('therapy_session_end');
@@ -6635,9 +6682,12 @@ function _aacImgFail(img, key) {
     if (img.nextElementSibling) img.nextElementSibling.style.display = '';
 }
 
+let _aacUsedThisVisit = false;
+
 function goToAac() {
     showOnly('aac-screen');
     _aacSentence = [];
+    _aacUsedThisVisit = false;
     const boards = AACData.boards;
     if (!_aacCurrentBoardKey || !boards.find(b => b.key === _aacCurrentBoardKey)) {
         _aacCurrentBoardKey = boards[0].key;
@@ -6698,6 +6748,7 @@ function setAacBoard(boardKey) {
 }
 
 function tapAacCard(btn) {
+    if (!_aacUsedThisVisit) { _aacUsedThisVisit = true; track('aac_use'); }
     _aacSentence.push({ label: btn.dataset.label, spoken: btn.dataset.spoken });
     _aacUpdateSentenceBar();
     btn.classList.remove('tapped');
@@ -7053,7 +7104,7 @@ let _objAnimState = null, _objAnimTimer = 0, _objLoadSeq = 0;
 let _objStartRender = null, _objStopRender = null;
 
 async function goToObjectRecognition() {
-    if (!guestTryConsume('obj')) return;
+    if (!guestCanStart('obj')) return;
     track('obj_start');
     showOnly('object-screen');
     document.getElementById('objComplete').style.display = 'none';
@@ -7274,6 +7325,7 @@ function _objCheckAnswer(raw) {
         _objFeedbackShow(false, t('object_no_input'));
         return;
     }
+    guestMarkUsed('obj');
     const item = _objItems[_objIndex];
     const accepted = (item.answers[_lang] || item.answers.tr || []).map(_objNormalize);
     const correct = accepted.some(a => a && heard.includes(a));
@@ -7809,6 +7861,15 @@ async function checkAuthSession() {
         }
     } catch (e) {}
 
+    const guestSession = _readGuestSession();
+    if (guestSession) {
+        try {
+            await resumeGuestSession(guestSession);
+            hideSplash();
+            return;
+        } catch (_) {}
+    }
+
     hideSplash();
     if (isNativeMobileApp() && !localStorage.getItem('lms_mobile_first_launch_done')) {
         startMobileFirstLaunchFlow();
@@ -7845,7 +7906,43 @@ async function getGuestDeviceId() {
     return id;
 }
 
-async function continueAsGuest() {
+const GUEST_SESSION_KEY = 'lms_guest_session';
+const GUEST_DATA_KEY = 'lms_guest_key';
+const GUEST_TOKEN_MAX_AGE = 6 * 24 * 60 * 60 * 1000;
+
+function _guestDataKey(fallback) {
+    let k = null;
+    try { k = localStorage.getItem(GUEST_DATA_KEY); } catch (_) {}
+    if (!k) {
+        k = fallback;
+        try { localStorage.setItem(GUEST_DATA_KEY, k); } catch (_) {}
+    }
+    return k;
+}
+
+function _readGuestSession() {
+    try {
+        const s = JSON.parse(localStorage.getItem(GUEST_SESSION_KEY));
+        return s && typeof s.token === 'string' ? s : null;
+    } catch (_) { return null; }
+}
+
+function forgetGuestSession() {
+    try { localStorage.removeItem(GUEST_SESSION_KEY); } catch (_) {}
+}
+
+async function resumeGuestSession(saved) {
+    const fresh = Date.now() - (saved.at || 0) < GUEST_TOKEN_MAX_AGE;
+    if (!fresh || saved.token.startsWith('demo_')) return continueAsGuest('resume');
+    _authToken = saved.token;
+    _authUser = { username: 'guest', displayName: pickLang('Misafir', 'Guest', 'Gast') };
+    track('guest_start', 'resume');
+    warmTts();
+    await DB.initEncryption(_guestDataKey(saved.token)).catch(() => {});
+    await continueAuthenticatedEntry();
+}
+
+async function continueAsGuest(mode) {
     let started = null;
     try {
         const deviceId = await getGuestDeviceId();
@@ -7855,7 +7952,7 @@ async function continueAsGuest() {
 
     if (started) {
         _authToken = started.token;
-        track('guest_start', 'server');
+        track('guest_start', mode === 'resume' ? 'resume' : 'server');
         warmTts();
         // Sunucudaki hak durumu yereldekini ezer — uygulama silinip yeniden
         // kurulduğunda kota kaldığı yerden devam eder
@@ -7865,10 +7962,11 @@ async function continueAsGuest() {
         try { localStorage.setItem('lms_guest_used', JSON.stringify(used)); } catch (_) {}
     } else {
         _authToken = 'demo_' + Date.now();
-        track('guest_start', 'local');
+        track('guest_start', mode === 'resume' ? 'resume' : 'local');
     }
     _authUser = { username: 'guest', displayName: pickLang('Misafir', 'Guest', 'Gast') };
-    await DB.initEncryption(_authToken).catch(() => {});
+    try { localStorage.setItem(GUEST_SESSION_KEY, JSON.stringify({ token: _authToken, at: Date.now() })); } catch (_) {}
+    await DB.initEncryption(_guestDataKey(_authToken)).catch(() => {});
     await continueAuthenticatedEntry();
 }
 
@@ -7900,16 +7998,13 @@ async function exitMobileFirstLaunchToAuth() {
 
 function advanceMobileFirstLaunch(leavingScreen) {
     if (!_mobileFirstLaunchActive) return;
-    if (_mobileFirstLaunchStep === 1 && leavingScreen === 'game-container') {
-        _mobileFirstLaunchStep = 2;
-        showToast(t('wiz_tour_object_toast'));
-        setTimeout(() => { if (_mobileFirstLaunchActive) goToObjectRecognition(); }, 900);
-    } else if (_mobileFirstLaunchStep === 2 && leavingScreen === 'object-screen') {
-        _mobileFirstLaunchActive = false;
-        _mobileFirstLaunchStep = 0;
-        document.body.classList.remove('mobile-first-launch');
-        showToast(t('wiz_tour_done_toast'));
-    }
+    if (_mobileFirstLaunchStep === 1 && leavingScreen === 'game-container') endMobileFirstLaunch();
+}
+
+function endMobileFirstLaunch() {
+    _mobileFirstLaunchActive = false;
+    _mobileFirstLaunchStep = 0;
+    document.body.classList.remove('mobile-first-launch');
 }
 
 function onAuthSuccess() {
@@ -8186,7 +8281,18 @@ function regWizRender() {
 
 function regWizGo(step) {
     _regStep = step;
+    if (step === 3) suggestRegUsername();
     regWizRender();
+}
+
+function suggestRegUsername() {
+    const input = document.getElementById('regUsername');
+    if (!input || input.value.trim()) return;
+    const local = document.getElementById('regEmail').value.trim().split('@')[0] || '';
+    let u = local.toLocaleLowerCase('tr')
+        .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')
+        .replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30);
+    if (u.length >= 3 && /^[a-z0-9]/.test(u)) input.value = u;
 }
 
 function regStepError(step) {
@@ -8527,6 +8633,7 @@ async function handleLogin(e) {
     if (!res.ok) return showAuthError(t(res.error) || t('auth_fill_all'));
     _authToken = res.token;
     track('login_ok');
+    forgetGuestSession();
     warmTts();
     _authUser  = {
         username: username.toLowerCase(),
@@ -8586,6 +8693,7 @@ async function handleRegister(e) {
     if (!res.ok) return showAuthError(t(res.error) || t('auth_fill_all'));
     _authToken = res.token;
     track('register_ok');
+    forgetGuestSession();
     warmTts();
     _authUser  = {
         username: username.toLowerCase(),
@@ -8605,6 +8713,7 @@ async function handleRegister(e) {
 }
 
 async function authLogout() {
+    forgetGuestSession();
     if (_authToken && !_authToken.startsWith('demo_')) {
         authApi('logout', { token: _authToken });
     }

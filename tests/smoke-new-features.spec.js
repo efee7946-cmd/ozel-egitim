@@ -25,9 +25,16 @@ test.describe('Veli kapısı, misafir modu ve ilk kullanım akışı', () => {
     await page.fill('#loginNameInput', 'Deneme Çocuk');
     await page.click('#loginSaveBtn');
 
-    // Konu ve düzey sorulmadan ilk konu kendiliğinden açılır
+    // İlk konu hemen açılmaz: önce nasıl çalıştığı anlatılır, "Başla" ile açılır
+    await page.waitForSelector('#firstPracticeModal', { state: 'visible', timeout: 8000 });
+    await page.click('#firstPracticeStartBtn');
     await page.waitForSelector('#game-container', { state: 'visible', timeout: 8000 });
     await expect(page.locator('#mapLevelModal')).toBeHidden();
+    // Hak seans başlarken değil ilk cevapta düşer
+    expect(await page.evaluate(() => localStorage.getItem('lms_guest_used'))).toBeNull();
+    await page.waitForFunction(() => !!currentObj, null, { timeout: 15000 });
+    await page.evaluate(() => processTherapySpeech('merhaba', 'mic'));
+    expect(await page.evaluate(() => !!JSON.parse(localStorage.getItem('lms_guest_used')).therapy)).toBe(true);
     // Seanstan çıkış onayını atlayıp haritaya dön; ilk harita açılışında tek ipucu çıkar
     await page.evaluate(() => { window.showOnly('speechmap-screen', { skipTherapyConfirm: true }); });
     await page.waitForSelector('#speechmap-screen', { state: 'visible', timeout: 8000 });
@@ -51,9 +58,10 @@ test.describe('Veli kapısı, misafir modu ve ilk kullanım akışı', () => {
     await expect(page.locator('#routineToggleBtn')).toBeDisabled();
     await expect(page.locator('#routineStatus')).toContainText('mobil uygulamada');
 
-    // Kota: nesne tanıma 1 kez açılır, ikinci deneme limit modalına takılır
+    // Kota: nesne tanıma ilk cevapla kullanılır, ikinci deneme limit modalına takılır
     await page.click('.tile-sequence');
     await page.waitForSelector('#object-screen', { state: 'visible' });
+    await page.evaluate(() => _objCheckAnswer('bilmiyorum'));
     await page.evaluate(() => window.goToMenu());
     await page.waitForSelector('#menu-screen', { state: 'visible' });
     await page.click('.tile-sequence');
@@ -93,7 +101,8 @@ test.describe('Veli kapısı, misafir modu ve ilk kullanım akışı', () => {
     // Veli Özeti sekmesi: haftalık kart (boş durum)
     await page.click('#repTabParent');
     await expect(page.locator('#weeklySummaryCard')).toBeVisible();
-    await expect(page.locator('#weeklySummaryCard')).toContainText('Bu hafta henüz pratik yapılmadı');
+    // İlk seansta bir cevap verildiği için özet o seansı sayar
+    await expect(page.locator('#weeklySummaryCard')).toContainText('1 yanıt verdi');
 
     // Kilit açıkken analize tekrar giriş kapısız olmalı
     await page.evaluate(() => window.goToMenu());

@@ -11,7 +11,7 @@ export const EVENTS = {
     intro_step: ['1', '2', '3', '4'],
     intro_skip: null,
     welcome: ['shown', 'guest', 'login'],
-    guest_start: ['server', 'local'],
+    guest_start: ['server', 'local', 'resume'],
     login_ok: null,
     register_step: ['email', 'password', 'username'],
     register_ok: null,
@@ -28,6 +28,7 @@ export const EVENTS = {
     obj_start: null,
     obj_end: ['completed', 'left'],
     aac_speak: null,
+    aac_use: null,
     guest_limit_view: ['therapy', 'obj'],
     guest_cta: ['complete', 'modal', 'banner'],
 };

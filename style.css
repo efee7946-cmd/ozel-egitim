@@ -5283,6 +5283,12 @@ body.a11y-large-touch .pw-wrap input { min-height: 56px; }
 .recovery-modal-icon { font-size: var(--fs-2xl); margin-bottom: 8px; }
 .recovery-modal-card h3 { margin: 0 0 8px; color: var(--color-ink); }
 .recovery-modal-card p { margin: 0 0 16px; font-size: var(--fs-sm); color: var(--color-muted); line-height: 1.5; }
+.first-practice-steps {
+    margin: 0 0 14px; padding-left: 22px;
+    text-align: left; color: var(--color-ink);
+    font-size: var(--fs-sm); line-height: 1.5;
+}
+.first-practice-steps li + li { margin-top: 8px; }
 .recovery-code-box {
     background: var(--color-primary-soft); border: 2px dashed var(--color-primary);
     border-radius: var(--radius-md); padding: 16px;
@@ -6363,7 +6369,7 @@ body.has-bottom-nav #object-screen {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 14px;
+    margin: 0 0 16px;
     padding: 12px 16px;
     background: linear-gradient(135deg, #f0fbf9 0%, #eef4ff 100%);
     border: 1.5px solid #b5e0d8;

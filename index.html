@@ -124,6 +124,15 @@
         <h1 class="auth-app-name" data-i18n="app_name">YıldızCan</h1>
         <p class="auth-tagline" data-i18n="auth_tagline">Özel eğitim yönetim platformu</p>
 
+        <button type="button" class="auth-guest-btn" onclick="continueAsGuest()">
+            <span class="auth-guest-icon">👀</span>
+            <span class="auth-guest-text">
+                <strong data-i18n="auth_guest_try">Uygulamayı Keşfet</strong>
+                <small data-i18n="auth_guest_hint">Kayıt olmadan dene</small>
+            </span>
+            <span class="auth-guest-chevron">›</span>
+        </button>
+
         <!-- Sekmeler -->
         <div class="auth-tabs" role="tablist" onkeydown="authTabKey(event)">
             <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginForm"
@@ -245,15 +254,6 @@
         </form>
 
         <div class="auth-error" id="authError" role="alert"></div>
-
-        <button type="button" class="auth-guest-btn" onclick="continueAsGuest()">
-            <span class="auth-guest-icon">👀</span>
-            <span class="auth-guest-text">
-                <strong data-i18n="auth_guest_try">Uygulamayı Keşfet</strong>
-                <small data-i18n="auth_guest_hint">Kayıt olmadan dene</small>
-            </span>
-            <span class="auth-guest-chevron">›</span>
-        </button>
 
         <p class="footer">© 2026 Efe Erman · <a href="mailto:yildizsiniflari@gmail.com">yildizsiniflari@gmail.com</a></p>
     </div>
@@ -585,6 +585,21 @@
     </div>
 </div>
 
+<div id="firstPracticeModal" class="recovery-modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="firstPracticeTitle">
+    <div class="recovery-modal-card">
+        <div class="recovery-modal-icon guest-limit-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-mic"/></svg></div>
+        <h3 id="firstPracticeTitle" data-i18n="first_practice_title">İlk pratik nasıl olur?</h3>
+        <ol class="first-practice-steps">
+            <li data-i18n="first_practice_step1">YıldızCan kısa bir video gösterir ve soruyu sesli sorar.</li>
+            <li data-i18n="first_practice_step2">Soru bitince mikrofona dokunun, çocuğunuz cevabını söylesin.</li>
+            <li data-i18n="first_practice_step3">YıldızCan cevaba karşılık verir ve sıradaki soruya geçer.</li>
+        </ol>
+        <p data-i18n="first_practice_note">Deneme hakkınız ilk cevapla başlar. Cevap vermeden çıkarsanız hakkınız gitmez.</p>
+        <button type="button" class="recovery-close-btn" id="firstPracticeStartBtn" onclick="firstPracticeStart()" data-i18n="first_practice_start">Başla</button>
+        <button type="button" class="auth-forgot-link" onclick="firstPracticeLater()" data-i18n="first_practice_later">Daha sonra</button>
+    </div>
+</div>
+
 <!-- Kayıtlı oturum varsa ekranı checkAuthSession() seçer; burada giriş formunu
      açmak splash kalktığında kısa süreli login sıçramasına yol açar -->
 <script>
@@ -595,7 +610,8 @@ document.addEventListener('DOMContentLoaded', function(){
      'login-screen','analysis-screen'].forEach(hide);
     let hasSavedSession = false;
     try {
-        hasSavedSession = !!localStorage.getItem('lms_auth_token') && !!localStorage.getItem('lms_auth_user');
+        hasSavedSession = (!!localStorage.getItem('lms_auth_token') && !!localStorage.getItem('lms_auth_user'))
+            || !!localStorage.getItem('lms_guest_session');
     } catch (_) {}
     if (!hasSavedSession) {
         const authEl = document.getElementById('auth-screen');

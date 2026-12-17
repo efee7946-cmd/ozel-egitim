@@ -165,6 +165,11 @@ export const SCREENS = [
         },
     },
     {
+        id: 'ilk-pratik', group: 'dialog', title: 'İlk pratik',
+        note: 'Misafirin ilk seansından önce nasıl çalıştığı',
+        run: async (page) => { await show(page, 'menu-screen'); await call(page, () => { document.getElementById('firstPracticeModal').style.display = 'flex'; }); },
+    },
+    {
         id: 'deneme-bitti', group: 'dialog', title: 'Deneme bitti',
         note: 'Misafir hakkı bitince kayıt daveti',
         run: async (page) => { await show(page, 'menu-screen'); await call(page, () => showGuestLimitModal('therapy')); },
@@ -174,7 +179,7 @@ export const SCREENS = [
 // Her ekrandan önce açık pencereleri kapatır, sayfayı en üste alır
 export async function resetOverlays(page) {
     await page.evaluate(() => {
-        const ids = ['onboardingModal', 'emailVerifyModal', 'setEmailModal', 'parentGateModal', 'guestLimitModal',
+        const ids = ['onboardingModal', 'emailVerifyModal', 'setEmailModal', 'parentGateModal', 'guestLimitModal', 'firstPracticeModal',
             'mapLevelModal', 'star-info-modal', 'kvkk-modal', 'a11y-panel', 'help-panel', 'starRewardModal',
             'therapy-aac-modal', 'confirmModal'];
         ids.forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });

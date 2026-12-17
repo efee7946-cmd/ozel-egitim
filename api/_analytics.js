@@ -76,6 +76,8 @@ SELECT
   count(*) FILTER (WHERE event = 'obj_start')::int AS obj_started,
   count(*) FILTER (WHERE event = 'obj_end' AND detail = 'completed')::int AS obj_completed,
   count(*) FILTER (WHERE event = 'aac_speak')::int AS aac_speak,
+  count(*) FILTER (WHERE event = 'aac_use')::int AS aac_use,
+  count(DISTINCT device) FILTER (WHERE event = 'aac_use')::int AS aac_use_devices,
   count(*) FILTER (WHERE event = 'mic_perm' AND detail = 'granted')::int AS mic_granted,
   count(*) FILTER (WHERE event = 'mic_perm' AND detail = 'denied')::int AS mic_denied
 FROM analytics_events WHERE ${W}`;
@@ -148,7 +150,7 @@ export function journeyLabel(event, detail, value) {
         case 'intro_step': return `Tanıtım ${detail}. sayfa`;
         case 'intro_skip': return 'Tanıtımı atladı';
         case 'welcome': return { shown: 'Karşılama ekranı', guest: 'Karşılamada misafir girişi seçti', login: 'Karşılamada giriş yapmayı seçti' }[detail] || 'Karşılama';
-        case 'guest_start': return 'Misafir olarak başladı';
+        case 'guest_start': return detail === 'resume' ? 'Misafir olarak devam etti' : 'Misafir olarak başladı';
         case 'login_ok': return 'Giriş yaptı';
         case 'register_step': return { email: 'Kayıt: e-posta adımı', password: 'Kayıt: şifre adımı', username: 'Kayıt: kullanıcı adı adımı' }[detail] || 'Kayıt adımı';
         case 'register_ok': return 'Hesap oluşturdu';
@@ -167,6 +169,7 @@ export function journeyLabel(event, detail, value) {
         case 'obj_start': return 'Nesne tanıma başladı';
         case 'obj_end': return detail === 'completed' ? 'Nesne tanımayı bitirdi' : 'Nesne tanımadan çıktı';
         case 'aac_speak': return 'AAC ile konuştu';
+        case 'aac_use': return 'AAC kartına dokundu';
         case 'guest_limit_view': return 'Deneme bitti penceresini gördü';
         case 'guest_cta': return 'Kayıt davetine tıkladı';
         default: return event + (detail ? ': ' + detail : '');
