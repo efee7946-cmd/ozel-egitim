@@ -6,6 +6,9 @@
       "includeFiles": "{bin/piper/**,bin/ema/**,node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm,node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs}"
     }
   },
+  "rewrites": [
+    { "source": "/indir", "destination": "/indir.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
